@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bitlime — case study</title>
+</head>
+<body>
+
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0C1020}
+a{color:#D5F24D}a:hover{color:#E8FF8A}
+.h{font-family:'Manrope',sans-serif;font-weight:500;letter-spacing:-0.05em;line-height:0.98;margin:0}
+.lime{background:linear-gradient(90deg,#F4FFD0,#D5F24D 55%,#A0DE28);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mono{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.04em;text-transform:uppercase}
+.card{background:#19203B;border:1px solid rgba(255,255,255,0.07);border-radius:24px}
+.lbl{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.04em;text-transform:uppercase;color:#D5F24D}
+.p{margin:0;font-size:18px;line-height:1.6;color:#A9B3D1;max-width:720px}
+.shot{width:200px;flex:none;display:flex;flex-direction:column;gap:10px;margin:0}
+.shot img{width:200px;border-radius:26px;border:1px solid rgba(255,255,255,0.08);display:block}
+.tw{overflow-x:auto;border-radius:20px;border:1px solid rgba(255,255,255,0.08)}
+.t{border-collapse:collapse;width:100%;font-size:14px;line-height:1.45}
+.t th,.t td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid rgba(255,255,255,0.06)}
+.t th{background:#212C4D;font-weight:600;color:#EEF2FF}
+.t td{color:#A9B3D1}.t td.k{color:#EEF2FF;font-weight:600}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pill{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 20px;border-radius:999px;font:600 14px 'Manrope',sans-serif;text-decoration:none}
+@media (max-width:900px){.g4,.g3{grid-template-columns:minmax(0,1fr)!important}.hideM{display:none!important}.ind{margin-left:0!important}.shots{padding-left:0!important;gap:16px!important}.shot{width:calc(50% - 8px)!important}.shot img{width:100%!important}.t{min-width:860px}}
+</style>
+
+
+<div style="font-family:'Manrope',sans-serif;color:#EEF2FF;background:#0C1020;padding:24px clamp(16px,3vw,40px) 120px;box-sizing:border-box;display:flex;flex-direction:column;gap:120px">
+
+<section style="border-radius:40px;overflow:hidden;background:radial-gradient(120% 80% at 50% 100%,#1B3B8F 0%,#121A38 45%,#0C1020 100%);padding:clamp(32px,6vw,96px) clamp(20px,4vw,64px) 0">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:56px">
+<a href="index.html" class="mono" style="color:#A9B3D1;text-decoration:none">All cases</a>
+<span class="mono" style="color:#A9B3D1">Case 01 · Crypto · iOS</span>
+</div>
+<h1 class="h" style="font-size:clamp(48px,8vw,124px);text-align:center"><span class="lime">Bitlime</span></h1>
+<p style="text-align:center;font-size:clamp(20px,2.4vw,32px);line-height:1.25;font-weight:400;letter-spacing:-0.02em;margin:20px auto 0;max-width:720px">Easy to start. <span class="lime">Nothing</span> left out.</p>
+<div style="display:flex;justify-content:center;align-items:flex-start;gap:28px;margin-top:64px;height:clamp(340px,40vw,560px);overflow:hidden">
+
+<div class="hideM" style="width:clamp(180px,20vw,280px);flex:none;border-radius:38px;padding:7px;background:#05070F;box-shadow:0 0 0 1px rgba(255,255,255,0.18),0 40px 80px rgba(0,0,0,0.55);margin-top:60px"><img src="assets/dfbae4dc0c99c3ddb89261c7ad6d9d97.webp" alt="Home" style="width:100%;display:block;border-radius:30px"></div>
+
+<div class="" style="width:clamp(180px,20vw,280px);flex:none;border-radius:38px;padding:7px;background:#05070F;box-shadow:0 0 0 1px rgba(255,255,255,0.18),0 40px 80px rgba(0,0,0,0.55);margin-top:0"><img src="assets/2ff627c0e60749c93d09e026a9ffa9bc.webp" alt="Pair chart" style="width:100%;display:block;border-radius:30px"></div>
+
+<div class="hideM" style="width:clamp(180px,20vw,280px);flex:none;border-radius:38px;padding:7px;background:#05070F;box-shadow:0 0 0 1px rgba(255,255,255,0.18),0 40px 80px rgba(0,0,0,0.55);margin-top:60px"><img src="assets/342fd6077b9a03857072a3978494acad.webp" alt="Assets" style="width:100%;display:block;border-radius:30px"></div>
+
+</div>
+</section>
+
+
+
+<section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;border-top:1px solid rgba(255,255,255,0.1);border-bottom:1px solid rgba(255,255,255,0.1);padding:28px 0">
+<div><div class="mono" style="color:#7F8BAE">Role</div><div style="font-size:18px;margin-top:8px;line-height:1.4">Product designer, end to end: research, structure, wireframes, UI</div></div>
+<div><div class="mono" style="color:#7F8BAE">Scope</div><div style="font-size:18px;margin-top:8px">iOS app, 100+ screens</div></div>
+<div><div class="mono" style="color:#7F8BAE">Task</div><div style="font-size:18px;margin-top:8px;line-height:1.4">An app to buy, sell and track crypto, for first-time investors and active traders</div></div>
+</section>
+
+
+
+<section style="display:flex;flex-direction:column;gap:24px;align-items:center;text-align:center">
+<span class="lbl">The problem</span>
+<h2 class="h" style="font-size:clamp(36px,5.6vw,84px)">Big exchanges are built<br>for people who <span class="lime">already trade</span></h2>
+<p class="p" style="text-align:center">A beginner opens the app and sees too many buttons, words like P2P, Spot or TRC20, and a home screen that shows everything at once. Even the first deposit takes about 10 steps, and it’s easy to get lost on the way.</p>
+</section>
+
+
+
+<section style="display:flex;flex-direction:column;gap:28px">
+<span class="lbl">Research</span>
+<h2 class="h" style="font-size:clamp(32px,4vw,56px)">Who it’s for</h2>
+<p class="p">I described five types of users: investor, trader, beginner, business owner and student. They all want speed, safety and low fees. Beginners also want guidance, traders want more tools.</p>
+<div class="tw"><table class="t"><thead><tr><th></th><th>Investor</th><th>Trader</th><th>Beginner</th><th>Business owner</th><th>Student</th></tr></thead><tbody><tr><td class="k">Who</td><td>Michael, 45</td><td>Sofia, 30</td><td>Daniel, 25</td><td>Omar, 35</td><td>Lucas, 20</td></tr><tr><td class="k">Spending power</td><td>High</td><td>Medium</td><td>Low</td><td>High</td><td>Low</td></tr><tr><td class="k">Motivation</td><td>Grow and diversify capital</td><td>Earn on short-term trades using technical and fundamental analysis</td><td>Start investing and learn how the market works</td><td>Diversify investments and use crypto in the business</td><td>Interest in new tech and earning on crypto growth</td></tr><tr><td class="k">Expectations</td><td>Fast operations, reliability, security, portfolio reports</td><td>Up-to-date market data, analysis and forecasting tools</td><td>A simple, clear interface and learning materials</td><td>Market analysis tools, integration with other financial tools</td><td>Low fees, a chance to learn, a fresh approach</td></tr></tbody></table></div>
+</section>
+
+
+
+<section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:40px">
+<div style="display:flex;flex-direction:column;gap:20px">
+<h2 class="h" style="font-size:clamp(32px,4vw,56px)">What users told me</h2>
+<p class="p">I talked to two people who already use crypto exchanges. Both are experienced users, so I took beginners’ pains from the journey map and the competitor review.</p>
+</div>
+<div class="g4" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+<div class="card" style="padding:22px;font-size:16px;line-height:1.5">They liked simple interfaces and learning materials.</div><div class="card" style="padding:22px;font-size:16px;line-height:1.5">They didn’t like high fees and complicated apps.</div><div class="card" style="padding:22px;font-size:16px;line-height:1.5">They chose a new app based on ease of use, fees and security.</div><div class="card" style="padding:22px;font-size:16px;line-height:1.5">Before switching, they worried about fees and about how support works.</div>
+</div>
+</section>
+
+
+
+<section style="display:flex;flex-direction:column;gap:28px">
+<h2 class="h" style="font-size:clamp(32px,4vw,56px)">Competitors</h2>
+<p class="p">I compared Binance, Bybit and Bitget screen by screen. They are built almost the same way. The main difference is how much they show at once. Binance asks for a role on the first screen, but none of them shows a newcomer what they get before signing up.</p>
+<div class="tw"><table class="t"><thead><tr><th></th><th>Binance</th><th>Bybit</th><th>Bitget</th><th>Bitlime</th></tr></thead><tbody><tr><td class="k">First screen</td><td>Choose a role</td><td>Choose exchange or Web3, demo trading, search</td><td>Sign-up and a news pop-up</td><td>Preview of the account with a locked balance, demo trading, favorite pairs</td></tr><tr><td class="k">Sign-up</td><td>Email or phone, Google, Apple, Telegram, corporate account</td><td>Email or phone, Google, Apple, Telegram, confirmation code</td><td>Email or phone, Google, Apple, Telegram, bot check</td><td>Email or phone, Google, Apple, Telegram</td></tr><tr><td class="k">Verification</td><td>Passkey</td><td>Country, document type, document photo</td><td>ID type, country, document photo, face recognition</td><td>A checklist up front, then country, ID type, document photo, selfie and address</td></tr><tr><td class="k">Deposit from Home</td><td>Deposit, Pay or P2P → coin → network → address</td><td>Buy / Deposit / P2P → payment method → amount → coin → network → address</td><td>Deposit → card, P2P or exchanger → coin → address</td><td>Buy / Deposit / P2P → method → coin → network with min. amount and arrival time → address</td></tr><tr><td class="k">Assets</td><td>Overview, Spot, Earn and Deposits tabs, spot history</td><td>Balance, hide assets, send, transfer, convert</td><td>Spot wallet and transaction history</td><td>One balance card with a chart and asset split, Deposit, Send, Transfer, hide-balance mode</td></tr></tbody></table></div>
+</section>
+
+
+
+<section style="display:flex;flex-direction:column;gap:28px">
+<h2 class="h" style="font-size:clamp(32px,4vw,56px)">User journey</h2>
+<p class="p">I walked through the path from opening the app to the first deposit and noted every question and problem. The hardest step was choosing a network: you only see names, with no minimum amount, no arrival time and no easy way back.</p>
+<div class="tw"><table class="t" style="font-size:12px;table-layout:fixed"><thead><tr><th></th><th>1. Choose role</th><th>2. Sign up</th><th>3. Home</th><th>4. Buy method</th><th>5. Coin</th><th>6. Network</th><th>7. Address</th><th>8. Top up via wallet</th><th>9. Check deposit</th></tr></thead><tbody><tr><td class="k">Doing</td><td>Pick beginner or experienced</td><td>Enter email or phone</td><td>Open Home</td><td>Pick “I don’t have crypto” or “I have crypto”</td><td>Find and pick a coin</td><td>Pick a network</td><td>Copy the address</td><td>Open a wallet and paste the address</td><td>Assets → Wallet → Spot → History</td></tr><tr><td class="k">Asks</td><td>Do I have crypto experience?</td><td>Can I sign in without email?</td><td>How do I deposit crypto?</td><td>Pros and cons of each? Do they work in my country? Different fees?</td><td>How do I find it?</td><td>Which one if I don’t know them? Minimum amount? Arrival time?</td><td>Why do I need it? What next?</td><td>Can I go back to another coin? Where are the fees?</td><td>Where is the deposit history?</td></tr><tr><td class="k">Pain points</td><td>Why choose at all?</td><td>How many more steps before I can buy?</td><td>The Deposit button is easy to miss</td><td>No explanation of P2P, no hint when a feature isn’t available, too much info</td><td>Hard to tell what a coin is for</td><td>Only names, unsupported networks shown, no way back</td><td>Have to open a browser and look for a wallet</td><td>Not sure it’s safe, afraid to share card details</td><td>Don’t know where to tap</td></tr><tr><td class="k">Ideas</td><td>Let experienced users skip onboarding, show basics to beginners</td><td>Google, Apple and Telegram sign-in, show the number of steps</td><td>Make it bright and the only accent on the screen</td><td>Short explanation under each option, hint when unavailable</td><td>Market data tab, filter, search, recent coins</td><td>Only supported networks, details pop-up, easy way back</td><td>A button that opens a list of wallets</td><td>Return to Home automatically after the exchange</td><td>Fewer steps, hints to find sections fast</td></tr></tbody></table></div>
+</section>
+
+
+
+<section style="display:flex;flex-direction:column;gap:28px">
+<span class="lbl">Structure</span>
+<h2 class="h" style="font-size:clamp(32px,4vw,56px)">Five tabs, small steps</h2>
+<p class="p">Five tabs: Home, Markets, Trade, Earn and Assets, plus a Profile. Every flow is split into small steps instead of one crowded screen, and first-time actions get a short tip.</p>
+<div class="g4">
+
+<div class="card" style="padding:20px;display:flex;flex-direction:column;gap:10px"><div style="font-size:17px;font-weight:600">Before sign-up</div><div style="font-size:14px;color:#A9B3D1;padding-left:12px;border-left:2px solid #212C4D">Account preview with a locked balance</div><div style="font-size:14px;color:#A9B3D1;padding-left:12px;border-left:2px solid #212C4D">Starter pairs</div><div style="font-size:14px;color:#A9B3D1;padding-left:12px;border-left:2px solid #212C4D">Demo trading</div></div>
+
+<div class="card" style="padding:20px;display:flex;flex-direction:column;gap:10px"><div style="font-size:17px;font-weight:600">Sign-up / Log in</div><div style="font-size:14px;color:#A9B3D1;padding-left:12px;border-left:2px solid #212C4D">Email or phone</div><div style="font-size:14px;color:#A9B3D1;padding-left:12px;border-left:2px solid #212C4D">Google, Apple, Telegram</div><div style="font-size:14px;color:#A9B3D1;padding-left:12px;border-left:2px solid #212C4D">Password reset</div></div>
+
+<div class="card" style="padding:20px;display:flex;flex-direction:column;gap:10px"><div style="font-size:17px;font-weight:600">Verification</div><div style="font-size:14px;color:#A9B3D1;padding-left:12px;border-left:2px solid #212C4D">Checklist</div><div style="font-size:14px;color:#A9B3D1;padding-left:12px;border-left:2px solid #212C4D">Country and ID type</div><div style="font-size:14px;color:#A9B3D1;padding-left:12px;border-left:2px solid #212C4D">Document photo</div><div style="font-size:14px;color:#A9B3D1;padding-left:12px;border-left:2px solid #212C4D">Selfie</div><div style="font-size:14px;color:#A9B3D1;padding-left:12px;border-left:2px solid #212C4D">Address</div><div style="font-size:14px;color:#A9B3D1;padding-left:12px;border-left:2px solid #212C4D">Under review</div></div>
+
+<div class="card" style="padding:20px;display:flex;flex-direction:column;gap:10px"><div style="font-size:17px;font-weight:600">Home</div><div style="font-size:14px;color:#A9B3D1;padding-left:12px;border-left:2px solid #212C4D">Buy / Deposit / P2P</div><div style="font-size:14px;color:#A9B3D1;padding-left:12px;border-left:2px solid #212C4D">First steps for beginners</div><div style="font-size:14px;color:#A9B3D1;padding-left:12px;border-left:2px solid #212C4D">Education</div><div style="font-size:14px;color:#A9B3D1;padding-left:12px;border-left:2px solid #212C4D">Earn</div><div style="font-size:14px;color:#A9B3D1;padding-left:12px;border-left:2px solid #212C4D">News</div><div style="font-size:14px;color:#A9B3D1;padding-left:12px;border-left:2px solid #212C4D">Search</div></div>
+
+<div class="card" style="padding:20px;display:flex;flex-direction:column;gap:10px"><div style="font-size:17px;font-weight:600">Deposit and P2P</div><div style="font-size:14px;color:#A9B3D1;padding-left:12px;border-left:2px solid #212C4D">Method</div><div style="font-size:14px;color:#A9B3D1;padding-left:12px;border-left:2px solid #212C4D">Coin</div><div style="font-size:14px;color:#A9B3D1;padding-left:12px;border-left:2px solid #212C4D">Network</div><div style="font-size:14px;color:#A9B3D1;padding-left:12px;border-left:2px solid #212C4D">Address</div><div style="font-size:14px;color:#A9B3D1;padding-left:12px;border-left:2px solid #212C4D">Status and history</div><div style="font-size:14px;color:#A9B3D1;padding-left:12px;border-left:2px solid #212C4D">P2P buy and sell</div><div style="font-size:14px;color:#A9B3D1;padding-left:12px;border-left:2px solid #212C4D">Receive via Pay</div></div>
+
+<div class="card" style="padding:20px;display:flex;flex-direction:column;gap:10px"><div style="font-size:17px;font-weight:600">Markets</div><div style="font-size:14px;color:#A9B3D1;padding-left:12px;border-left:2px solid #212C4D">List, Favorites, Gainers</div><div style="font-size:14px;color:#A9B3D1;padding-left:12px;border-left:2px solid #212C4D">Data</div><div style="font-size:14px;color:#A9B3D1;padding-left:12px;border-left:2px solid #212C4D">Fear &amp; Greed</div><div style="font-size:14px;color:#A9B3D1;padding-left:12px;border-left:2px solid #212C4D">Order flow</div></div>
+
+<div class="card" style="padding:20px;display:flex;flex-direction:column;gap:10px"><div style="font-size:17px;font-weight:600">Pair page</div><div style="font-size:14px;color:#A9B3D1;padding-left:12px;border-left:2px solid #212C4D">Chart</div><div style="font-size:14px;color:#A9B3D1;padding-left:12px;border-left:2px solid #212C4D">Flow of funds</div></div>
+
+<div class="card" style="padding:20px;display:flex;flex-direction:column;gap:10px"><div style="font-size:17px;font-weight:600">Trade</div><div style="font-size:14px;color:#A9B3D1;padding-left:12px;border-left:2px solid #212C4D">Spot: limit and market</div><div style="font-size:14px;color:#A9B3D1;padding-left:12px;border-left:2px solid #212C4D">TP/SL</div><div style="font-size:14px;color:#A9B3D1;padding-left:12px;border-left:2px solid #212C4D">Order confirmation</div><div style="font-size:14px;color:#A9B3D1;padding-left:12px;border-left:2px solid #212C4D">Open orders</div><div style="font-size:14px;color:#A9B3D1;padding-left:12px;border-left:2px solid #212C4D">Demo mode with tips</div></div>
+
+<div class="card" style="padding:20px;display:flex;flex-direction:column;gap:10px"><div style="font-size:17px;font-weight:600">Earn</div><div style="font-size:14px;color:#A9B3D1;padding-left:12px;border-left:2px solid #212C4D">Staking</div><div style="font-size:14px;color:#A9B3D1;padding-left:12px;border-left:2px solid #212C4D">Stake</div><div style="font-size:14px;color:#A9B3D1;padding-left:12px;border-left:2px solid #212C4D">Position</div><div style="font-size:14px;color:#A9B3D1;padding-left:12px;border-left:2px solid #212C4D">Unstake</div></div>
+
+<div class="card" style="padding:20px;display:flex;flex-direction:column;gap:10px"><div style="font-size:17px;font-weight:600">Assets</div><div style="font-size:14px;color:#A9B3D1;padding-left:12px;border-left:2px solid #212C4D">Accounts: Spot, Earn, Margin, Funding</div><div style="font-size:14px;color:#A9B3D1;padding-left:12px;border-left:2px solid #212C4D">Send</div><div style="font-size:14px;color:#A9B3D1;padding-left:12px;border-left:2px solid #212C4D">Transfer</div><div style="font-size:14px;color:#A9B3D1;padding-left:12px;border-left:2px solid #212C4D">Withdrawal history</div><div style="font-size:14px;color:#A9B3D1;padding-left:12px;border-left:2px solid #212C4D">Conversion</div></div>
+
+<div class="card" style="padding:20px;display:flex;flex-direction:column;gap:10px"><div style="font-size:17px;font-weight:600">Profile</div><div style="font-size:14px;color:#A9B3D1;padding-left:12px;border-left:2px solid #212C4D">Account information</div><div style="font-size:14px;color:#A9B3D1;padding-left:12px;border-left:2px solid #212C4D">Edit profile</div><div style="font-size:14px;color:#A9B3D1;padding-left:12px;border-left:2px solid #212C4D">Settings</div><div style="font-size:14px;color:#A9B3D1;padding-left:12px;border-left:2px solid #212C4D">All functions</div></div>
+
+</div>
+</section>
+
+
+
+<div style="display:flex;flex-direction:column;gap:20px;align-items:center;text-align:center">
+<span class="lbl">Solution</span>
+<h2 class="h" style="font-size:clamp(40px,6vw,96px)">What I <span class="lime">designed</span></h2>
+</div>
+
+
+
+<section style="display:flex;flex-direction:column;gap:28px;border-top:1px solid rgba(255,255,255,0.1);padding-top:48px">
+<div style="display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start">
+<span class="mono" style="color:#D5F24D;padding-top:12px;width:48px">01</span>
+<div style="flex:1 1 520px;display:flex;flex-direction:column;gap:16px">
+<h2 class="h" style="font-size:clamp(30px,3.6vw,52px)">First entry and Home</h2>
+<p class="p">Before signing up, the user sees what their account will look like: a locked balance, a reward of up to 1,000 USDT, one Registration button and an option to try demo trading. They can also pick starter pairs for their favorites right away.</p><p class="p">Instead of asking for a role, this screen works for both: beginners see the reward, experienced users can go straight to demo trading.</p><p class="p">On Home, the main action, Buy / Deposit / P2P, is the biggest button on the screen, because in research users couldn’t find it.</p>
+</div>
+</div>
+
+<div class="shots" style="display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start;padding:4px 0 8px 76px">
+<figure class="shot"><img src="assets/0cecc9aca58338a48d449b2058e11e7b.webp" alt="First entry"><figcaption style="font-size:13px;color:#7F8BAE">First entry</figcaption></figure><figure class="shot"><img src="assets/dfbae4dc0c99c3ddb89261c7ad6d9d97.webp" alt="Home"><figcaption style="font-size:13px;color:#7F8BAE">Home</figcaption></figure>
+</div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:28px;border-top:1px solid rgba(255,255,255,0.1);padding-top:48px">
+<div style="display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start">
+<span class="mono" style="color:#D5F24D;padding-top:12px;width:48px">02</span>
+<div style="flex:1 1 520px;display:flex;flex-direction:column;gap:16px">
+<h2 class="h" style="font-size:clamp(30px,3.6vw,52px)">Beginner path</h2>
+<p class="p">Beginners’ pains from the journey map turned into one guided path from the first screen to the first trade.</p>
+</div>
+</div>
+
+<div class="g3 ind" style="margin-left:76px">
+<div class="card" style="padding:20px;display:flex;flex-direction:column;gap:8px"><span class="mono" style="color:#D5F24D">01</span><div style="font-size:17px;font-weight:600">See the account</div><div style="font-size:14px;line-height:1.5;color:#A9B3D1">A preview with a locked balance and a reward, before any sign-up.</div></div><div class="card" style="padding:20px;display:flex;flex-direction:column;gap:8px"><span class="mono" style="color:#D5F24D">02</span><div style="font-size:17px;font-weight:600">Follow the checklist</div><div style="font-size:14px;line-height:1.5;color:#A9B3D1">Home shows four first steps: account, verification, demo trade, first deposit.</div></div><div class="card" style="padding:20px;display:flex;flex-direction:column;gap:8px"><span class="mono" style="color:#D5F24D">03</span><div style="font-size:17px;font-weight:600">Learn the basics</div><div style="font-size:14px;line-height:1.5;color:#A9B3D1">Academy has a beginner path of six short lessons, about 15 minutes, with a 10 USDT bonus at the end.</div></div><div class="card" style="padding:20px;display:flex;flex-direction:column;gap:8px"><span class="mono" style="color:#D5F24D">04</span><div style="font-size:17px;font-weight:600">Make a first deposit</div><div style="font-size:14px;line-height:1.5;color:#A9B3D1">The method screen recommends P2P to people with no crypto and explains how it works. The lesson about networks comes right before the deposit.</div></div><div class="card" style="padding:20px;display:flex;flex-direction:column;gap:8px"><span class="mono" style="color:#D5F24D">05</span><div style="font-size:17px;font-weight:600">Try a demo trade</div><div style="font-size:14px;line-height:1.5;color:#A9B3D1">1,000 practice USDT and three tips that explain the trade form. A market order shows how much you will pay before you tap Buy.</div></div><div class="card" style="padding:20px;display:flex;flex-direction:column;gap:8px"><span class="mono" style="color:#D5F24D">06</span><div style="font-size:17px;font-weight:600">Get a tip at risky moments</div><div style="font-size:14px;line-height:1.5;color:#A9B3D1">The first P2P order, TP/SL, stake and withdrawal each show one short warning in plain words.</div></div>
+</div>
+
+<div class="shots" style="display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start;padding:4px 0 8px 76px">
+<figure class="shot"><img src="assets/22d725c805257716c33cd8ce486c7a59.webp" alt="First steps"><figcaption style="font-size:13px;color:#7F8BAE">First steps</figcaption></figure><figure class="shot"><img src="assets/fe8634ca33eab5b366c26eba6ba5b591.webp" alt="Academy"><figcaption style="font-size:13px;color:#7F8BAE">Academy</figcaption></figure><figure class="shot"><img src="assets/fec2b854b981abe76eeffe0b4658d42b.webp" alt="Lesson about networks"><figcaption style="font-size:13px;color:#7F8BAE">Lesson about networks</figcaption></figure><figure class="shot"><img src="assets/f0fcafeccb65662939b90f5f07253501.webp" alt="Deposit method for beginners"><figcaption style="font-size:13px;color:#7F8BAE">Deposit method for beginners</figcaption></figure><figure class="shot"><img src="assets/4bb9ca6a4bcf899c6b17d5dab0054886.webp" alt="Demo mode"><figcaption style="font-size:13px;color:#7F8BAE">Demo mode</figcaption></figure><figure class="shot"><img src="assets/20167bb174251e0aa87e22dd9ee9a30c.webp" alt="Market order"><figcaption style="font-size:13px;color:#7F8BAE">Market order</figcaption></figure>
+</div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:28px;border-top:1px solid rgba(255,255,255,0.1);padding-top:48px">
+<div style="display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start">
+<span class="mono" style="color:#D5F24D;padding-top:12px;width:48px">03</span>
+<div style="flex:1 1 520px;display:flex;flex-direction:column;gap:16px">
+<h2 class="h" style="font-size:clamp(30px,3.6vw,52px)">Registration and verification</h2>
+<p class="p">Short forms, clear error messages and sign-in with Google, Apple or Telegram.</p><p class="p">Verification starts with a checklist of what you need and how long it takes, and ends with a clear status: when to expect an answer.</p>
+</div>
+</div>
+
+<div class="shots" style="display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start;padding:4px 0 8px 76px">
+<figure class="shot"><img src="assets/d057c639fccec23edc28afbe9b3d9db5.webp" alt="Registration error"><figcaption style="font-size:13px;color:#7F8BAE">Registration error</figcaption></figure><figure class="shot"><img src="assets/50fa7f25941eeff5a9540bd3bf7712ce.webp" alt="Verification intro"><figcaption style="font-size:13px;color:#7F8BAE">Verification intro</figcaption></figure><figure class="shot"><img src="assets/9fbe06fce9115ee1aeceb71f5e7f67a4.webp" alt="Document type"><figcaption style="font-size:13px;color:#7F8BAE">Document type</figcaption></figure><figure class="shot"><img src="assets/d84116157779df855302a66407fb93bf.webp" alt="Under review"><figcaption style="font-size:13px;color:#7F8BAE">Under review</figcaption></figure>
+</div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:28px;border-top:1px solid rgba(255,255,255,0.1);padding-top:48px">
+<div style="display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start">
+<span class="mono" style="color:#D5F24D;padding-top:12px;width:48px">04</span>
+<div style="flex:1 1 520px;display:flex;flex-direction:column;gap:16px">
+<h2 class="h" style="font-size:clamp(30px,3.6vw,52px)">Deposit in four steps</h2>
+<p class="p">Each step answers a question users had. After the deposit, a status screen shows the network, confirmations and transaction ID.</p>
+</div>
+</div>
+
+<div class="g3 ind" style="margin-left:76px">
+<div class="card" style="padding:20px;display:flex;flex-direction:column;gap:8px"><span class="mono" style="color:#D5F24D">01</span><div style="font-size:17px;font-weight:600">Choose a method</div><div style="font-size:14px;line-height:1.5;color:#A9B3D1">Each option has a short explanation.</div></div><div class="card" style="padding:20px;display:flex;flex-direction:column;gap:8px"><span class="mono" style="color:#D5F24D">02</span><div style="font-size:17px;font-weight:600">Pick a coin</div><div style="font-size:14px;line-height:1.5;color:#A9B3D1">Popular coins and search.</div></div><div class="card" style="padding:20px;display:flex;flex-direction:column;gap:8px"><span class="mono" style="color:#D5F24D">03</span><div style="font-size:17px;font-weight:600">Pick a network</div><div style="font-size:14px;line-height:1.5;color:#A9B3D1">Confirmations, minimum amount and arrival time for each.</div></div><div class="card" style="padding:20px;display:flex;flex-direction:column;gap:8px"><span class="mono" style="color:#D5F24D">04</span><div style="font-size:17px;font-weight:600">Send to the address</div><div style="font-size:14px;line-height:1.5;color:#A9B3D1">QR code, copy and share.</div></div>
+</div>
+
+<div class="shots" style="display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start;padding:4px 0 8px 76px">
+<figure class="shot"><img src="assets/185930a812d8c3c5bd1feae8cc0b5881.webp" alt="Method"><figcaption style="font-size:13px;color:#7F8BAE">Method</figcaption></figure><figure class="shot"><img src="assets/bc94251aeb32c7d556866b92df458538.webp" alt="Select coin"><figcaption style="font-size:13px;color:#7F8BAE">Select coin</figcaption></figure><figure class="shot"><img src="assets/722551c0df90478eb81d9e2f9457c4ac.webp" alt="Select network"><figcaption style="font-size:13px;color:#7F8BAE">Select network</figcaption></figure><figure class="shot"><img src="assets/c5d0c9b752059e1aa1f8717d899d936e.webp" alt="Address"><figcaption style="font-size:13px;color:#7F8BAE">Address</figcaption></figure><figure class="shot"><img src="assets/5bd7e3ffae7b6a7575a5fdb11eea4e4d.webp" alt="Deposit credited"><figcaption style="font-size:13px;color:#7F8BAE">Deposit credited</figcaption></figure>
+</div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:28px;border-top:1px solid rgba(255,255,255,0.1);padding-top:48px">
+<div style="display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start">
+<span class="mono" style="color:#D5F24D;padding-top:12px;width:48px">05</span>
+<div style="flex:1 1 520px;display:flex;flex-direction:column;gap:16px">
+<h2 class="h" style="font-size:clamp(30px,3.6vw,52px)">P2P</h2>
+<p class="p">The user enters how much they want to pay and sees how much USDT they get at the best price. Sellers can be filtered by payment method and show a verified badge, completion rate and limits.</p><p class="p">The order screen lists the payment details step by step, with a timer and a note that Bitlime holds the crypto until the seller confirms. On the first order, a tip warns to tap “I’ve paid” only after the money is sent.</p>
+</div>
+</div>
+
+<div class="shots" style="display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start;padding:4px 0 8px 76px">
+<figure class="shot"><img src="assets/79a0270d2fd8095ae6c19eceecae9dee.webp" alt="Select seller"><figcaption style="font-size:13px;color:#7F8BAE">Select seller</figcaption></figure><figure class="shot"><img src="assets/0728b73a6e5549e9686d7b3de2821386.webp" alt="Payment"><figcaption style="font-size:13px;color:#7F8BAE">Payment</figcaption></figure><figure class="shot"><img src="assets/66d556e404beb37f106afdc312cf0d89.webp" alt="Order completed"><figcaption style="font-size:13px;color:#7F8BAE">Order completed</figcaption></figure>
+</div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:28px;border-top:1px solid rgba(255,255,255,0.1);padding-top:48px">
+<div style="display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start">
+<span class="mono" style="color:#D5F24D;padding-top:12px;width:48px">06</span>
+<div style="flex:1 1 520px;display:flex;flex-direction:column;gap:16px">
+<h2 class="h" style="font-size:clamp(30px,3.6vw,52px)">Trade</h2>
+<p class="p">A simple buy/sell form next to the order book. Before a limit order is placed, a confirmation sheet shows the total and the fee. Open orders show how much is filled.</p>
+</div>
+</div>
+
+<div class="shots" style="display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start;padding:4px 0 8px 76px">
+<figure class="shot"><img src="assets/458683c27f240833c36ab508c3599400.webp" alt="Default"><figcaption style="font-size:13px;color:#7F8BAE">Default</figcaption></figure><figure class="shot"><img src="assets/3bbf7535e1dd8e17d766dfdb43d5b6cf.webp" alt="TP/SL sell"><figcaption style="font-size:13px;color:#7F8BAE">TP/SL sell</figcaption></figure><figure class="shot"><img src="assets/d086d06113aee1479201ebb678255c6e.webp" alt="Order confirmation"><figcaption style="font-size:13px;color:#7F8BAE">Order confirmation</figcaption></figure><figure class="shot"><img src="assets/ecd20e172d817c6626b86e170663d360.webp" alt="Open order"><figcaption style="font-size:13px;color:#7F8BAE">Open order</figcaption></figure>
+</div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:28px;border-top:1px solid rgba(255,255,255,0.1);padding-top:48px">
+<div style="display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start">
+<span class="mono" style="color:#D5F24D;padding-top:12px;width:48px">07</span>
+<div style="flex:1 1 520px;display:flex;flex-direction:column;gap:16px">
+<h2 class="h" style="font-size:clamp(30px,3.6vw,52px)">Markets</h2>
+<p class="p">The market list can be filtered by sector. The Data tab shows the Fear &amp; Greed index with an explanation, how many coins went up or down, and order flow for BTC, ETH and SOL.</p><p class="p">The pair page has a candle chart with moving averages, volume and recent trades. Flow of funds shows who is buying and selling: each ring is one order size, green for buy and orange for sell, with net inflow in the center. Below are the exact numbers and the net flow of large orders over 5 days and 24 hours.</p>
+</div>
+</div>
+
+<div class="shots" style="display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start;padding:4px 0 8px 76px">
+<figure class="shot"><img src="assets/fb10a836b5b90508e968feb17bed6d6e.webp" alt="Markets"><figcaption style="font-size:13px;color:#7F8BAE">Markets</figcaption></figure><figure class="shot"><img src="assets/ee0ddd5ef583819b6bcc00e68c0a66b0.webp" alt="Data"><figcaption style="font-size:13px;color:#7F8BAE">Data</figcaption></figure><figure class="shot"><img src="assets/2ff627c0e60749c93d09e026a9ffa9bc.webp" alt="Pair"><figcaption style="font-size:13px;color:#7F8BAE">Pair</figcaption></figure><figure class="shot"><img src="assets/8060e86a3282ef7991ccaf0719a0418f.webp" alt="Flow of funds"><figcaption style="font-size:13px;color:#7F8BAE">Flow of funds</figcaption></figure>
+</div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:28px;border-top:1px solid rgba(255,255,255,0.1);padding-top:48px">
+<div style="display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start">
+<span class="mono" style="color:#D5F24D;padding-top:12px;width:48px">08</span>
+<div style="flex:1 1 520px;display:flex;flex-direction:column;gap:16px">
+<h2 class="h" style="font-size:clamp(30px,3.6vw,52px)">Earn</h2>
+<p class="p">One screen with the total staked, rewards earned and your positions with their status. Each coin shows its APR and how long unstaking takes.</p><p class="p">Before staking, the user sees estimated rewards per day, month and year. On the first stake, a tip warns that the coins are locked while staked and for about 2 days after unstaking. The position screen shows what happens next: staked, activating, earning rewards.</p>
+</div>
+</div>
+
+<div class="shots" style="display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start;padding:4px 0 8px 76px">
+<figure class="shot"><img src="assets/8976422806b17d045a5d36ce7a366b5e.webp" alt="Staking"><figcaption style="font-size:13px;color:#7F8BAE">Staking</figcaption></figure><figure class="shot"><img src="assets/db31f6b24a060ae0f27b2f28134dbf8b.webp" alt="Stake amount"><figcaption style="font-size:13px;color:#7F8BAE">Stake amount</figcaption></figure><figure class="shot"><img src="assets/be31e520a24021ca4ed330daa7cdb75a.webp" alt="Position"><figcaption style="font-size:13px;color:#7F8BAE">Position</figcaption></figure>
+</div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:28px;border-top:1px solid rgba(255,255,255,0.1);padding-top:48px">
+<div style="display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start">
+<span class="mono" style="color:#D5F24D;padding-top:12px;width:48px">09</span>
+<div style="flex:1 1 520px;display:flex;flex-direction:column;gap:16px">
+<h2 class="h" style="font-size:clamp(30px,3.6vw,52px)">Assets</h2>
+<p class="p">One card with the total balance, a chart or asset split, buttons for Deposit, Send and Transfer, and a hide-balance mode. Below, the balance by account (Spot, Earn, Margin, Funding) or by coin, with today’s PnL and average price.</p><p class="p">Send shows the network fee and arrival time, warns on the first withdrawal that a wrong address or network means the funds are lost, and asks for a 2FA code. Transfer moves money between accounts instantly with no commission.</p>
+</div>
+</div>
+
+<div class="shots" style="display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start;padding:4px 0 8px 76px">
+<figure class="shot"><img src="assets/361569a85c99b80bf4628418296b7bc2.webp" alt="Accounts"><figcaption style="font-size:13px;color:#7F8BAE">Accounts</figcaption></figure><figure class="shot"><img src="assets/60dba0cd4e4a82d65fa77556c58b29de.webp" alt="Chart"><figcaption style="font-size:13px;color:#7F8BAE">Chart</figcaption></figure><figure class="shot"><img src="assets/342fd6077b9a03857072a3978494acad.webp" alt="Distribution"><figcaption style="font-size:13px;color:#7F8BAE">Distribution</figcaption></figure><figure class="shot"><img src="assets/bbdcdecc717ced8881af428c2bc71153.webp" alt="Hidden balance"><figcaption style="font-size:13px;color:#7F8BAE">Hidden balance</figcaption></figure><figure class="shot"><img src="assets/63136b5efc5b1d8d995924830bb4b405.webp" alt="Send"><figcaption style="font-size:13px;color:#7F8BAE">Send</figcaption></figure><figure class="shot"><img src="assets/9dc0557470cf123e4bf043705ee9ccb9.webp" alt="2FA"><figcaption style="font-size:13px;color:#7F8BAE">2FA</figcaption></figure><figure class="shot"><img src="assets/a809fd9238fa6f3ae8ab8dd5b442a6e6.webp" alt="Transfer"><figcaption style="font-size:13px;color:#7F8BAE">Transfer</figcaption></figure>
+</div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:28px;border-top:1px solid rgba(255,255,255,0.1);padding-top:48px">
+<div style="display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start">
+<span class="mono" style="color:#D5F24D;padding-top:12px;width:48px">10</span>
+<div style="flex:1 1 520px;display:flex;flex-direction:column;gap:16px">
+<h2 class="h" style="font-size:clamp(30px,3.6vw,52px)">Profile</h2>
+<p class="p">Account info and VIP progress in one card, with quick access to the most used functions. Risky actions like Disable account are moved to Settings.</p>
+</div>
+</div>
+
+<div class="shots" style="display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start;padding:4px 0 8px 76px">
+<figure class="shot"><img src="assets/39a099ffcf843b3b3f10c9a18d65148d.webp" alt="Profile"><figcaption style="font-size:13px;color:#7F8BAE">Profile</figcaption></figure><figure class="shot"><img src="assets/eb42726d502fae4bf552f998b8b81889.webp" alt="Account information"><figcaption style="font-size:13px;color:#7F8BAE">Account information</figcaption></figure><figure class="shot"><img src="assets/a213e7120924db761976c11d5572e601.webp" alt="Settings"><figcaption style="font-size:13px;color:#7F8BAE">Settings</figcaption></figure>
+</div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:28px;border-top:1px solid rgba(255,255,255,0.1);padding-top:48px">
+<div style="display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start">
+<span class="mono" style="color:#D5F24D;padding-top:12px;width:48px">11</span>
+<div style="flex:1 1 520px;display:flex;flex-direction:column;gap:16px">
+<h2 class="h" style="font-size:clamp(30px,3.6vw,52px)">Conversion</h2>
+<p class="p">Swap one coin for another in one screen, with a clear error, a confirmation step and a success screen.</p>
+</div>
+</div>
+
+<div class="shots" style="display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start;padding:4px 0 8px 76px">
+<figure class="shot"><img src="assets/f29ff042231c7bf2dbf6e6351afa4b86.webp" alt="Filled"><figcaption style="font-size:13px;color:#7F8BAE">Filled</figcaption></figure><figure class="shot"><img src="assets/05f19976e313aa6ada95a7b226e816a3.webp" alt="Error"><figcaption style="font-size:13px;color:#7F8BAE">Error</figcaption></figure><figure class="shot"><img src="assets/276deb7746e6faca9e281984bdcafc23.webp" alt="Confirmation"><figcaption style="font-size:13px;color:#7F8BAE">Confirmation</figcaption></figure><figure class="shot"><img src="assets/9ccc411400315a0672af5bd4728903f0.webp" alt="Success"><figcaption style="font-size:13px;color:#7F8BAE">Success</figcaption></figure>
+</div>
+</section>
+
+
+
+<section style="border-radius:40px;background:radial-gradient(120% 80% at 50% 100%,#1B3B8F 0%,#121A38 45%,#0C1020 100%);padding:clamp(32px,6vw,80px) clamp(20px,4vw,64px);display:flex;flex-direction:column;gap:40px">
+<span class="lbl">Visual style</span>
+<h2 class="h" style="font-size:clamp(36px,5.6vw,84px)">Dark navy,<br>one <span class="lime">lime</span> signal</h2>
+<p class="p">Dark navy background and one bright lime color for the brand and main buttons. Price up and price down have their own colors, so the brand color never mixes with profit and loss. One font, Manrope, and one set of icons. The name Bitlime comes from bit + lime, so the name and the colors work together.</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap">
+<div class="card" style="padding:10px;width:150px;background:rgba(255,255,255,0.05)"><div style="font-size:14px;padding:2px 4px 10px">Background</div><div style="height:96px;border-radius:16px;border:1px solid rgba(255,255,255,0.1);background:#0C1020;display:flex;align-items:center;justify-content:center;font:500 13px 'JetBrains Mono',monospace;color:#EEF2FF">#0C1020</div></div><div class="card" style="padding:10px;width:150px;background:rgba(255,255,255,0.05)"><div style="font-size:14px;padding:2px 4px 10px">Surface</div><div style="height:96px;border-radius:16px;border:1px solid rgba(255,255,255,0.1);background:#19203B;display:flex;align-items:center;justify-content:center;font:500 13px 'JetBrains Mono',monospace;color:#EEF2FF">#19203B</div></div><div class="card" style="padding:10px;width:150px;background:rgba(255,255,255,0.05)"><div style="font-size:14px;padding:2px 4px 10px">Elevated</div><div style="height:96px;border-radius:16px;border:1px solid rgba(255,255,255,0.1);background:#212C4D;display:flex;align-items:center;justify-content:center;font:500 13px 'JetBrains Mono',monospace;color:#EEF2FF">#212C4D</div></div><div class="card" style="padding:10px;width:150px;background:rgba(255,255,255,0.05)"><div style="font-size:14px;padding:2px 4px 10px">Brand lime</div><div style="height:96px;border-radius:16px;border:1px solid rgba(255,255,255,0.1);background:#D5F24D;display:flex;align-items:center;justify-content:center;font:500 13px 'JetBrains Mono',monospace;color:#0C1020">#D5F24D</div></div><div class="card" style="padding:10px;width:150px;background:rgba(255,255,255,0.05)"><div style="font-size:14px;padding:2px 4px 10px">Price up</div><div style="height:96px;border-radius:16px;border:1px solid rgba(255,255,255,0.1);background:#A0DE28;display:flex;align-items:center;justify-content:center;font:500 13px 'JetBrains Mono',monospace;color:#0C1020">#A0DE28</div></div><div class="card" style="padding:10px;width:150px;background:rgba(255,255,255,0.05)"><div style="font-size:14px;padding:2px 4px 10px">Price down</div><div style="height:96px;border-radius:16px;border:1px solid rgba(255,255,255,0.1);background:#F86832;display:flex;align-items:center;justify-content:center;font:500 13px 'JetBrains Mono',monospace;color:#0C1020">#F86832</div></div>
+</div>
+<div style="display:flex;gap:40px;flex-wrap:wrap;align-items:flex-end">
+<div><div style="font-size:clamp(120px,14vw,200px);font-weight:600;letter-spacing:-0.06em;line-height:0.8">Aa</div><div style="font-size:15px;color:#A9B3D1;margin-top:12px">Manrope — one font for everything</div></div>
+<div style="display:flex;gap:16px"><div class="card" style="padding:20px;background:rgba(255,255,255,0.05)"><div style="font-size:40px;font-weight:600">32</div><div style="font-size:14px;color:#A9B3D1">between blocks</div></div><div class="card" style="padding:20px;background:rgba(255,255,255,0.05)"><div style="font-size:40px;font-weight:600">12</div><div style="font-size:14px;color:#A9B3D1">inside a block</div></div></div>
+</div>
+</section>
+
+
+
+<section style="display:flex;flex-direction:column;gap:28px">
+<span class="lbl">How to measure success</span>
+<h2 class="h" style="font-size:clamp(32px,4vw,56px)">The numbers I designed for</h2>
+<p class="p">The app hasn’t launched yet, so these are the metrics the decisions are built to move.</p>
+<div class="g4">
+<div class="card" style="padding:24px;display:flex;flex-direction:column;gap:10px"><div style="font-size:22px;font-weight:600;letter-spacing:-0.02em">Activation</div><div style="font-size:15px;line-height:1.5;color:#A9B3D1">How many users make a first deposit after signing up.</div></div><div class="card" style="padding:24px;display:flex;flex-direction:column;gap:10px"><div style="font-size:22px;font-weight:600;letter-spacing:-0.02em">Time to first action</div><div style="font-size:15px;line-height:1.5;color:#A9B3D1">How fast people go from opening the app to their first deposit or trade.</div></div><div class="card" style="padding:24px;display:flex;flex-direction:column;gap:10px"><div style="font-size:22px;font-weight:600;letter-spacing:-0.02em">Drop-off</div><div style="font-size:15px;line-height:1.5;color:#A9B3D1">Where people leave the deposit flow, especially at network selection.</div></div><div class="card" style="padding:24px;display:flex;flex-direction:column;gap:10px"><div style="font-size:22px;font-weight:600;letter-spacing:-0.02em">Sign-up rate</div><div style="font-size:15px;line-height:1.5;color:#A9B3D1">Whether the locked-balance screen brings more registrations than a regular promo banner.</div></div>
+</div>
+</section>
+
+
+
+<section style="display:flex;flex-direction:column;align-items:center;gap:28px;text-align:center">
+<h2 class="h" style="font-size:clamp(36px,5.6vw,84px)">Designed in Figma.<br><span class="lime">Shipped in React.</span></h2>
+<p class="p" style="text-align:center">Tokens from Figma become code. The key screens are rebuilt from the same components, documented in Storybook.</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+<a href="#" class="pill" style="background:#D5F24D;color:#0C1020">Open live app</a>
+<a href="#" class="pill" style="background:rgba(255,255,255,0.06);color:#EEF2FF;border:1px solid rgba(255,255,255,0.14)">Storybook</a>
+<a href="#" class="pill" style="background:rgba(255,255,255,0.06);color:#EEF2FF;border:1px solid rgba(255,255,255,0.14)">GitHub</a>
+</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:760px">
+<span class="mono" style="padding:10px 14px;border-radius:999px;border:1px solid rgba(255,255,255,0.14);color:#A9B3D1">React</span><span class="mono" style="padding:10px 14px;border-radius:999px;border:1px solid rgba(255,255,255,0.14);color:#A9B3D1">TypeScript</span><span class="mono" style="padding:10px 14px;border-radius:999px;border:1px solid rgba(255,255,255,0.14);color:#A9B3D1">Next.js</span><span class="mono" style="padding:10px 14px;border-radius:999px;border:1px solid rgba(255,255,255,0.14);color:#A9B3D1">Tailwind</span><span class="mono" style="padding:10px 14px;border-radius:999px;border:1px solid rgba(255,255,255,0.14);color:#A9B3D1">Radix UI</span><span class="mono" style="padding:10px 14px;border-radius:999px;border:1px solid rgba(255,255,255,0.14);color:#A9B3D1">Motion</span><span class="mono" style="padding:10px 14px;border-radius:999px;border:1px solid rgba(255,255,255,0.14);color:#A9B3D1">Storybook</span><span class="mono" style="padding:10px 14px;border-radius:999px;border:1px solid rgba(255,255,255,0.14);color:#A9B3D1">Vercel</span>
+</div>
+</section>
+
+
+
+<section style="border-top:1px solid rgba(255,255,255,0.1);padding-top:48px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap">
+<div><div class="mono" style="color:#7F8BAE">Next case</div><div style="font-size:clamp(40px,6vw,88px);font-weight:500;letter-spacing:-0.05em;margin-top:8px">Atria</div></div>
+<a href="index.html" class="pill" style="background:#EEF2FF;color:#0C1020">All cases</a>
+</section>
+
+
+
+</div>
+
+</body>
+</html>

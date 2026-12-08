@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atria — case study</title>
+</head>
+<body>
+
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#07080C}
+a{color:#A9A4FF}a:hover{color:#C4C0FF}
+.card{border:1px solid transparent;border-radius:16px;background:linear-gradient(160deg,#14151d,#0e0f15) padding-box,linear-gradient(135deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,.07) 22%,rgba(255,255,255,.04) 60%,rgba(160,155,255,.26) 100%) border-box;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+.lbl{font-size:14px;color:#8D93A5;letter-spacing:0.01em}
+.h{margin:0;font-weight:500;letter-spacing:-0.035em;line-height:1.05;color:#F2F3F7}
+.p{margin:0;font-size:18px;line-height:1.6;max-width:720px;color:#B4B9C8}
+.shot{display:block;width:100%;border-radius:12px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.pill{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 22px;border-radius:10px;font:400 15px 'Onest',sans-serif;text-decoration:none}
+.pri{background:linear-gradient(135deg,#8C86F0,#5A6CF0);color:#fff;box-shadow:0 8px 24px rgba(90,108,240,0.3)}
+.pri:hover{color:#fff;filter:brightness(1.04)}
+.sec{color:#ECEEF4;border:1px solid transparent;background:linear-gradient(180deg,#16171f,#111218) padding-box,linear-gradient(135deg,rgba(255,255,255,.28),rgba(255,255,255,.05) 50%,rgba(255,255,255,.12)) border-box}.sec:hover{color:#fff}
+.num{font-size:14px;color:#A9A4FF}
+@media (max-width:900px){.bricks img{width:240px!important}.bricks{gap:8px!important}.brow{gap:8px!important}.brow:nth-child(odd){transform:translateX(-180px)!important}.brow:nth-child(even){transform:translateX(-60px)!important}.g3,.g4,.two{grid-template-columns:minmax(0,1fr)!important}.wm{font-size:120px!important}}
+</style>
+
+
+<div style="font-family:'Onest',sans-serif;letter-spacing:0.012em;color:#ECEEF4;background:radial-gradient(1100px 700px at 18% -6%,rgba(98,92,190,.32),transparent 60%),radial-gradient(800px 560px at 95% 2%,rgba(60,90,170,.16),transparent 60%),#07080C;padding:24px clamp(16px,3vw,48px) 112px;box-sizing:border-box;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:112px">
+
+
+<div aria-hidden="true" class="wm" style="position:absolute;left:50%;top:110px;transform:translateX(-50%);font-size:clamp(140px,24vw,360px);font-weight:500;letter-spacing:-0.06em;line-height:0.85;pointer-events:none"><span style="display:block;color:rgba(255,255,255,0.045);-webkit-text-stroke:1px rgba(255,255,255,0.1)">Atria</span><span style="position:absolute;inset:0;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,0.75);-webkit-mask-image:linear-gradient(135deg,#000 0%,transparent 38%);mask-image:linear-gradient(135deg,#000 0%,transparent 38%)">Atria</span><span style="position:absolute;inset:0;color:transparent;-webkit-text-stroke:1.5px rgba(170,165,255,0.7);-webkit-mask-image:linear-gradient(135deg,transparent 62%,#000 100%);mask-image:linear-gradient(135deg,transparent 62%,#000 100%)">Atria</span></div>
+<header style="position:relative;display:flex;justify-content:space-between;align-items:center;font-size:14px">
+<a href="index.html" style="color:#B4B9C8;text-decoration:none">All cases</a>
+<span style="color:#8D93A5">Case 02 · Personal project · Web</span>
+</header>
+<section style="position:relative;padding-top:clamp(30px,calc(17vw - 40px),200px);display:flex;flex-direction:column;align-items:center;text-align:center;gap:24px">
+<h1 class="h" style="font-size:clamp(40px,6vw,88px)">A natal chart,<br>read like a dashboard</h1>
+<p style="margin:0;font-size:20px;line-height:1.5;color:#B4B9C8;max-width:620px">Scattered astrology apps, rebuilt into one calm product with the clarity of a fintech dashboard.</p>
+<a href="#" class="pill pri">Try the live demo</a>
+<div class="card" style="margin-top:32px;width:100%;overflow:hidden;padding:0;border-radius:20px"><img class="shot" src="assets/adc50021cdc897940a74c4ac1e458b7b.jpg" alt="My year page: year selector, chart of pressure, luck and change, event dots" style="aspect-ratio:1440/900;height:auto;border-radius:0"></div>
+</section>
+<section class="g4" style="position:relative">
+<div><div class="lbl">Role</div><div style="font-size:18px;margin-top:8px;line-height:1.4">Design and code, end to end</div></div>
+<div><div class="lbl">Built with</div><div style="font-size:18px;margin-top:8px;line-height:1.4">Claude Code</div></div>
+<div><div class="lbl">Timeline</div><div style="font-size:18px;margin-top:8px;line-height:1.4">First version in 2 hours, ~2 months of iterations</div></div>
+<div><div class="lbl">Pages</div><div style="font-size:18px;margin-top:8px;line-height:1.4">Onboarding · Profile · My year · Globe · Compatibility · 6 chart readings</div></div>
+</section>
+<section class="bricks" aria-label="Atria screens" style="margin:0 calc(-1 * clamp(16px,3vw,48px));overflow:hidden;display:flex;flex-direction:column;gap:12px;padding:12px 0 20px"><div class="brow" style="display:flex;gap:12px;transform:translateX(-340px)"><img src="assets/3f8adf08644c96cea55be52a2db0cf7a.jpg" alt="Create an account screen" style="flex:none;width:520px;aspect-ratio:1440/900;height:auto;border-radius:12px;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 14px 34px rgba(0,0,0,.5)"><img src="assets/0dd2c321706acfd9266b0eb0ea6cb59a.jpg" alt="Whole period chart screen" style="flex:none;width:520px;aspect-ratio:1440/900;height:auto;border-radius:12px;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 14px 34px rgba(0,0,0,.5)"><img src="assets/f001397727df32a0936754c9f6afc721.jpg" alt="Globe screen" style="flex:none;width:520px;aspect-ratio:1440/900;height:auto;border-radius:12px;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 14px 34px rgba(0,0,0,.5)"><img src="assets/781f9655faa321705670f26dc883bdff.jpg" alt="Profile readings screen" style="flex:none;width:520px;aspect-ratio:1440/900;height:auto;border-radius:12px;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 14px 34px rgba(0,0,0,.5)"></div><div class="brow" style="display:flex;gap:12px;transform:translateX(-74px)"><img src="assets/e8e0de515a8a1f12c6dd32940a941f0c.jpg" alt="Year tabs and period cards screen" style="flex:none;width:520px;aspect-ratio:1440/900;height:auto;border-radius:12px;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 14px 34px rgba(0,0,0,.5)"><img src="assets/5b558f4e97f41cf388754c5f02087d0b.jpg" alt="Globe turned to the Americas screen" style="flex:none;width:520px;aspect-ratio:1440/900;height:auto;border-radius:12px;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 14px 34px rgba(0,0,0,.5)"><img src="assets/38043b6012f8f52c7bc45c1215bd061d.jpg" alt="Profile screen" style="flex:none;width:520px;aspect-ratio:1440/900;height:auto;border-radius:12px;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 14px 34px rgba(0,0,0,.5)"><img src="assets/2de411528c2ec39f341c5dca078e2441.jpg" alt="Compatibility form screen" style="flex:none;width:520px;aspect-ratio:1440/900;height:auto;border-radius:12px;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 14px 34px rgba(0,0,0,.5)"></div><div class="brow" style="display:flex;gap:12px;transform:translateX(-340px)"><img src="assets/a3007040055022d3844ff55d919f5381.jpg" alt="Events by month screen" style="flex:none;width:520px;aspect-ratio:1440/900;height:auto;border-radius:12px;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 14px 34px rgba(0,0,0,.5)"><img src="assets/6a67de7058ccf970d7c6064cff0acddb.jpg" alt="Onboarding, birth data screen" style="flex:none;width:520px;aspect-ratio:1440/900;height:auto;border-radius:12px;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 14px 34px rgba(0,0,0,.5)"><img src="assets/adc50021cdc897940a74c4ac1e458b7b.jpg" alt="My year screen" style="flex:none;width:520px;aspect-ratio:1440/900;height:auto;border-radius:12px;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 14px 34px rgba(0,0,0,.5)"><img src="assets/79ea2c62fbbf282ef162bf5649130017.jpg" alt="Chart ready, some readings locked screen" style="flex:none;width:520px;aspect-ratio:1440/900;height:auto;border-radius:12px;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 14px 34px rgba(0,0,0,.5)"></div></section>
+
+
+
+<section style="display:flex;flex-direction:column;gap:24px;align-items:center;text-align:center">
+<span class="lbl">The problem</span>
+<h2 class="h" style="font-size:clamp(34px,5vw,72px)">Many apps,<br>no single picture</h2>
+<p class="p" style="text-align:center">Horoscopes live in one app, transits in another, the destiny matrix in a third. Each answers “what about today”, none shows the long view: when a hard period starts, how long it lasts, whether influences stack up or cancel out. To plan a move or a job change you have to collect it all by hand.</p>
+</section>
+<section class="card" style="padding:clamp(28px,4vw,56px);display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px;align-items:center">
+<div style="display:flex;flex-direction:column;gap:16px"><span class="lbl">The idea</span><h2 class="h" style="font-size:clamp(30px,3.6vw,52px)">Treat a birth chart like financial data</h2></div>
+<p class="p">In fintech I designed screens that turn messy market data into charts people can act on. Atria uses the same approach: one time axis, layered series with weights, legend toggles, and colours that mean something. Red is pressure, yellow is change, blue is fog, green is luck.</p>
+</section>
+
+
+
+<section style="display:flex;flex-direction:column;gap:48px">
+<div style="text-align:center;display:flex;flex-direction:column;gap:16px;align-items:center"><span class="lbl">Key decisions</span><h2 class="h" style="font-size:clamp(34px,5vw,72px)">What makes it readable</h2></div>
+
+<article class="card" style="padding:clamp(20px,3vw,40px);display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;gap:24px;flex-wrap:wrap;align-items:baseline"><span class="num">01</span><h3 class="h" style="font-size:clamp(26px,2.8vw,40px);flex:1 1 400px">A timeline instead of a list</h3></div>
+<p class="p">Thin lines on one time axis: pressure (Saturn, Pluto), fog (Neptune), change (Uranus, eclipses) and luck (Jupiter). Every exact event is a dot under the chart, and hovering a dot opens a card with the date and what it means. You see the shape of a year before reading a single detail.</p>
+<img class="shot" src="assets/b9e652ffc5e9f384e70ef3cf79fb56d4.jpg" alt="Year chart with thin coloured lines, matrix stripes, windows and event dots" style="aspect-ratio:2064/754;height:auto;border:1px solid rgba(255,255,255,.06)">
+</article>
+
+<article class="card" style="padding:clamp(20px,3vw,40px);display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;gap:24px;flex-wrap:wrap;align-items:baseline"><span class="num">02</span><h3 class="h" style="font-size:clamp(26px,2.8vw,40px);flex:1 1 400px">One year at a time</h3></div>
+<p class="p">The old page was a 30,000-pixel scroll through 17 years of events. Now a year selector drives the chart, and everything below it is grouped by year in tabs: periods, windows, best and hardest days, month by month. The page got ten times shorter, and nothing was removed.</p>
+<img class="shot" src="assets/e70498eeb4d670c9688b953611c0061e.jpg" alt="Year tabs from 2021 to 2037 with period cards for the selected year" style="aspect-ratio:2188/694;height:auto;border:1px solid rgba(255,255,255,.06)">
+</article>
+
+<article class="card" style="padding:clamp(20px,3vw,40px);display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;gap:24px;flex-wrap:wrap;align-items:baseline"><span class="num">03</span><h3 class="h" style="font-size:clamp(26px,2.8vw,40px);flex:1 1 400px">Windows for real-life questions</h3></div>
+<p class="p">Instead of planet jargon, the app answers three questions people actually ask. Each window lists the transits behind it, and the four strongest in every theme are starred.</p>
+<div class="g3" style="align-items:start"><div style="border-radius:12px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.06);padding:20px"><div style="font-size:19px;font-weight:500;color:#8C9BFF;margin-bottom:8px">When to change jobs</div><div style="padding:8px 0;border-top:1px solid rgba(255,255,255,.07);font-size:14px;line-height:1.4"><span style="color:#ECEEF4">★ 6 Oct – 22 Oct 2027</span><br><span style="color:#8D93A5">Jupiter on the MC; Jupiter in the 10th house (career)</span></div><div style="padding:8px 0;border-top:1px solid rgba(255,255,255,.07);font-size:14px;line-height:1.4"><span style="color:#ECEEF4">★ 17 Apr – 9 Jun 2028</span><br><span style="color:#8D93A5">Jupiter on the MC; Jupiter in the 10th house (career)</span></div><div style="padding:8px 0;border-top:1px solid rgba(255,255,255,.07);font-size:14px;line-height:1.4"><span style="color:#ECEEF4">★ 20 Jan – 14 Mar 2036</span><br><span style="color:#8D93A5">Jupiter in the 6th house (work); Saturn supports the career; Jupiter supports the MC</span></div><div style="padding:8px 0;border-top:1px solid rgba(255,255,255,.07);font-size:14px;line-height:1.4"><span style="color:#ECEEF4">★ 12 Oct 2037 – 9 Jan 2038</span><br><span style="color:#8D93A5">Jupiter on the career ruler (Mercury); Saturn on the MC; Jupiter on the work ruler (Venus)</span></div></div><div style="border-radius:12px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.06);padding:20px"><div style="font-size:19px;font-weight:500;color:#5CC8B8;margin-bottom:8px">When to move</div><div style="padding:8px 0;border-top:1px solid rgba(255,255,255,.07);font-size:14px;line-height:1.4"><span style="color:#ECEEF4">★ 29 Nov – 20 Dec 2029</span><br><span style="color:#8D93A5">Uranus on the home axis: a move; Jupiter supports the IC</span></div><div style="padding:8px 0;border-top:1px solid rgba(255,255,255,.07);font-size:14px;line-height:1.4"><span style="color:#ECEEF4">★ 18 Feb – 4 Mar 2034</span><br><span style="color:#8D93A5">Jupiter on the IC (home); Jupiter in the 4th house</span></div><div style="padding:8px 0;border-top:1px solid rgba(255,255,255,.07);font-size:14px;line-height:1.4"><span style="color:#ECEEF4">★ 12 Jul – 28 Jul 2035</span><br><span style="color:#8D93A5">Jupiter on the Moon; Jupiter gently supports the IC</span></div><div style="padding:8px 0;border-top:1px solid rgba(255,255,255,.07);font-size:14px;line-height:1.4"><span style="color:#ECEEF4">★ 25 Oct – 10 Nov 2035</span><br><span style="color:#8D93A5">Jupiter on the Moon; Jupiter gently supports the IC</span></div></div><div style="border-radius:12px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.06);padding:20px"><div style="font-size:19px;font-weight:500;color:#E58AB8;margin-bottom:8px">When to meet someone</div><div style="padding:8px 0;border-top:1px solid rgba(255,255,255,.07);font-size:14px;line-height:1.4"><span style="color:#ECEEF4">★ 25 May – 6 Jun 2030</span><br><span style="color:#8D93A5">Saturn on the Descendant: a serious relationship</span></div><div style="padding:8px 0;border-top:1px solid rgba(255,255,255,.07);font-size:14px;line-height:1.4"><span style="color:#ECEEF4">★ 6 Apr – 21 Apr 2034</span><br><span style="color:#8D93A5">Jupiter on Venus; eclipse on the partner axis</span></div><div style="padding:8px 0;border-top:1px solid rgba(255,255,255,.07);font-size:14px;line-height:1.4"><span style="color:#ECEEF4">★ 4 May – 15 Jun 2036</span><br><span style="color:#8D93A5">Jupiter in the 7th house; Jupiter on the Descendant; Uranus: an unexpected meeting</span></div><div style="padding:8px 0;border-top:1px solid rgba(255,255,255,.07);font-size:14px;line-height:1.4"><span style="color:#ECEEF4">★ 7 Oct – 25 Dec 2037</span><br><span style="color:#8D93A5">Jupiter supports Venus; Jupiter gently supports the Descendant</span></div></div></div>
+</article>
+
+<article class="card" style="padding:clamp(20px,3vw,40px);display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;gap:24px;align-items:baseline"><span class="num">04</span><h3 class="h" style="font-size:clamp(26px,2.8vw,40px)">Two systems, kept apart</h3></div>
+<p class="p">The destiny matrix runs as separate stripes above the chart, and the birth chart lives on its own page. Numerology never mixes with astronomical data, so it’s always clear where each signal comes from.</p>
+<img style="aspect-ratio:1914/1040;height:auto" class="shot" src="assets/039ffb31c04518b9f0dcd85ab01845a9.jpg" alt="Destiny matrix and natal chart side by side">
+</article>
+
+<article class="card two" style="padding:clamp(20px,3vw,40px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center">
+<div style="display:flex;flex-direction:column;gap:16px"><div style="display:flex;gap:24px;align-items:baseline"><span class="num">05</span><h3 class="h" style="font-size:clamp(26px,2.8vw,40px)">Where in the world</h3></div><p class="p">A globe of astro-lines: where each planet rises, sets or sits at its highest for this chart. Solid lines are rising and zenith, dashed are setting and below. Cities within about 100 km of the luckiest lines are marked, so “where should I move” gets a concrete answer.</p></div>
+<img class="shot" src="assets/0a6255134da2b306beb16be95fcdb5f9.jpg" alt="Dark globe with planet lines and the cities they cross" style="aspect-ratio:1250/1248;height:auto;max-width:560px;justify-self:center">
+</article>
+
+<article class="card" style="padding:clamp(20px,3vw,40px);display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;gap:24px;flex-wrap:wrap;align-items:baseline"><span class="num">06</span><h3 class="h" style="font-size:clamp(26px,2.8vw,40px);flex:1 1 400px">Honest about missing data</h3></div>
+<p class="p">Many people don’t know their exact birth time. Instead of guessing silently, onboarding says what will be unavailable — the Ascendant, houses, the partner and career points, the angle lines on the globe — and the summary shows those readings as locked until the time is added.</p>
+<div class="two" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start;background:rgba(255,255,255,.03);border-radius:12px;padding:24px">
+<img style="aspect-ratio:1400/2112;height:auto" class="shot" src="assets/8eb616d30927f84ab90d846f0996d286.jpg" alt="Birth data step with the unknown time switch on and a warning">
+<img style="aspect-ratio:1400/1800;height:auto" class="shot" src="assets/34e591e0f53075482a063ca33d95a100.jpg" alt="Summary step with unavailable readings greyed out">
+</div>
+</article>
+</section>
+
+
+
+<section style="display:flex;flex-direction:column;gap:28px">
+<span class="lbl">How it’s built</span>
+<h2 class="h" style="font-size:clamp(34px,5vw,72px)">Two hours to a first version,<br>two months to a product</h2>
+<p class="p">I built Atria with Claude Code: the first working version took about two hours, then I kept adding pages, rules and data for about two months. It’s a static site with no build step: one shared theme file restyles every page at once, so moving the whole product to a dark theme took a single file.</p>
+<div class="g4"><div class="card" style="padding:22px"><div class="lbl">First version</div><div style="font-size:22px;font-weight:500;letter-spacing:-0.02em;margin-top:8px">2 hours</div></div><div class="card" style="padding:22px"><div class="lbl">Iterations</div><div style="font-size:22px;font-weight:500;letter-spacing:-0.02em;margin-top:8px">~2 months, still growing</div></div><div class="card" style="padding:22px"><div class="lbl">Built with</div><div style="font-size:22px;font-weight:500;letter-spacing:-0.02em;margin-top:8px">Claude Code</div></div><div class="card" style="padding:22px"><div class="lbl">Stack</div><div style="font-size:22px;font-weight:500;letter-spacing:-0.02em;margin-top:8px">Static site, one shared theme</div></div></div>
+<div class="card" style="padding:24px"><div class="lbl" style="margin-bottom:12px">Calculation rules</div><div style="display:flex;flex-wrap:wrap;gap:8px"><span style="padding:8px 14px;border-radius:10px;background:rgba(255,255,255,.05);color:#C9CEDA;font-size:14px">Dates from Swiss Ephemeris</span><span style="padding:8px 14px;border-radius:10px;background:rgba(255,255,255,.05);color:#C9CEDA;font-size:14px">Orbs 2–3° for Jupiter and Saturn, 1–2° for outer planets</span><span style="padding:8px 14px;border-radius:10px;background:rgba(255,255,255,.05);color:#C9CEDA;font-size:14px">Applying aspects weigh more than separating ones</span><span style="padding:8px 14px;border-radius:10px;background:rgba(255,255,255,.05);color:#C9CEDA;font-size:14px">A planet’s station multiplies its effect ×1.5</span><span style="padding:8px 14px;border-radius:10px;background:rgba(255,255,255,.05);color:#C9CEDA;font-size:14px">Eclipses within 3° of the Sun, Moon and angles</span><span style="padding:8px 14px;border-radius:10px;background:rgba(255,255,255,.05);color:#C9CEDA;font-size:14px">Simultaneous aspects add up</span></div></div>
+</section>
+<section class="card" style="padding:clamp(28px,4vw,56px);display:flex;flex-direction:column;gap:16px">
+<span class="lbl">Honest note</span>
+<p style="margin:0;font-size:clamp(20px,2vw,26px);line-height:1.45;letter-spacing:-0.01em;max-width:900px">Astrology isn’t proven science. The curves show how strong transits are under classical rules, not a mood forecast, and turning those rules into numbers is my interpretation.</p>
+</section>
+
+
+
+<section style="display:flex;flex-direction:column;align-items:center;gap:24px;text-align:center">
+<h2 class="h" style="font-size:clamp(34px,5vw,72px)">See it live</h2>
+<p class="p" style="text-align:center">The demo runs on a fictional birth chart.</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><a href="#" class="pill pri">Open Atria</a><a href="#" class="pill sec">GitHub</a></div>
+</section>
+<section style="border-top:1px solid rgba(255,255,255,.08);padding-top:48px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap">
+<div><div class="lbl">Next case</div><a href="bitlime.html" style="display:block;font-size:clamp(40px,6vw,88px);font-weight:500;letter-spacing:-0.05em;margin-top:8px;text-decoration:none;color:#F2F3F7">Bitlime</a></div>
+<a href="index.html" class="pill pri">All cases</a>
+</section>
+
+
+
+</div>
+
+</body>
+</html>

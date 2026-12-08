@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anastasia Volkova — Portfolio</title>
+</head>
+<body>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500&amp;family=Manrope:wght@500&amp;family=Archivo:wght@400;500;600;800;900&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F2F1EC}
+a{color:#111}a:hover{color:#555}
+.disp{font-family:'Archivo',sans-serif;font-weight:900;letter-spacing:-0.045em;line-height:0.86;text-transform:uppercase;margin:0}
+.mono{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.02em;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
+.s6{grid-column:span 6}.s8{grid-column:span 8}.s2j{grid-column:span 2}.s4j{grid-column:span 4}.s7{grid-column:span 7}.s5{grid-column:span 5}.s4{grid-column:span 4}
+.marq{display:flex;gap:28px;white-space:nowrap;animation:mq 28s linear infinite}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.lime{background:linear-gradient(90deg,#F4FFD0,#C8F04B 55%,#8FD12A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lnk{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;border:1px solid #111;text-decoration:none;font:500 13px 'Archivo',sans-serif}
+.lnk.code{background:#111;color:#F2F1EC}.lnk.code:hover{background:#333;color:#fff}
+@media (max-width:900px){.s2j,.s4j,.s6,.s8,.s7,.s5,.s4{grid-column:span 12}.nav{display:none!important}.burger{display:inline-flex!important}#top{align-items:stretch!important;text-align:left!important;gap:22px!important;min-height:0!important}.heroLbl{position:static!important;order:0}.heroMeta{display:none}.heroRow,.heroMain,.heroHead{display:contents!important}.heroH1{order:1;font-size:48px!important;white-space:normal!important}.heroObj{order:2;align-self:center;width:220px!important}.heroH2{order:3;font-size:48px!important;white-space:normal!important}.heroP{order:4}.heroStats{order:5;display:flex!important}.heroBtn{order:6;justify-content:center}}
+.srh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tyw{display:inline-grid;justify-items:start;vertical-align:baseline}.tyw>*{grid-area:1/1}.ghost{visibility:hidden}
+.typer{white-space:nowrap}.typer::before{content:"code";animation:heroType 9.05s steps(1,end) infinite}
+@keyframes heroType{0.00%{content:"c"}1.44%{content:"co"}2.87%{content:"cod"}4.31%{content:"code"}23.43%{content:"cod"}24.20%{content:"co"}24.97%{content:"c"}25.75%{content:""}30.39%{content:"s"}31.82%{content:"sy"}33.26%{content:"sys"}34.70%{content:"syst"}36.13%{content:"syste"}37.57%{content:"system"}56.69%{content:"syste"}57.46%{content:"syst"}58.23%{content:"sys"}59.01%{content:"sy"}59.78%{content:"s"}60.55%{content:""}65.19%{content:"m"}66.63%{content:"mo"}68.07%{content:"mot"}69.50%{content:"moti"}70.94%{content:"motio"}72.38%{content:"motion"}91.49%{content:"motio"}92.27%{content:"moti"}93.04%{content:"mot"}93.81%{content:"mo"}94.59%{content:"m"}95.36%{content:""}100%{content:""}}
+.caret{display:inline-block;width:0.06em;height:0.82em;margin-left:0.04em;background:currentColor;vertical-align:-0.06em;animation:heroCaret 0.9s steps(1,end) infinite}
+@keyframes heroCaret{0%{opacity:1}50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.typer::before{animation:none;content:"code"}.caret{animation:none}}
+@media (max-width:900px){.mw{grid-template-columns:minmax(0,1fr)!important}}
+</style>
+
+
+<div style="font-family:'Archivo',sans-serif;color:#111;background:#F2F1EC;padding:20px clamp(16px,3vw,40px) 64px;box-sizing:border-box">
+
+<header style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:4px 0 20px">
+<a href="#top" style="font-weight:800;font-size:18px;letter-spacing:-0.02em;text-decoration:none">Anastasia Volkova</a>
+<nav class="nav" style="display:flex;gap:4px;background:#E4E2DA;border-radius:999px;padding:4px">
+<a href="#cases" style="padding:8px 14px;border-radius:999px;background:#111;color:#F2F1EC;text-decoration:none;font-size:13px">Cases</a>
+<a href="#cases" style="padding:8px 14px;text-decoration:none;font-size:13px">Code</a>
+<a href="#cases" style="padding:8px 14px;text-decoration:none;font-size:13px">Motion</a>
+<a href="#about" style="padding:8px 14px;text-decoration:none;font-size:13px">About</a>
+<a href="#experience" style="padding:8px 14px;text-decoration:none;font-size:13px">Experience</a>
+</nav>
+<div style="display:flex;gap:10px;align-items:center">
+<span class="mono" style="color:#555">RU / EN</span>
+<a href="#contact" class="lnk code">Contact</a>
+<button class="burger" aria-label="Menu" style="display:none;width:40px;height:40px;border-radius:50%;border:1px solid #111;background:transparent;align-items:center;justify-content:center;cursor:pointer"><svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M0 1h16M0 6h16M0 11h16" stroke="#111" stroke-width="1.6"></path></svg></button>
+</div>
+</header>
+
+<section id="top" style="position:relative;overflow:hidden;background:#0A0A0A;color:#F2F1EC;border-radius:28px;padding:clamp(24px,3vw,40px);min-height:clamp(600px,60vw,860px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;text-align:center">
+<span class="mono heroLbl" style="position:absolute;left:clamp(24px,3vw,40px);top:clamp(24px,3vw,40px);color:#9A9AA5">(01) Portfolio 2026</span>
+<span class="mono heroMeta" style="position:absolute;right:clamp(24px,3vw,40px);top:clamp(24px,3vw,40px);color:#9A9AA5">8+ years · 4 projects in code</span>
+<div class="heroMain" style="display:flex;align-items:center;gap:clamp(24px,3vw,48px)">
+<video class="heroObj" src="assets/390206ea9dd4ba104fc4f657f850a375.mp4" autoPlay="" muted="" loop="" playsInline="" aria-hidden="true" style="width:clamp(140px,12vw,170px);aspect-ratio:1;display:block;object-fit:cover"></video>
+<div class="heroHead" style="text-align:left">
+<h1 class="disp heroH1" style="font-size:clamp(48px,6.6vw,96px);white-space:nowrap">Product designer</h1>
+<h2 class="disp heroH2" style="font-size:clamp(48px,6.6vw,96px);color:#C8F04B;white-space:nowrap"><span class="srh">who ships code, system and motion</span><span aria-hidden="true">who ships <span class="tyw"><span class="ghost">system</span><span class="ghost">motion</span><span class="typer"><span class="caret"></span></span></span></span></h2>
+</div>
+</div>
+<div class="heroRow" style="position:absolute;left:clamp(24px,3vw,40px);right:clamp(24px,3vw,40px);bottom:clamp(24px,3vw,40px);display:flex;gap:24px;align-items:flex-end;justify-content:space-between">
+<p class="heroP" style="margin:0;font-size:18px;line-height:1.4;color:#B9B9C2;max-width:360px;text-align:left">Fintech and edtech products — designed in Figma, built in React.</p>
+<div class="heroStats" style="display:none;gap:32px;text-align:left">
+<div><div style="font-weight:800;font-size:36px;letter-spacing:-0.03em;line-height:1">8+</div><div style="font-size:13px;color:#B9B9C2">years in product &amp; motion</div></div>
+<div><div style="font-weight:800;font-size:36px;letter-spacing:-0.03em;line-height:1">4</div><div style="font-size:13px;color:#B9B9C2">projects in code</div></div>
+</div>
+<a href="#cases" class="lnk heroBtn" style="height:52px;padding:0 24px;font-size:16px;font-weight:600;background:#C8F04B;color:#111;border-color:#C8F04B">See cases</a>
+</div>
+</section>
+
+<div style="overflow:hidden;border-bottom:1px solid #111;padding:16px 0;margin-bottom:56px" aria-hidden="true">
+<div class="marq mono" style="font-size:14px">
+<span>Fintech</span><span>//</span><span>Crypto</span><span>//</span><span>E-commerce</span><span>//</span><span>EdTech</span><span>//</span><span>Design systems</span><span>//</span><span>React · TypeScript</span><span>//</span><span>Storybook</span><span>//</span><span>Motion · 3D</span><span>//</span>
+<span>Fintech</span><span>//</span><span>Crypto</span><span>//</span><span>E-commerce</span><span>//</span><span>EdTech</span><span>//</span><span>Design systems</span><span>//</span><span>React · TypeScript</span><span>//</span><span>Storybook</span><span>//</span><span>Motion · 3D</span><span>//</span>
+</div>
+</div>
+
+<section id="cases">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:28px">
+<h2 class="disp" style="font-size:clamp(40px,6vw,88px)">Selected<br>cases</h2>
+<span class="mono" style="color:#555">02 projects · both built in code</span>
+</div>
+
+<div class="grid">
+
+<article class="s6" style="display:flex;flex-direction:column;gap:14px">
+<div style="container-type:inline-size;position:relative;border-radius:24px;background:radial-gradient(120% 80% at 50% 100%,#1B3B8F 0%,#0E1A3A 45%,#0A1226 100%);color:#A9B6D8;aspect-ratio:4/4.4;display:flex;align-items:center;justify-content:center;overflow:hidden">
+<span class="mono" style="position:absolute;left:20px;top:18px">01</span>
+
+<span class="mono" style="position:absolute;right:16px;top:14px;background:#111;color:#C8F04B;padding:6px 10px;border-radius:999px">Built in code</span>
+
+
+<div aria-hidden="true" style="position:absolute;inset:0;background:radial-gradient(60% 45% at 70% 78%,rgba(43,80,230,0.75),rgba(43,80,230,0) 70%),radial-gradient(40% 30% at 85% 10%,rgba(200,240,75,0.16),rgba(200,240,75,0) 70%)"></div>
+<div style="position:absolute;left:7%;top:13%;text-align:left;font-family:'Manrope',sans-serif;font-weight:500;letter-spacing:-0.05em;line-height:0.98;font-size:clamp(26px,2.8vw,40px);color:#EEF2FF">Easy to start.<br><span class="lime">Nothing</span> left out.</div>
+<div style="position:absolute;left:5%;top:50%;width:40%;transform:rotate(-7deg);transform-origin:top left;border-radius:38px;padding:7px;background:#05070F;box-shadow:0 0 0 1px rgba(255,255,255,0.18),0 40px 80px rgba(0,0,0,0.6)"><div style="position:relative"><img src="assets/2ff627c0e60749c93d09e026a9ffa9bc.webp" alt="Bitlime trading pair screen with chart" style="width:100%;display:block;border-radius:31px;filter:brightness(0.8)"><span aria-hidden="true" style="position:absolute;left:50%;top:8px;transform:translateX(-50%);width:28%;height:18px;border-radius:999px;background:#000"></span></div></div>
+<div style="position:absolute;right:7%;top:33%;width:44%;transform:rotate(5deg);border-radius:40px;padding:8px;background:#05070F;box-shadow:0 0 0 1px rgba(255,255,255,0.22),0 50px 100px rgba(0,0,0,0.65)"><div style="position:relative"><img src="assets/0cecc9aca58338a48d449b2058e11e7b.webp" alt="Bitlime home screen for a new user" style="width:100%;display:block;border-radius:32px"><span aria-hidden="true" style="position:absolute;left:50%;top:9px;transform:translateX(-50%);width:28%;height:20px;border-radius:999px;background:#000"></span></div></div>
+<div style="position:absolute;left:7%;bottom:calc(6% + 84px);display:flex;align-items:center;gap:10px;padding:10px 16px 10px 10px;border-radius:999px;background:rgba(14,26,58,0.6);border:1px solid rgba(255,255,255,0.16);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#EEF2FF;font:600 14px 'Archivo',sans-serif;box-shadow:0 20px 40px rgba(0,0,0,0.4)"><span style="width:30px;height:30px;border-radius:50%;background:#C8F04B;display:flex;align-items:center;justify-content:center;font:700 12px 'JetBrains Mono',monospace;color:#0A1226">&lt;/&gt;</span>Design system in React<span style="color:#C8F04B">+ Storybook</span></div>
+<div style="position:absolute;left:7%;bottom:6%;padding:14px 18px;border-radius:20px;background:rgba(200,240,75,0.95);color:#0A1226;font-family:'Archivo',sans-serif;box-shadow:0 20px 40px rgba(0,0,0,0.4)"><div style="font-size:12px;font-weight:500">My role · end to end</div><div style="font-size:20px;font-weight:800;letter-spacing:-0.02em">Research → UI → Code</div></div>
+
+
+
+</div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap">
+<h3 style="margin:0;font-size:32px;font-weight:800;letter-spacing:-0.03em">Bitlime</h3>
+<span class="mono" style="color:#555">Crypto · Mobile · Code</span>
+</div>
+<p style="margin:0;font-size:16px;line-height:1.4;max-width:520px;color:#333">A crypto exchange for beginners that doesn’t make you feel like a trader. Rebuilt in code on its own design system.</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+
+<a href="bitlime.html" class="lnk">Read case</a>
+
+<a href="#" class="lnk code">Live app</a>
+
+<a href="#" class="lnk code">Storybook</a>
+
+<a href="#" class="lnk code">GitHub</a>
+
+</div>
+</article>
+
+<article class="s6" style="display:flex;flex-direction:column;gap:14px">
+<div style="container-type:inline-size;position:relative;border-radius:24px;background:#07080C;color:#ECEEF4;aspect-ratio:4/4.4;display:flex;align-items:center;justify-content:center;overflow:hidden">
+<span class="mono" style="position:absolute;left:20px;top:18px">02</span>
+
+<span class="mono" style="position:absolute;right:16px;top:14px;background:#111;color:#C8F04B;padding:6px 10px;border-radius:999px">Built in code</span>
+
+
+
+<div aria-hidden="true" style="position:absolute;inset:0;background:url(assets/ff352c59da5f8e9a14b74c65db3048b9.jpg) center top/cover no-repeat;opacity:0.5;mix-blend-mode:screen;-webkit-mask-image:linear-gradient(180deg,#000 35%,transparent 90%);mask-image:linear-gradient(180deg,#000 35%,transparent 90%)"></div>
+<div aria-hidden="true" style="position:absolute;inset:0;background:radial-gradient(70% 45% at 18% 0%,rgba(98,92,190,0.5),rgba(98,92,190,0) 70%),radial-gradient(55% 40% at 100% 35%,rgba(60,90,170,0.3),rgba(60,90,170,0) 70%)"></div>
+<div aria-hidden="true" style="position:absolute;left:0;right:0;top:4%;text-align:center;font-family:'Onest','Manrope',sans-serif;font-weight:500;letter-spacing:-0.06em;line-height:0.9;font-size:26cqw"><span style="display:block;color:rgba(255,255,255,0.05);-webkit-text-stroke:1px rgba(255,255,255,0.1)">Atria</span><span style="position:absolute;inset:0;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,0.75);-webkit-mask-image:linear-gradient(135deg,#000 0%,transparent 38%);mask-image:linear-gradient(135deg,#000 0%,transparent 38%)">Atria</span><span style="position:absolute;inset:0;color:transparent;-webkit-text-stroke:1.5px rgba(170,165,255,0.7);-webkit-mask-image:linear-gradient(135deg,transparent 62%,#000 100%);mask-image:linear-gradient(135deg,transparent 62%,#000 100%)">Atria</span></div>
+<div style="position:absolute;left:0;right:0;top:22%;text-align:center;font-family:'Onest','Manrope',sans-serif;font-weight:500;letter-spacing:-0.035em;line-height:1.08;font-size:4.2cqw;color:#F2F3F7">A natal chart,<br>read like a dashboard</div>
+<div style="position:absolute;left:2cqw;right:-17cqw;top:41%;border-radius:1.6cqw;border:1px solid transparent;background:linear-gradient(#0B0C12,#0B0C12) padding-box,linear-gradient(135deg,rgba(255,255,255,0.4),rgba(255,255,255,0.06) 30%,rgba(255,255,255,0.04) 65%,rgba(160,155,255,0.35)) border-box;box-shadow:0 30px 70px rgba(0,0,0,0.6);overflow:hidden">
+<div style="display:flex;align-items:center;gap:0.8cqw;padding:1.1cqw 1.6cqw;background:#14151D;border-bottom:1px solid rgba(255,255,255,0.07)"><span style="width:1.1cqw;height:1.1cqw;border-radius:50%;background:#FF5F57"></span><span style="width:1.1cqw;height:1.1cqw;border-radius:50%;background:#FEBC2E"></span><span style="width:1.1cqw;height:1.1cqw;border-radius:50%;background:#28C840"></span><span style="margin-left:3cqw;padding:0.5cqw 2.4cqw;border-radius:0.8cqw;background:rgba(255,255,255,0.05);font:400 1.3cqw 'Onest',sans-serif;color:#8D93A5">atria · my year</span></div>
+<img src="assets/adc50021cdc897940a74c4ac1e458b7b.jpg" alt="Atria My year page in the dark theme: year selector and a chart of pressure, luck and change" style="width:100%;display:block">
+</div>
+<div style="position:absolute;right:4cqw;top:31%;width:26cqw;aspect-ratio:1;border-radius:50%;overflow:hidden;background:#0B0C12;box-shadow:0 0 0 1px rgba(255,255,255,0.22),0 0 0 0.8cqw rgba(20,21,29,0.85),0 0 0 calc(0.8cqw + 1px) rgba(170,165,255,0.3),0 30px 60px rgba(0,0,0,0.6)"><img src="assets/5a94464e028e44866d2d1ae231e03971.jpg" alt="Atria globe with planet lines" style="width:104%;margin:-2% 0 0 -2%;display:block"></div>
+<div style="position:absolute;left:7%;bottom:calc(6% + 84px);display:flex;align-items:center;gap:10px;padding:10px 16px 10px 10px;border-radius:999px;border:1px solid transparent;background:linear-gradient(rgba(20,21,29,0.85),rgba(20,21,29,0.85)) padding-box,linear-gradient(135deg,rgba(255,255,255,0.4),rgba(255,255,255,0.06) 50%,rgba(160,155,255,0.35)) border-box;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#ECEEF4;font:600 14px 'Archivo',sans-serif;box-shadow:0 20px 40px rgba(0,0,0,0.45)"><span style="width:30px;height:30px;border-radius:50%;background:rgba(111,211,154,0.14);display:flex;align-items:center;justify-content:center"><span style="width:9px;height:9px;border-radius:50%;background:#6FD39A;box-shadow:0 0 10px rgba(111,211,154,0.9)"></span></span>Live users from Threads</div>
+<div style="position:absolute;left:7%;bottom:6%;padding:14px 18px;border-radius:20px;background:linear-gradient(135deg,#8C86F0,#5A6CF0);color:#fff;font-family:'Archivo',sans-serif;box-shadow:0 20px 40px rgba(90,108,240,0.4)"><div style="font-size:12px;font-weight:500;opacity:0.85">My role · solo</div><div style="font-size:20px;font-weight:800;letter-spacing:-0.02em">Design → Code</div></div>
+
+
+</div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap">
+<h3 style="margin:0;font-size:32px;font-weight:800;letter-spacing:-0.03em">Atria</h3>
+<span class="mono" style="color:#555">Natal chart · Pet project · Web · Code</span>
+</div>
+<p style="margin:0;font-size:16px;line-height:1.4;max-width:520px;color:#333">A natal chart read like a dashboard: a year-by-year timeline, an interactive globe of astro-lines and chart readings. Designed and built end to end with Claude Code.</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+
+<a href="atria.html" class="lnk">Read case</a>
+
+<a href="#" class="lnk code">Live app</a>
+
+<a href="#" class="lnk code">GitHub</a>
+
+</div>
+</article>
+
+</div>
+
+<div style="margin-top:96px">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;border-bottom:1px solid #111;padding-bottom:16px">
+<h2 style="margin:0;font-size:32px;font-weight:800;letter-spacing:-0.03em">More work</h2>
+<span class="mono" style="color:#555">Case studies on request</span>
+</div>
+
+<a href="uula.html" class="mw" style="display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,3fr);align-items:center;gap:12px 32px;padding:22px 0;border-bottom:1px solid #CFCCC2;text-decoration:none">
+<span style="display:flex;gap:24px;align-items:baseline"><span class="mono" style="color:#555">03</span><span style="font-size:clamp(28px,3.4vw,44px);font-weight:800;letter-spacing:-0.03em">UULA</span></span>
+<span style="font-size:15px;line-height:1.45;color:#333;text-align:left">3D assets, video and micro-interactions for Kuwait’s largest edtech app for schoolchildren.</span>
+<span class="mono" style="color:#555;text-align:left">EdTech · 3D · Motion</span>
+</a>
+
+<a href="lenovo.html" class="mw" style="display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,3fr);align-items:center;gap:12px 32px;padding:22px 0;border-bottom:1px solid #CFCCC2;text-decoration:none">
+<span style="display:flex;gap:24px;align-items:baseline"><span class="mono" style="color:#555">04</span><span style="font-size:clamp(28px,3.4vw,44px);font-weight:800;letter-spacing:-0.03em">Lenovo</span></span>
+<span style="font-size:15px;line-height:1.45;color:#333;text-align:left">Redesign of the full laptop purchase path: catalog, configurator, checkout. Expected conversion +8–12%; the configurator works live.</span>
+<span class="mono" style="color:#555;text-align:left">E-commerce · Web · Code · 2021–2022</span>
+</a>
+
+<a href="#" class="mw" style="display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,3fr);align-items:center;gap:12px 32px;padding:22px 0;border-bottom:1px solid #CFCCC2;text-decoration:none">
+<span style="display:flex;gap:24px;align-items:baseline"><span class="mono" style="color:#555">05</span><span style="font-size:clamp(28px,3.4vw,44px);font-weight:800;letter-spacing:-0.03em">Sber</span></span>
+<span style="font-size:15px;line-height:1.45;color:#333;text-align:left">Redesign of the brokerage app on iOS, Android and desktop: account, asset card, transaction history. −17% drop-off, −20% time to action, CSAT +9%.</span>
+<span class="mono" style="color:#555;text-align:left">Fintech · iOS · Android · Web · 2021–2022</span>
+</a>
+
+<a href="akiva.html" class="mw" style="display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,3fr);align-items:center;gap:12px 32px;padding:22px 0;border-bottom:1px solid #CFCCC2;text-decoration:none">
+<span style="display:flex;gap:24px;align-items:baseline"><span class="mono" style="color:#555">06</span><span style="font-size:clamp(28px,3.4vw,44px);font-weight:800;letter-spacing:-0.03em">Akiva</span></span>
+<span style="font-size:15px;line-height:1.45;color:#333;text-align:left">AI-driven marketing system on n8n and AI agents. 14× growth in a week at $0.13 CPC.</span>
+<span class="mono" style="color:#555;text-align:left">AI tool · n8n</span>
+</a>
+
+<a href="#" class="mw" style="display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,3fr);align-items:center;gap:12px 32px;padding:22px 0;border-bottom:1px solid #CFCCC2;text-decoration:none">
+<span style="display:flex;gap:24px;align-items:baseline"><span class="mono" style="color:#555">07</span><span style="font-size:clamp(28px,3.4vw,44px);font-weight:800;letter-spacing:-0.03em">Motion</span></span>
+<span style="font-size:15px;line-height:1.45;color:#333;text-align:left">Seven years of motion design: product animation, localized video for 10 languages, 3D.</span>
+<span class="mono" style="color:#555;text-align:left">After Effects · Lottie · Blender</span>
+</a>
+
+<a href="#" class="mw" style="display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,3fr);align-items:center;gap:12px 32px;padding:22px 0;border-bottom:1px solid #CFCCC2;text-decoration:none">
+<span style="display:flex;gap:24px;align-items:baseline"><span class="mono" style="color:#555">08</span><span style="font-size:clamp(28px,3.4vw,44px);font-weight:800;letter-spacing:-0.03em">Spedia</span></span>
+<span style="font-size:15px;line-height:1.45;color:#333;text-align:left">Onboarding and in-app redesign for the same edtech product. In progress — details on request.</span>
+<span class="mono" style="color:#555;text-align:left">EdTech · Mobile</span>
+</a>
+
+</div>
+</section>
+
+<section id="about" style="margin-top:120px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px" class="about">
+<div style="grid-column:span 12;border-bottom:1px solid #111;padding-bottom:20px;margin-bottom:28px">
+<h2 class="disp" style="font-size:clamp(40px,6vw,88px)">About</h2>
+</div>
+
+<div class="s4" style="display:flex;align-items:flex-start;gap:16px">
+<img src="assets/e5157fd100ef3cd66f9bed6673a7c051.webp" alt="Anastasia Volkova" style="width:64px;height:64px;flex:none;border-radius:50%;object-fit:cover;display:block">
+<div><div style="font-size:18px;font-weight:800;letter-spacing:-0.02em">Anastasia Volkova</div><div style="font-size:14px;color:#555;margin-top:2px">Product Designer &amp; Design Engineer</div></div>
+</div>
+<p class="s8" style="margin:0;font-size:clamp(24px,2.6vw,38px);line-height:1.2;font-weight:500;letter-spacing:-0.025em">Product designer with a motion background. I design transitions, states and animation from the start, so engineering can ship them as they are — and now I build them in React myself.</p>
+
+<div style="grid-column:span 12;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px;border-top:1px solid #CFCCC2;margin-top:48px;padding-top:28px">
+<div class="s4" style="display:flex;flex-direction:column;gap:12px">
+<span class="mono" style="color:#555">Background</span>
+<p style="margin:0;font-size:16px;line-height:1.5;color:#333">Fintech and edtech. International English-speaking teams, mentoring and small-team lead experience. AI is part of my workflow: Claude Code, Figma MCP, Midjourney, custom agents for synthetic research.</p>
+</div>
+<div class="s4" style="display:flex;flex-direction:column;gap:12px">
+<span class="mono" style="color:#555">Tools</span>
+<div style="display:flex;gap:6px;flex-wrap:wrap"><span class="lnk" style="cursor:default;height:32px;padding:0 12px">Figma</span><span class="lnk" style="cursor:default;height:32px;padding:0 12px">After Effects</span><span class="lnk" style="cursor:default;height:32px;padding:0 12px">Lottie</span><span class="lnk" style="cursor:default;height:32px;padding:0 12px">Blender</span><span class="lnk" style="cursor:default;height:32px;padding:0 12px">Midjourney</span><span class="lnk" style="cursor:default;height:32px;padding:0 12px">n8n</span></div>
+<div style="display:flex;gap:6px;flex-wrap:wrap"><span class="lnk code" style="cursor:default;height:32px;padding:0 12px">React</span><span class="lnk code" style="cursor:default;height:32px;padding:0 12px">TypeScript</span><span class="lnk code" style="cursor:default;height:32px;padding:0 12px">Next.js</span><span class="lnk code" style="cursor:default;height:32px;padding:0 12px">Tailwind</span><span class="lnk code" style="cursor:default;height:32px;padding:0 12px">Storybook</span><span class="lnk code" style="cursor:default;height:32px;padding:0 12px">Motion</span><span class="lnk code" style="cursor:default;height:32px;padding:0 12px">Claude Code</span></div>
+</div>
+<div class="s4" style="display:flex;flex-direction:column;gap:12px">
+<span class="mono" style="color:#555">Details</span>
+<div style="display:flex;flex-direction:column;gap:10px;font-size:16px">
+<div style="display:flex;justify-content:space-between;gap:12px"><span style="color:#555">Based in</span><span>Almaty · UTC+5</span></div>
+<div style="display:flex;justify-content:space-between;gap:12px"><span style="color:#555">Open to</span><span>Remote · Relocation</span></div>
+<div style="display:flex;justify-content:space-between;gap:12px"><span style="color:#555">Languages</span><span>English · Russian</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="experience" style="margin-top:120px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;border-bottom:1px solid #111;padding-bottom:20px">
+<h2 class="disp" style="font-size:clamp(40px,6vw,88px)">Experience</h2>
+<a href="#" class="lnk">Download CV</a>
+</div>
+
+<article style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px;padding:32px 0;border-bottom:1px solid #CFCCC2" class="job">
+<span class="mono s2j" style="color:#555;padding-top:8px">2026</span>
+<div class="s4j"><h3 style="margin:0;font-size:clamp(24px,2.4vw,32px);font-weight:800;letter-spacing:-0.03em;line-height:1.1">Spedia</h3><div style="font-size:15px;color:#555;margin-top:6px">Product Designer</div></div>
+<p class="s4j" style="margin:0;font-size:16px;line-height:1.5;color:#333">Redesign of onboarding and in-app pages for an edtech app for schoolchildren in Kuwait.</p>
+<div class="s2j" style="display:flex;flex-direction:column;gap:8px">
+
+</div>
+</article>
+
+<article style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px;padding:32px 0;border-bottom:1px solid #CFCCC2" class="job">
+<span class="mono s2j" style="color:#555;padding-top:8px">2022 — 2025</span>
+<div class="s4j"><h3 style="margin:0;font-size:clamp(24px,2.4vw,32px);font-weight:800;letter-spacing:-0.03em;line-height:1.1">UULA Technologies</h3><div style="font-size:15px;color:#555;margin-top:6px">UI Designer · 3D &amp; Product Visual</div></div>
+<p class="s4j" style="margin:0;font-size:16px;line-height:1.5;color:#333">Interfaces, assets for A/B tests, 3D and Lottie animation. Brought AI into illustration production.</p>
+<div class="s2j" style="display:flex;flex-direction:column;gap:8px">
+<div><div style="font-size:26px;font-weight:800;letter-spacing:-0.03em;line-height:1">−20%</div><div style="font-size:13px;color:#555">time to market</div></div><div><div style="font-size:26px;font-weight:800;letter-spacing:-0.03em;line-height:1">1 week</div><div style="font-size:13px;color:#555">illustration cycle, was weeks</div></div>
+</div>
+</article>
+
+<article style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px;padding:32px 0;border-bottom:1px solid #CFCCC2" class="job">
+<span class="mono s2j" style="color:#555;padding-top:8px">2021 — 2022</span>
+<div class="s4j"><h3 style="margin:0;font-size:clamp(24px,2.4vw,32px);font-weight:800;letter-spacing:-0.03em;line-height:1.1">Outside Digital</h3><div style="font-size:15px;color:#555;margin-top:6px">UX/UI Designer</div></div>
+<p class="s4j" style="margin:0;font-size:16px;line-height:1.5;color:#333">Web and mobile for international clients: Sber brokerage account redesign, Lenovo e-commerce redesign.</p>
+<div class="s2j" style="display:flex;flex-direction:column;gap:8px">
+<div><div style="font-size:26px;font-weight:800;letter-spacing:-0.03em;line-height:1">+12–15%</div><div style="font-size:13px;color:#555">section visits</div></div><div><div style="font-size:26px;font-weight:800;letter-spacing:-0.03em;line-height:1">−18%</div><div style="font-size:13px;color:#555">balance support requests</div></div>
+</div>
+</article>
+
+<article style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px;padding:32px 0;border-bottom:1px solid #CFCCC2" class="job">
+<span class="mono s2j" style="color:#555;padding-top:8px">2019 — 2021</span>
+<div class="s4j"><h3 style="margin:0;font-size:clamp(24px,2.4vw,32px);font-weight:800;letter-spacing:-0.03em;line-height:1.1">Dataduck</h3><div style="font-size:15px;color:#555;margin-top:6px">Motion Designer</div></div>
+<p class="s4j" style="margin:0;font-size:16px;line-height:1.5;color:#333">Training and marketing video for an international fintech product; localization system for 10 languages.</p>
+<div class="s2j" style="display:flex;flex-direction:column;gap:8px">
+<div><div style="font-size:26px;font-weight:800;letter-spacing:-0.03em;line-height:1">−40%</div><div style="font-size:13px;color:#555">localization cost</div></div><div><div style="font-size:26px;font-weight:800;letter-spacing:-0.03em;line-height:1">−50%</div><div style="font-size:13px;color:#555">time to new markets</div></div>
+</div>
+</article>
+
+</section>
+
+<footer id="contact" style="margin-top:96px;border-top:1px solid #111;padding-top:32px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap">
+<h2 class="disp" style="font-size:clamp(40px,7vw,112px)">Let’s talk</h2>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<a href="mailto:volkova.workpost@gmail.com" class="lnk code">Email</a>
+<a href="#" class="lnk">Telegram</a>
+<a href="#" class="lnk">LinkedIn</a>
+<a href="#" class="lnk">GitHub</a>
+<a href="#" class="lnk">CV</a>
+</div>
+</footer>
+</div>
+
+</body>
+</html>
