@@ -16,12 +16,17 @@ a{color:#111}a:hover{color:#555}
 .mono{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.02em;text-transform:uppercase}
 .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
 .s6{grid-column:span 6}.s8{grid-column:span 8}.s2j{grid-column:span 2}.s4j{grid-column:span 4}.s7{grid-column:span 7}.s5{grid-column:span 5}.s4{grid-column:span 4}
-.marq{display:flex;gap:28px;white-space:nowrap;animation:mq 28s linear infinite}
+.marq{display:flex;width:max-content;white-space:nowrap;animation:mq 40s linear infinite}
+.marq span{padding-right:28px}
+.mw:last-of-type{border-bottom:none!important}
+.job:last-of-type{border-bottom:none!important}
 @keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .lime{background:linear-gradient(90deg,#F4FFD0,#C8F04B 55%,#8FD12A);-webkit-background-clip:text;background-clip:text;color:transparent}
 .lnk{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;border:1px solid #111;text-decoration:none;font:500 13px 'Archivo',sans-serif}
 .lnk.code{background:#111;color:#F2F1EC}.lnk.code:hover{background:#333;color:#fff}
-@media (max-width:900px){.s2j,.s4j,.s6,.s8,.s7,.s5,.s4{grid-column:span 12}.nav{display:none!important}.burger{display:inline-flex!important}#top{align-items:stretch!important;text-align:left!important;gap:22px!important;min-height:0!important}.heroLbl{position:static!important;order:0}.heroMeta{display:none}.heroRow,.heroMain,.heroHead{display:contents!important}.heroH1{order:1;font-size:48px!important;white-space:normal!important}.heroObj{order:2;align-self:center;width:220px!important}.heroH2{order:3;font-size:48px!important;white-space:normal!important}.heroP{order:4}.heroStats{order:5;display:flex!important}.heroBtn{order:6;justify-content:center}}
+@media (max-width:900px){
+.reels{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.revs{grid-template-columns:1fr!important}.s2j,.s4j,.s6,.s8,.s7,.s5,.s4{grid-column:span 12}.nav{display:none!important}.burger{display:inline-flex!important}#top{align-items:stretch!important;text-align:left!important;gap:22px!important;min-height:0!important}.heroLbl{position:static!important;order:0}.heroMeta{display:none}.heroRow,.heroMain,.heroHead{display:contents!important}.heroH1{order:1;font-size:48px!important;white-space:normal!important}.heroObj{order:2;align-self:center;width:220px!important}.heroH2{order:3;font-size:48px!important;white-space:normal!important}.heroP{order:4}.heroStats{order:5;display:flex!important}.heroBtn{order:6;justify-content:center}}
 .srh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .tyw{display:inline-grid;justify-items:start;vertical-align:baseline}.tyw>*{grid-area:1/1}.ghost{visibility:hidden}
 .typer{white-space:nowrap}.typer::before{content:"code";animation:heroType 9.05s steps(1,end) infinite}
@@ -71,8 +76,10 @@ a{color:#111}a:hover{color:#555}
 </div>
 </section>
 
-<div style="overflow:hidden;border-bottom:1px solid #111;padding:16px 0;margin-bottom:56px" aria-hidden="true">
+<div style="overflow:hidden;padding:16px 0;margin-bottom:56px" aria-hidden="true">
 <div class="marq mono" style="font-size:14px">
+<span>Fintech</span><span>//</span><span>Crypto</span><span>//</span><span>E-commerce</span><span>//</span><span>EdTech</span><span>//</span><span>Design systems</span><span>//</span><span>React · TypeScript</span><span>//</span><span>Storybook</span><span>//</span><span>Motion · 3D</span><span>//</span>
+<span>Fintech</span><span>//</span><span>Crypto</span><span>//</span><span>E-commerce</span><span>//</span><span>EdTech</span><span>//</span><span>Design systems</span><span>//</span><span>React · TypeScript</span><span>//</span><span>Storybook</span><span>//</span><span>Motion · 3D</span><span>//</span>
 <span>Fintech</span><span>//</span><span>Crypto</span><span>//</span><span>E-commerce</span><span>//</span><span>EdTech</span><span>//</span><span>Design systems</span><span>//</span><span>React · TypeScript</span><span>//</span><span>Storybook</span><span>//</span><span>Motion · 3D</span><span>//</span>
 <span>Fintech</span><span>//</span><span>Crypto</span><span>//</span><span>E-commerce</span><span>//</span><span>EdTech</span><span>//</span><span>Design systems</span><span>//</span><span>React · TypeScript</span><span>//</span><span>Storybook</span><span>//</span><span>Motion · 3D</span><span>//</span>
 </div>
@@ -81,7 +88,7 @@ a{color:#111}a:hover{color:#555}
 <section id="cases">
 <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:28px">
 <h2 class="disp" style="font-size:clamp(40px,6vw,88px)">Selected<br>cases</h2>
-<span class="mono" style="color:#555">02 projects · both built in code</span>
+<span class="mono" style="color:#555">Product · Audit · Code</span>
 </div>
 
 <div class="grid">
@@ -122,39 +129,21 @@ a{color:#111}a:hover{color:#555}
 </article>
 
 <article class="s6" style="display:flex;flex-direction:column;gap:14px">
-<div style="container-type:inline-size;position:relative;border-radius:24px;background:#07080C;color:#ECEEF4;aspect-ratio:4/4.4;display:flex;align-items:center;justify-content:center;overflow:hidden">
+<div style="container-type:inline-size;position:relative;border-radius:24px;background:#B8A6FF;color:#111;aspect-ratio:4/4.4;display:flex;align-items:center;justify-content:center;overflow:hidden">
 <span class="mono" style="position:absolute;left:20px;top:18px">02</span>
 
-<span class="mono" style="position:absolute;right:16px;top:14px;background:#111;color:#C8F04B;padding:6px 10px;border-radius:999px">Built in code</span>
 
 
-
-<div aria-hidden="true" style="position:absolute;inset:0;background:url(assets/ff352c59da5f8e9a14b74c65db3048b9.jpg) center top/cover no-repeat;opacity:0.5;mix-blend-mode:screen;-webkit-mask-image:linear-gradient(180deg,#000 35%,transparent 90%);mask-image:linear-gradient(180deg,#000 35%,transparent 90%)"></div>
-<div aria-hidden="true" style="position:absolute;inset:0;background:radial-gradient(70% 45% at 18% 0%,rgba(98,92,190,0.5),rgba(98,92,190,0) 70%),radial-gradient(55% 40% at 100% 35%,rgba(60,90,170,0.3),rgba(60,90,170,0) 70%)"></div>
-<div aria-hidden="true" style="position:absolute;left:0;right:0;top:4%;text-align:center;font-family:'Onest','Manrope',sans-serif;font-weight:500;letter-spacing:-0.06em;line-height:0.9;font-size:26cqw"><span style="display:block;color:rgba(255,255,255,0.05);-webkit-text-stroke:1px rgba(255,255,255,0.1)">Atria</span><span style="position:absolute;inset:0;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,0.75);-webkit-mask-image:linear-gradient(135deg,#000 0%,transparent 38%);mask-image:linear-gradient(135deg,#000 0%,transparent 38%)">Atria</span><span style="position:absolute;inset:0;color:transparent;-webkit-text-stroke:1.5px rgba(170,165,255,0.7);-webkit-mask-image:linear-gradient(135deg,transparent 62%,#000 100%);mask-image:linear-gradient(135deg,transparent 62%,#000 100%)">Atria</span></div>
-<div style="position:absolute;left:0;right:0;top:22%;text-align:center;font-family:'Onest','Manrope',sans-serif;font-weight:500;letter-spacing:-0.035em;line-height:1.08;font-size:4.2cqw;color:#F2F3F7">A natal chart,<br>read like a dashboard</div>
-<div style="position:absolute;left:2cqw;right:-17cqw;top:41%;border-radius:1.6cqw;border:1px solid transparent;background:linear-gradient(#0B0C12,#0B0C12) padding-box,linear-gradient(135deg,rgba(255,255,255,0.4),rgba(255,255,255,0.06) 30%,rgba(255,255,255,0.04) 65%,rgba(160,155,255,0.35)) border-box;box-shadow:0 30px 70px rgba(0,0,0,0.6);overflow:hidden">
-<div style="display:flex;align-items:center;gap:0.8cqw;padding:1.1cqw 1.6cqw;background:#14151D;border-bottom:1px solid rgba(255,255,255,0.07)"><span style="width:1.1cqw;height:1.1cqw;border-radius:50%;background:#FF5F57"></span><span style="width:1.1cqw;height:1.1cqw;border-radius:50%;background:#FEBC2E"></span><span style="width:1.1cqw;height:1.1cqw;border-radius:50%;background:#28C840"></span><span style="margin-left:3cqw;padding:0.5cqw 2.4cqw;border-radius:0.8cqw;background:rgba(255,255,255,0.05);font:400 1.3cqw 'Onest',sans-serif;color:#8D93A5">atria · my year</span></div>
-<img src="assets/adc50021cdc897940a74c4ac1e458b7b.jpg" alt="Atria My year page in the dark theme: year selector and a chart of pressure, luck and change" style="width:100%;display:block">
-</div>
-<div style="position:absolute;right:4cqw;top:31%;width:26cqw;aspect-ratio:1;border-radius:50%;overflow:hidden;background:#0B0C12;box-shadow:0 0 0 1px rgba(255,255,255,0.22),0 0 0 0.8cqw rgba(20,21,29,0.85),0 0 0 calc(0.8cqw + 1px) rgba(170,165,255,0.3),0 30px 60px rgba(0,0,0,0.6)"><img src="assets/5a94464e028e44866d2d1ae231e03971.jpg" alt="Atria globe with planet lines" style="width:104%;margin:-2% 0 0 -2%;display:block"></div>
-<div style="position:absolute;left:7%;bottom:calc(6% + 84px);display:flex;align-items:center;gap:10px;padding:10px 16px 10px 10px;border-radius:999px;border:1px solid transparent;background:linear-gradient(rgba(20,21,29,0.85),rgba(20,21,29,0.85)) padding-box,linear-gradient(135deg,rgba(255,255,255,0.4),rgba(255,255,255,0.06) 50%,rgba(160,155,255,0.35)) border-box;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#ECEEF4;font:600 14px 'Archivo',sans-serif;box-shadow:0 20px 40px rgba(0,0,0,0.45)"><span style="width:30px;height:30px;border-radius:50%;background:rgba(111,211,154,0.14);display:flex;align-items:center;justify-content:center"><span style="width:9px;height:9px;border-radius:50%;background:#6FD39A;box-shadow:0 0 10px rgba(111,211,154,0.9)"></span></span>Live users from Threads</div>
-<div style="position:absolute;left:7%;bottom:6%;padding:14px 18px;border-radius:20px;background:linear-gradient(135deg,#8C86F0,#5A6CF0);color:#fff;font-family:'Archivo',sans-serif;box-shadow:0 20px 40px rgba(90,108,240,0.4)"><div style="font-size:12px;font-weight:500;opacity:0.85">My role · solo</div><div style="font-size:20px;font-weight:800;letter-spacing:-0.02em">Design → Code</div></div>
-
-
+<span class="mono" style="opacity:0.7">[Cover — in progress]</span>
 </div>
 <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap">
-<h3 style="margin:0;font-size:32px;font-weight:800;letter-spacing:-0.03em">Atria</h3>
-<span class="mono" style="color:#555">Natal chart · Pet project · Web · Code</span>
+<h3 style="margin:0;font-size:32px;font-weight:800;letter-spacing:-0.03em">Spedia</h3>
+<span class="mono" style="color:#555">EdTech · Mobile</span>
 </div>
-<p style="margin:0;font-size:16px;line-height:1.4;max-width:520px;color:#333">A natal chart read like a dashboard: a year-by-year timeline, an interactive globe of astro-lines and chart readings. Designed and built end to end with Claude Code.</p>
+<p style="margin:0;font-size:16px;line-height:1.4;max-width:520px;color:#333">A full UX audit and redesign of an edtech app for schoolchildren in Kuwait: onboarding, learning flows and in-app pages.</p>
 <div style="display:flex;gap:8px;flex-wrap:wrap">
 
-<a href="atria.html" class="lnk">Read case</a>
-
-<a href="#" class="lnk code">Live app</a>
-
-<a href="#" class="lnk code">GitHub</a>
+<a href="#" class="lnk">Ask for details</a>
 
 </div>
 </article>
@@ -191,19 +180,36 @@ a{color:#111}a:hover{color:#555}
 <span class="mono" style="color:#555;text-align:left">AI tool · n8n</span>
 </a>
 
-<a href="#" class="mw" style="display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,3fr);align-items:center;gap:12px 32px;padding:22px 0;border-bottom:1px solid #CFCCC2;text-decoration:none">
-<span style="display:flex;gap:24px;align-items:baseline"><span class="mono" style="color:#555">07</span><span style="font-size:clamp(28px,3.4vw,44px);font-weight:800;letter-spacing:-0.03em">Motion</span></span>
-<span style="font-size:15px;line-height:1.45;color:#333;text-align:left">Seven years of motion design: product animation, localized video for 10 languages, 3D.</span>
-<span class="mono" style="color:#555;text-align:left">After Effects · Lottie · Blender</span>
-</a>
-
-<a href="#" class="mw" style="display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,3fr);align-items:center;gap:12px 32px;padding:22px 0;border-bottom:1px solid #CFCCC2;text-decoration:none">
-<span style="display:flex;gap:24px;align-items:baseline"><span class="mono" style="color:#555">08</span><span style="font-size:clamp(28px,3.4vw,44px);font-weight:800;letter-spacing:-0.03em">Spedia</span></span>
-<span style="font-size:15px;line-height:1.45;color:#333;text-align:left">Onboarding and in-app redesign for the same edtech product. In progress — details on request.</span>
-<span class="mono" style="color:#555;text-align:left">EdTech · Mobile</span>
+<a href="atria.html" class="mw" style="display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,3fr);align-items:center;gap:12px 32px;padding:22px 0;border-bottom:1px solid #CFCCC2;text-decoration:none">
+<span style="display:flex;gap:24px;align-items:baseline"><span class="mono" style="color:#555">07</span><span style="font-size:clamp(28px,3.4vw,44px);font-weight:800;letter-spacing:-0.03em">Atria</span></span>
+<span style="font-size:15px;line-height:1.45;color:#333;text-align:left">A natal chart read like a dashboard: a year-by-year timeline, an interactive globe of astro-lines and chart readings. Designed and built end to end with Claude Code.</span>
+<span class="mono" style="color:#555;text-align:left">Natal chart · Pet project · Web · Code</span>
 </a>
 
 </div>
+</section>
+
+
+<section id="motion" style="margin-top:88px">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;border-bottom:1px solid #111;padding-bottom:16px;margin-bottom:28px">
+<h2 style="margin:0;font-size:32px;font-weight:800;letter-spacing:-0.03em">Motion</h2>
+<span class="mono" style="color:#555">After Effects · Lottie · Blender</span>
+</div>
+<a href="https://player.vimeo.com/video/986483979?h=e9f316cb5d&amp;autoplay=1" class="vid" target="_blank" rel="noopener" style="position:relative;display:block;aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:#0A0A0A url('assets/216a211a01ed80aed8533065c5272e13.webp') center/cover no-repeat"><span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:rgba(242,241,236,.92);display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M8 5v14l11-7z" fill="#111"/></svg></span></a>
+<div class="reels" style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:12px">
+
+<a href="https://player.vimeo.com/video/708579268?h=015769af14&amp;autoplay=1" class="vid" target="_blank" rel="noopener" style="position:relative;display:block;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#0A0A0A url('assets/e36b73cc93fdcaa5118139614f8dba41.webp') center/cover no-repeat"><span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:rgba(242,241,236,.92);display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M8 5v14l11-7z" fill="#111"/></svg></span></a>
+
+<a href="https://player.vimeo.com/video/729928768?h=a2adcaecd3&amp;autoplay=1" class="vid" target="_blank" rel="noopener" style="position:relative;display:block;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#0A0A0A url('assets/fed4226be884e07b4942747be7c9d9d9.webp') center/cover no-repeat"><span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:rgba(242,241,236,.92);display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M8 5v14l11-7z" fill="#111"/></svg></span></a>
+
+<a href="https://player.vimeo.com/video/715960847?h=0071d9c262&amp;autoplay=1" class="vid" target="_blank" rel="noopener" style="position:relative;display:block;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#0A0A0A url('assets/fb40371ea70b0108be4b5733cf7f1eea.webp') center/cover no-repeat"><span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:rgba(242,241,236,.92);display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M8 5v14l11-7z" fill="#111"/></svg></span></a>
+
+<a href="https://player.vimeo.com/video/493337381?h=d1ba2b0b23&amp;autoplay=1" class="vid" target="_blank" rel="noopener" style="position:relative;display:block;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#0A0A0A url('assets/34181fa4c173d7931ae9aa600fde94b8.webp') center/cover no-repeat"><span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:rgba(242,241,236,.92);display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M8 5v14l11-7z" fill="#111"/></svg></span></a>
+
+<a href="https://player.vimeo.com/video/338222790?h=0c25a9f865&amp;autoplay=1" class="vid" target="_blank" rel="noopener" style="position:relative;display:block;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#0A0A0A url('assets/13e1843a36309d5b5a994d2c0812da1e.webp') center/cover no-repeat"><span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:rgba(242,241,236,.92);display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M8 5v14l11-7z" fill="#111"/></svg></span></a>
+
+</div>
+<p style="margin:24px 0 0;max-width:640px;font-size:16px;line-height:1.55;color:#333">Seven years in motion design: crypto platforms, television, and international edtech and fintech products. Today that experience works for the product: I design transitions and animation from the start and hand them to engineering through Lottie.</p>
 </section>
 
 <section id="about" style="margin-top:88px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px" class="about">
@@ -282,6 +288,37 @@ a{color:#111}a:hover{color:#555}
 
 </section>
 
+
+<section id="reviews" style="margin-top:32px">
+<div class="revs" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px">
+
+<figure style="margin:0;background:#E9E7DF;border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:28px">
+<blockquote style="margin:0;font-size:18px;line-height:1.4;letter-spacing:-0.01em;color:#111">“Anastasia delivered stunning UI visuals, upgraded our processes, and automated key parts of the design routine.”</blockquote>
+<figcaption style="margin-top:auto;display:flex;align-items:center;gap:12px">
+<img src="assets/d4173a3a8a74e032e4add7128210a2dc.webp" alt="German Shalov" style="width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none">
+<span><span style="display:block;font-size:15px;font-weight:700">German Shalov</span><span style="display:block;font-size:13px;color:#555">Senior Product Manager</span></span>
+</figcaption>
+</figure>
+
+<figure style="margin:0;background:#E9E7DF;border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:28px">
+<blockquote style="margin:0;font-size:18px;line-height:1.4;letter-spacing:-0.01em;color:#111">“I recommend Anastasia for her timely delivery and professionalism. She’s a joy to work with! Positive and collaborative.”</blockquote>
+<figcaption style="margin-top:auto;display:flex;align-items:center;gap:12px">
+<img src="assets/3fd4af2c030471163f761b2a870dc382.webp" alt="Ahmad Al-Karmi" style="width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none">
+<span><span style="display:block;font-size:15px;font-weight:700">Ahmad Al-Karmi</span><span style="display:block;font-size:13px;color:#555">Product Manager</span></span>
+</figcaption>
+</figure>
+
+<figure style="margin:0;background:#E9E7DF;border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:28px">
+<blockquote style="margin:0;font-size:18px;line-height:1.4;letter-spacing:-0.01em;color:#111">“Anastasia is an outstanding mentor with deep expertise. She helped me master complex After Effects techniques. Highly recommend.”</blockquote>
+<figcaption style="margin-top:auto;display:flex;align-items:center;gap:12px">
+<img src="assets/74659c48deae0e493b885026dfaa2239.webp" alt="Passant Khattab" style="width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none">
+<span><span style="display:block;font-size:15px;font-weight:700">Passant Khattab</span><span style="display:block;font-size:13px;color:#555">Graphic Designer</span></span>
+</figcaption>
+</figure>
+
+</div>
+</section>
+
 <footer id="contact" style="margin-top:72px;border-top:1px solid #111;padding-top:32px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap">
 <h2 class="disp" style="font-size:clamp(40px,7vw,112px)">Let’s talk</h2>
 <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -294,5 +331,8 @@ a{color:#111}a:hover{color:#555}
 </footer>
 </div>
 
+<script>
+document.querySelectorAll('a.vid').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var f=document.createElement('iframe');f.src=a.href;f.allow='autoplay; fullscreen; picture-in-picture';f.allowFullscreen=true;f.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0';a.innerHTML='';a.style.backgroundImage='none';a.appendChild(f);});});
+</script>
 </body>
 </html>
