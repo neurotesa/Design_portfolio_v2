@@ -80,7 +80,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#F2F1EC;color:#111;fon
 <script>
 const TILES = [{"c": "Bitlime", "s": "assets/covers/bitlime.webp", "href": "bitlime.html", "t": "Crypto \u00b7 Mobile \u00b7 Code", "big": true}, {"c": "Spedia", "s": "assets/covers/spedia.webp", "href": null, "t": "EdTech \u00b7 Audit \u00b7 Redesign", "big": true}, {"c": "Lenovo", "s": "assets/covers/lenovo.webp", "href": "lenovo.html", "t": "E-commerce \u00b7 Web", "big": true}, {"c": "Sber", "s": "assets/covers/sber.webp", "href": null, "t": "Fintech \u00b7 Brokerage app", "big": true}, {"c": "Atria", "s": "assets/covers/atria.webp", "href": "atria.html", "t": "Pet project \u00b7 Web \u00b7 Code", "big": false}, {"c": "UULA", "s": "assets/covers/uula.webp", "href": "uula.html", "t": "EdTech \u00b7 3D \u00b7 Motion", "big": false}, {"c": "Skyro", "s": "assets/covers/skyro.webp", "href": null, "t": "Fintech \u00b7 Onboarding", "big": false}, {"c": "Akiva", "s": "assets/covers/akiva.webp", "href": "akiva.html", "t": "AI tool \u00b7 n8n", "big": false}, {"c": "Motion", "s": "assets/covers/motion.webp", "href": null, "t": "Showreel \u00b7 7 years", "big": false, "v": "https://player.vimeo.com/video/986483979?h=e9f316cb5d&autoplay=1"}];
 (function(){
-const C=236, G=16, P=C+G, NC=14, NR=10, W=NC*P, H=NR*P;
+const CW=300, CH=225, G=16, PX=CW+G, PY=CH+G, NC=12, NR=12, W=NC*PX, H=NR*PY;
 const bigs=TILES.filter(t=>t.big), smalls=TILES.filter(t=>!t.big);
 const occ=Array.from({length:NR},()=>Array(NC).fill(null));
 const block=[]; let bi=0, si=0;
@@ -90,14 +90,14 @@ for(let r=0;r<NR;r++)for(let c=0;c<NC;c++){
   if(occ[r][c]) continue;
   const fits=r+1<NR&&c+1<NC&&!occ[r][c+1]&&!occ[r+1][c]&&!occ[r+1][c+1];
   const wantBig=fits&&((r*7+c*3)%5===0);
-  if(wantBig){ let t;[t,bi]=pick(bigs,bi,r,c,2); occ[r][c]=occ[r][c+1]=occ[r+1][c]=occ[r+1][c+1]=t.c; block.push({t,x:c*P,y:r*P,s:2*C+G}); }
-  else { let t;[t,si]=pick(smalls,si,r,c,1); occ[r][c]=t.c; block.push({t,x:c*P,y:r*P,s:C}); }
+  if(wantBig){ let t;[t,bi]=pick(bigs,bi,r,c,2); occ[r][c]=occ[r][c+1]=occ[r+1][c]=occ[r+1][c+1]=t.c; block.push({t,x:c*PX,y:r*PY,w:2*CW+G,h:2*CH+G,big:1}); }
+  else { let t;[t,si]=pick(smalls,si,r,c,1); occ[r][c]=t.c; block.push({t,x:c*PX,y:r*PY,w:CW,h:CH}); }
 }
 const plane=document.getElementById('plane'), field=document.getElementById('field');
 const frag=document.createDocumentFragment();
 for(let bx=-1;bx<=1;bx++)for(let by=-1;by<=1;by++)for(const b of block){
-  const t=b.t, a=document.createElement('a'); a.className='t'+(b.s>C?' big':'');
-  a.style.cssText=`left:${b.x+bx*W}px;top:${b.y+by*H}px;width:${b.s}px;height:${b.s}px`;
+  const t=b.t, a=document.createElement('a'); a.className='t'+(b.big?' big':'');
+  a.style.cssText=`left:${b.x+bx*W}px;top:${b.y+by*H}px;width:${b.w}px;height:${b.h}px`;
   a.href=t.v||t.href||'#'; if(t.v)a.dataset.v=t.v;
   a.innerHTML=`<img src="${t.s}" alt="${t.c} cover" loading="lazy" draggable="false">`+(t.v?'<span class="play"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M8 5v14l11-7z" fill="#111"/></svg></span>':'')+`<div class="cap"><b>${t.c}</b><span>${t.href||t.v?t.t:'Case soon'}</span></div>`;
   frag.appendChild(a);
