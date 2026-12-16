@@ -83,11 +83,14 @@ html,body{margin:0;height:100%;overflow:hidden;background:#07080C;color:#F2F1EC;
 const TILES = [{"c": "Bitlime", "s": "assets/covers/bitlime.webp", "href": "bitlime.html", "t": "Crypto \u00b7 Mobile \u00b7 Code", "big": true}, {"c": "Spedia", "s": "assets/covers/spedia.webp", "href": null, "t": "EdTech \u00b7 Audit \u00b7 Redesign", "big": true}, {"c": "Lenovo", "s": "assets/covers/lenovo.webp", "href": "lenovo.html", "t": "E-commerce \u00b7 Web", "big": true}, {"c": "Sber", "s": "assets/covers/sber.webp", "href": null, "t": "Fintech \u00b7 Brokerage app", "big": true}, {"c": "Atria", "s": "assets/covers/atria.webp", "href": "atria.html", "t": "Pet project \u00b7 Web \u00b7 Code", "big": false}, {"c": "UULA", "s": "assets/covers/uula.webp", "href": "uula.html", "t": "EdTech \u00b7 3D \u00b7 Motion", "big": false}, {"c": "Skyro", "s": "assets/covers/skyro.webp", "href": "skyro.html", "t": "Fintech \u00b7 Onboarding", "big": false}, {"c": "Akiva", "s": "assets/covers/akiva.webp", "href": "akiva.html", "t": "AI tool \u00b7 n8n", "big": false}, {"c": "Motion", "s": "assets/covers/motion.webp", "href": null, "t": "Showreel \u00b7 7 years", "big": false, "v": "https://player.vimeo.com/video/986483979?h=e9f316cb5d&autoplay=1"}];
 (function(){
 const CW=300, CH=225, G=16, PX=CW+G, PY=CH+G, NC=12, NR=12, W=NC*PX, H=NR*PY;
-const bigs=TILES.filter(t=>t.big), smalls=TILES.filter(t=>!t.big);
+const bigs=TILES.filter(t=>t.big), smalls=TILES.slice();
 const occ=Array.from({length:NR},()=>Array(NC).fill(null));
 const block=[]; let bi=0, si=0;
+let seed=11; const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646;};
+const used={};
 const near=(r,c,w)=>{const s=new Set();for(let i=-1;i<=w;i++){for(const [rr,cc] of [[r-1,c+i],[r+w,c+i],[r+i,c-1],[r+i,c+w]]){const R=(rr+NR)%NR,Cc=(cc+NC)%NC;if(occ[R][Cc])s.add(occ[R][Cc]);}}return s;};
-const pick=(list,idx,r,c,w)=>{const bad=near(r,c,w);for(let k=0;k<list.length;k++){const t=list[(idx+k)%list.length];if(!bad.has(t.c))return [t,idx+k+1];}return [list[idx%list.length],idx+1];};
+const pick=(list,_idx,r,c,w)=>{const bad=near(r,c,w);const cand=list.slice().sort((a,b)=>((used[a.c]||0)-(used[b.c]||0))||(rnd()-0.5));
+  let t=cand.find(x=>!bad.has(x.c))||cand[0]; used[t.c]=(used[t.c]||0)+1; return [t,0];};
 for(let r=0;r<NR;r++)for(let c=0;c<NC;c++){
   if(occ[r][c]) continue;
   const fits=r+1<NR&&c+1<NC&&!occ[r][c+1]&&!occ[r+1][c]&&!occ[r+1][c+1];
