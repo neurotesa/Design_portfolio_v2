@@ -99,7 +99,7 @@ for(let bx=-1;bx<=1;bx++)for(let by=-1;by<=1;by++)for(const b of block){
   const t=b.t, a=document.createElement('a'); a.className='t'+(b.big?' big':'');
   a.style.cssText=`left:${b.x+bx*W}px;top:${b.y+by*H}px;width:${b.w}px;height:${b.h}px`;
   a.href=t.v||t.href||'#'; if(t.v)a.dataset.v=t.v;
-  a.innerHTML=`<img src="${t.s}" alt="${t.c} cover" loading="lazy" draggable="false">`+(t.v?'<span class="play"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M8 5v14l11-7z" fill="#111"/></svg></span>':'')+`<div class="cap"><b>${t.c}</b><span>${t.href||t.v?t.t:'Case soon'}</span></div>`;
+  a.innerHTML=`<img src="${t.s}" alt="${t.c} cover" loading="lazy" draggable="false">`+`<div class="cap"><b>${t.c}</b><span>${t.href||t.v?t.t:'Case soon'}</span></div>`;
   frag.appendChild(a);
 }
 plane.appendChild(frag);
