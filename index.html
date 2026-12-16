@@ -50,8 +50,13 @@ html,body{margin:0;height:100%;overflow:hidden;background:#07080C;color:#F2F1EC;
 .btn{white-space:nowrap;flex:none;height:48px;padding:0 22px;border-radius:999px;display:inline-flex;align-items:center;font-weight:600;font-size:15px;text-decoration:none;border:1px solid rgba(242,241,236,.25);color:#F2F1EC}
 .btn.lime{background:#C8F04B;border-color:#C8F04B;color:#111}
 #hero .mini{display:none;align-items:center;justify-content:space-between;gap:16px;width:100%}
-#hero .mini .t1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;font-size:18px;font-weight:800;letter-spacing:-.02em}
-#hero .mini .t1 span{color:#B9B8B2;font-weight:500;margin-left:8px;font-size:15px;letter-spacing:0}
+.typer{white-space:nowrap;color:#C8F04B}
+.typer::before{content:"code";animation:heroType 9.05s steps(1,end) infinite}
+@keyframes heroType{0.00%{content:"c"}1.44%{content:"co"}2.87%{content:"cod"}4.31%{content:"code"}23.43%{content:"cod"}24.20%{content:"co"}24.97%{content:"c"}25.75%{content:""}30.39%{content:"s"}31.82%{content:"sy"}33.26%{content:"sys"}34.70%{content:"syst"}36.13%{content:"syste"}37.57%{content:"system"}56.69%{content:"syste"}57.46%{content:"syst"}58.23%{content:"sys"}59.01%{content:"sy"}59.78%{content:"s"}60.55%{content:""}65.19%{content:"m"}66.63%{content:"mo"}68.07%{content:"mot"}69.50%{content:"moti"}70.94%{content:"motio"}72.38%{content:"motion"}91.49%{content:"motio"}92.27%{content:"moti"}93.04%{content:"mot"}93.81%{content:"mo"}94.59%{content:"m"}95.36%{content:""}100%{content:""}}
+.caret{display:inline-block;width:2px;height:1em;margin-left:2px;background:#C8F04B;vertical-align:-0.15em;animation:heroCaret .9s steps(1,end) infinite}
+@keyframes heroCaret{0%{opacity:1}50%{opacity:0}}
+#hero .mini .t1{white-space:nowrap;overflow:hidden;min-width:0;font-size:20px;font-weight:800;letter-spacing:-.02em}
+#hero .mini .t1 .typer{color:#C8F04B;margin-left:6px}
 #hero.small{top:84px;transform:translate(-50%,0);padding:10px 10px 10px 22px;border-radius:999px}
 #hero.small .full{display:none}
 #hero.small .mini{display:flex}
@@ -75,7 +80,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#07080C;color:#F2F1EC;
 <p>Fintech and edtech products — designed in Figma, built in React. 8+ years in product and motion design.</p>
 <div class="row"><a class="btn lime" href="about.html#contact">Contact</a><a class="btn" href="#">Download CV</a><span class="mono" style="color:#8A8983;margin-left:8px">Drag to explore</span></div>
 </div>
-<div class="mini"><div class="t1">Anastasia Volkova<span>Product designer who ships code</span></div><a class="btn lime" href="about.html#contact">Contact</a></div>
+<div class="mini"><div class="t1">Product designer who ships <span class="typer" aria-hidden="true"></span><span class="caret" aria-hidden="true"></span><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">code, systems and motion</span></div><a class="btn lime" href="about.html#contact">Contact</a></div>
 </section>
 <button id="back">Back to center</button>
 <div id="lb" role="dialog" aria-modal="true" aria-label="Video"><button class="x" aria-label="Close">&times;</button><div class="box"></div></div>
