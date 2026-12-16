@@ -3,369 +3,137 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Anastasia Volkova — Portfolio</title>
-</head>
-<body>
-
+<title>Anastasia Volkova — Product Designer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500&amp;family=Manrope:wght@500&amp;family=Archivo:wght@400;500;600;800;900&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#F2F1EC}
-a{color:#111}a:hover{color:#555}
-.disp{font-family:'Archivo',sans-serif;font-weight:900;letter-spacing:-0.045em;line-height:0.86;text-transform:uppercase;margin:0}
-.mono{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.02em;text-transform:uppercase}
-.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
-.s6{grid-column:span 6}.s8{grid-column:span 8}.s2j{grid-column:span 2}.s4j{grid-column:span 4}.s7{grid-column:span 7}.s5{grid-column:span 5}.s4{grid-column:span 4}
-.marq{display:flex;width:max-content;white-space:nowrap;animation:mq 40s linear infinite}
-.marq span{padding-right:28px}
-.car::-webkit-scrollbar{display:none}
-.mw:last-of-type{border-bottom:none!important}
-.job:last-of-type{border-bottom:none!important}
-@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.lime{background:linear-gradient(90deg,#F4FFD0,#C8F04B 55%,#8FD12A);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lnk{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;border:1px solid #111;text-decoration:none;font:500 13px 'Archivo',sans-serif}
-.lnk.code{background:#111;color:#F2F1EC}.lnk.code:hover{background:#333;color:#fff}
-@media (max-width:900px){
-.carNav{display:none!important}
-.cov{aspect-ratio:4/5!important}
-.car a{flex-basis:80%!important}
-.revs{grid-template-columns:1fr!important}.s2j,.s4j,.s6,.s8,.s7,.s5,.s4{grid-column:span 12}.nav{display:none!important}.burger{display:inline-flex!important}#top{align-items:stretch!important;text-align:left!important;gap:22px!important;min-height:0!important}.heroLbl{position:static!important;order:0}.heroMeta{display:none}.heroRow,.heroMain,.heroHead{display:contents!important}.heroH1{order:1;font-size:48px!important;white-space:normal!important}.heroObj{order:2;align-self:center;width:220px!important}.heroH2{order:3;font-size:48px!important;white-space:normal!important}.heroP{order:4}.heroStats{order:5;display:flex!important}.heroBtn{order:6;justify-content:center}}
-.srh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.tyw{display:inline-grid;justify-items:start;vertical-align:baseline}.tyw>*{grid-area:1/1}.ghost{visibility:hidden}
-.typer{white-space:nowrap}.typer::before{content:"code";animation:heroType 9.05s steps(1,end) infinite}
-@keyframes heroType{0.00%{content:"c"}1.44%{content:"co"}2.87%{content:"cod"}4.31%{content:"code"}23.43%{content:"cod"}24.20%{content:"co"}24.97%{content:"c"}25.75%{content:""}30.39%{content:"s"}31.82%{content:"sy"}33.26%{content:"sys"}34.70%{content:"syst"}36.13%{content:"syste"}37.57%{content:"system"}56.69%{content:"syste"}57.46%{content:"syst"}58.23%{content:"sys"}59.01%{content:"sy"}59.78%{content:"s"}60.55%{content:""}65.19%{content:"m"}66.63%{content:"mo"}68.07%{content:"mot"}69.50%{content:"moti"}70.94%{content:"motio"}72.38%{content:"motion"}91.49%{content:"motio"}92.27%{content:"moti"}93.04%{content:"mot"}93.81%{content:"mo"}94.59%{content:"m"}95.36%{content:""}100%{content:""}}
-.caret{display:inline-block;width:0.06em;height:0.82em;margin-left:0.04em;background:currentColor;vertical-align:-0.06em;animation:heroCaret 0.9s steps(1,end) infinite}
-@keyframes heroCaret{0%{opacity:1}50%{opacity:0}}
-@media (prefers-reduced-motion:reduce){.typer::before{animation:none;content:"code"}.caret{animation:none}}
-@media (max-width:900px){.mw{grid-template-columns:minmax(0,1fr)!important}}
-</style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#F2F1EC;color:#111;font-family:'Archivo',system-ui,sans-serif}
+.mono{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.02em;text-transform:uppercase}
 
+.gnav{position:fixed;top:0;left:0;right:0;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;z-index:50;background:rgba(242,241,236,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(17,17,17,.08);font-family:'Archivo',system-ui,sans-serif;box-sizing:border-box}
+.gnav .me{font-weight:800;letter-spacing:-.02em;font-size:18px;color:#111;text-decoration:none}
+.gnav .links{display:flex;gap:4px;align-items:center}
+.gnav .links > a,.gnav .dd > button{color:#111;text-decoration:none;font:500 14px 'Archivo',sans-serif;padding:8px 14px;border-radius:999px;background:none;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.gnav .links > a:hover,.gnav .dd > button:hover,.gnav .dd.open > button{background:rgba(17,17,17,.06)}
+.gnav .links > a.cta{background:#111;color:#F2F1EC}
+.gnav .dd{position:relative}
+.gnav .menu{position:absolute;top:calc(100% + 10px);left:-8px;width:340px;background:#0A0A0A;color:#F2F1EC;border-radius:20px;padding:10px;box-shadow:0 30px 80px rgba(0,0,0,.3);opacity:0;transform:translateY(-6px);pointer-events:none;transition:.2s}
+.gnav .dd.open .menu{opacity:1;transform:none;pointer-events:auto}
+.gnav .menu a,.gnav .menu span.soon{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 12px;border-radius:12px;color:#F2F1EC;text-decoration:none}
+.gnav .menu a:hover{background:rgba(242,241,236,.08)}
+.gnav .menu b{font-size:18px;font-weight:800;letter-spacing:-.02em}
+.gnav .menu i{font:normal 10px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.02em;color:#8A8983;text-align:right}
+.gnav .menu span.soon{opacity:.45}
 
-<div style="font-family:'Archivo',sans-serif;color:#111;background:#F2F1EC;padding:20px max(clamp(16px,6vw,96px),calc((100% - 1240px) / 2)) 64px;box-sizing:border-box">
-
-<header style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:4px 0 20px">
-<a href="#top" style="font-weight:800;font-size:18px;letter-spacing:-0.02em;text-decoration:none">Anastasia Volkova</a>
-<nav class="nav" style="display:flex;gap:4px;background:#E4E2DA;border-radius:999px;padding:4px">
-<a href="#cases" style="padding:8px 14px;border-radius:999px;background:#111;color:#F2F1EC;text-decoration:none;font-size:13px">Cases</a>
-<a href="#cases" style="padding:8px 14px;text-decoration:none;font-size:13px">Code</a>
-<a href="#cases" style="padding:8px 14px;text-decoration:none;font-size:13px">Motion</a>
-<a href="#about" style="padding:8px 14px;text-decoration:none;font-size:13px">About</a>
-<a href="#experience" style="padding:8px 14px;text-decoration:none;font-size:13px">Experience</a>
-</nav>
-<div style="display:flex;gap:10px;align-items:center">
-<span class="mono" style="color:#555">RU / EN</span>
-<a href="#contact" class="lnk code">Contact</a>
-<button class="burger" aria-label="Menu" style="display:none;width:40px;height:40px;border-radius:50%;border:1px solid #111;background:transparent;align-items:center;justify-content:center;cursor:pointer"><svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M0 1h16M0 6h16M0 11h16" stroke="#111" stroke-width="1.6"></path></svg></button>
-</div>
-</header>
-
-<section id="top" style="position:relative;overflow:hidden;background:#0A0A0A;color:#F2F1EC;border-radius:28px;padding:clamp(24px,3vw,40px);min-height:clamp(420px,34vw,500px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;text-align:center">
-<span class="mono heroLbl" style="position:absolute;left:clamp(24px,3vw,40px);top:clamp(24px,3vw,40px);color:#9A9AA5">(01) Portfolio 2026</span>
-<span class="mono heroMeta" style="position:absolute;right:clamp(24px,3vw,40px);top:clamp(24px,3vw,40px);color:#9A9AA5">8+ years · 4 projects in code</span>
-<div class="heroMain" style="display:flex;align-items:center;gap:clamp(24px,3vw,48px)">
-<video class="heroObj" src="assets/390206ea9dd4ba104fc4f657f850a375.mp4" autoPlay="" muted="" loop="" playsInline="" aria-hidden="true" style="width:clamp(96px,9vw,130px);aspect-ratio:1;display:block;object-fit:cover"></video>
-<div class="heroHead" style="text-align:left">
-<h1 class="disp heroH1" style="font-size:clamp(36px,4.8vw,68px);white-space:nowrap">Product designer</h1>
-<h2 class="disp heroH2" style="font-size:clamp(36px,4.8vw,68px);color:#C8F04B;white-space:nowrap"><span class="srh">who ships code, system and motion</span><span aria-hidden="true">who ships <span class="tyw"><span class="ghost">system</span><span class="ghost">motion</span><span class="typer"><span class="caret"></span></span></span></span></h2>
-</div>
-</div>
-<div class="heroRow" style="position:absolute;left:clamp(24px,3vw,40px);right:clamp(24px,3vw,40px);bottom:clamp(24px,3vw,40px);display:flex;gap:24px;align-items:flex-end;justify-content:space-between">
-<p class="heroP" style="margin:0;font-size:18px;line-height:1.4;color:#B9B9C2;max-width:360px;text-align:left">Fintech and edtech products — designed in Figma, built in React.</p>
-<div class="heroStats" style="display:none;gap:32px;text-align:left">
-<div><div style="font-weight:800;font-size:36px;letter-spacing:-0.03em;line-height:1">8+</div><div style="font-size:13px;color:#B9B9C2">years in product &amp; motion</div></div>
-<div><div style="font-weight:800;font-size:36px;letter-spacing:-0.03em;line-height:1">4</div><div style="font-size:13px;color:#B9B9C2">projects in code</div></div>
-</div>
-<a href="#cases" class="lnk heroBtn" style="height:52px;padding:0 24px;font-size:16px;font-weight:600;background:#C8F04B;color:#111;border-color:#C8F04B">See cases</a>
-</div>
-</section>
-
-<div style="overflow:hidden;padding:16px 0;margin-bottom:56px" aria-hidden="true">
-<div class="marq mono" style="font-size:14px">
-<span>Fintech</span><span>//</span><span>Crypto</span><span>//</span><span>E-commerce</span><span>//</span><span>EdTech</span><span>//</span><span>Design systems</span><span>//</span><span>React · TypeScript</span><span>//</span><span>Storybook</span><span>//</span><span>Motion · 3D</span><span>//</span>
-<span>Fintech</span><span>//</span><span>Crypto</span><span>//</span><span>E-commerce</span><span>//</span><span>EdTech</span><span>//</span><span>Design systems</span><span>//</span><span>React · TypeScript</span><span>//</span><span>Storybook</span><span>//</span><span>Motion · 3D</span><span>//</span>
-<span>Fintech</span><span>//</span><span>Crypto</span><span>//</span><span>E-commerce</span><span>//</span><span>EdTech</span><span>//</span><span>Design systems</span><span>//</span><span>React · TypeScript</span><span>//</span><span>Storybook</span><span>//</span><span>Motion · 3D</span><span>//</span>
-<span>Fintech</span><span>//</span><span>Crypto</span><span>//</span><span>E-commerce</span><span>//</span><span>EdTech</span><span>//</span><span>Design systems</span><span>//</span><span>React · TypeScript</span><span>//</span><span>Storybook</span><span>//</span><span>Motion · 3D</span><span>//</span>
-</div>
-</div>
-
-<section id="cases">
-<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:28px">
-<h2 class="disp" style="font-size:clamp(40px,6vw,88px)">Selected<br>cases</h2>
-<span class="mono" style="color:#555">Product · Audit · Code</span>
-</div>
-
-<div class="grid">
-
-<article class="s6" style="display:flex;flex-direction:column;gap:14px">
-<div class="cov" style="container-type:inline-size;position:relative;border-radius:24px;background:radial-gradient(120% 80% at 50% 100%,#1B3B8F 0%,#0E1A3A 45%,#0A1226 100%);color:#A9B6D8;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;overflow:hidden">
-<span class="mono" style="position:absolute;left:20px;top:18px">01</span>
-
-<span class="mono" style="position:absolute;right:16px;top:14px;background:#111;color:#C8F04B;padding:6px 10px;border-radius:999px">Built in code</span>
-
-
-<div aria-hidden="true" style="position:absolute;inset:0;background:radial-gradient(60% 45% at 70% 78%,rgba(43,80,230,0.75),rgba(43,80,230,0) 70%),radial-gradient(40% 30% at 85% 10%,rgba(200,240,75,0.16),rgba(200,240,75,0) 70%)"></div>
-<div style="position:absolute;left:7%;top:13%;text-align:left;font-family:'Manrope',sans-serif;font-weight:500;letter-spacing:-0.05em;line-height:0.98;font-size:clamp(26px,2.8vw,40px);color:#EEF2FF">Easy to start.<br><span class="lime">Nothing</span> left out.</div>
-<div style="position: absolute; left: 45%; top: 30%; width: 23cqw; transform: rotate(-7deg); border-radius: 4.08cqw; padding: 0.53cqw; background: linear-gradient(135deg,#5A5F6B,#24272F 30%,#3A3E48 60%,#1A1C22); box-shadow: 0 0 0 1px rgba(255,255,255,0.12),0 4cqw 8cqw rgba(0,0,0,0.6)"><span aria-hidden="true" style="position:absolute;left:-0.35cqw;top:20%;width:0.4cqw;height:5%;border-radius:0.3cqw;background:#3A3E48"></span><span aria-hidden="true" style="position:absolute;left:-0.35cqw;top:28%;width:0.4cqw;height:9%;border-radius:0.3cqw;background:#3A3E48"></span><span aria-hidden="true" style="position:absolute;right:-0.35cqw;top:26%;width:0.4cqw;height:13%;border-radius:0.3cqw;background:#3A3E48"></span><div style="position:relative;border-radius:3.55cqw;padding:0.43cqw;background:#000"><div style="position:relative;aspect-ratio:393/852;border-radius:3.12cqw;overflow:hidden;background:#0A1226"><img src="assets/2ff627c0e60749c93d09e026a9ffa9bc.webp" alt="Bitlime trading pair screen with chart" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block;filter:brightness(0.8)"><span aria-hidden="true" style="position:absolute;left:50%;top:0.84cqw;transform:translateX(-50%);width:32%;height:2.16cqw;border-radius:999px;background:#000"></span></div></div></div>
-<div style="position: absolute; left: 65.5%; top: 21.6%; width: 28cqw; transform: rotate(5deg); border-radius: 4.93cqw; padding: 0.64cqw; background: linear-gradient(135deg,#5A5F6B,#24272F 30%,#3A3E48 60%,#1A1C22); box-shadow: 0 0 0 1px rgba(255,255,255,0.12),0 4cqw 8cqw rgba(0,0,0,0.6)"><span aria-hidden="true" style="position:absolute;left:-0.35cqw;top:20%;width:0.4cqw;height:5%;border-radius:0.3cqw;background:#3A3E48"></span><span aria-hidden="true" style="position:absolute;left:-0.35cqw;top:28%;width:0.4cqw;height:9%;border-radius:0.3cqw;background:#3A3E48"></span><span aria-hidden="true" style="position:absolute;right:-0.35cqw;top:26%;width:0.4cqw;height:13%;border-radius:0.3cqw;background:#3A3E48"></span><div style="position:relative;border-radius:4.29cqw;padding:0.52cqw;background:#000"><div style="position:relative;aspect-ratio:393/852;border-radius:3.77cqw;overflow:hidden;background:#0A1226"><img src="assets/0cecc9aca58338a48d449b2058e11e7b.webp" alt="Bitlime home screen for a new user" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"><span aria-hidden="true" style="position:absolute;left:50%;top:1.02cqw;transform:translateX(-50%);width:32%;height:2.61cqw;border-radius:999px;background:#000"></span></div></div></div>
-<div style="position:absolute;left:7%;bottom:calc(6% + 84px);display:flex;align-items:center;gap:10px;padding:10px 16px 10px 10px;border-radius:999px;background:rgba(14,26,58,0.6);border:1px solid rgba(255,255,255,0.16);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#EEF2FF;font:600 14px 'Archivo',sans-serif;box-shadow:0 20px 40px rgba(0,0,0,0.4)"><span style="width:30px;height:30px;border-radius:50%;background:#C8F04B;display:flex;align-items:center;justify-content:center;font:700 12px 'JetBrains Mono',monospace;color:#0A1226">&lt;/&gt;</span>Design system in React<span style="color:#C8F04B">+ Storybook</span></div>
-<div style="position:absolute;left:7%;bottom:6%;padding:14px 18px;border-radius:20px;background:rgba(200,240,75,0.95);color:#0A1226;font-family:'Archivo',sans-serif;box-shadow:0 20px 40px rgba(0,0,0,0.4)"><div style="font-size:12px;font-weight:500">My role · end to end</div><div style="font-size:20px;font-weight:800;letter-spacing:-0.02em">Research → UI → Code</div></div>
-
-
-
-</div>
-<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap">
-<h3 style="margin:0;font-size:32px;font-weight:800;letter-spacing:-0.03em">Bitlime</h3>
-<span class="mono" style="color:#555">Crypto · Mobile · Code</span>
-</div>
-<p style="margin:0;font-size:16px;line-height:1.4;max-width:520px;color:#333">A crypto exchange for beginners that doesn’t make you feel like a trader. Rebuilt in code on its own design system.</p>
-<div style="display:flex;gap:8px;flex-wrap:wrap">
-
-<a href="bitlime.html" class="lnk">Read case</a>
-
-<a href="#" class="lnk code">Live app</a>
-
-<a href="#" class="lnk code">Storybook</a>
-
-<a href="#" class="lnk code">GitHub</a>
-
-</div>
-</article>
-
-<article class="s6" style="display:flex;flex-direction:column;gap:14px">
-<div class="cov" style="container-type:inline-size;position:relative;border-radius:24px;background:#B8A6FF;color:#111;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;overflow:hidden">
-<span class="mono" style="position:absolute;left:20px;top:18px">02</span>
-
-
-
-<span class="mono" style="opacity:0.7">[Cover — in progress]</span>
-</div>
-<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap">
-<h3 style="margin:0;font-size:32px;font-weight:800;letter-spacing:-0.03em">Spedia</h3>
-<span class="mono" style="color:#555">EdTech · Mobile</span>
-</div>
-<p style="margin:0;font-size:16px;line-height:1.4;max-width:520px;color:#333">A full UX audit and redesign of an edtech app for schoolchildren in Kuwait: onboarding, learning flows and in-app pages.</p>
-<div style="display:flex;gap:8px;flex-wrap:wrap">
-
-<a href="#" class="lnk">Ask for details</a>
-
-</div>
-</article>
-
-</div>
-
-<div style="margin-top:72px">
-<div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;border-bottom:1px solid #111;padding-bottom:16px">
-<h2 style="margin:0;font-size:32px;font-weight:800;letter-spacing:-0.03em">More work</h2>
-<span class="mono" style="color:#555">Case studies on request</span>
-</div>
-
-<a href="uula.html" class="mw" style="display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,3fr);align-items:center;gap:12px 32px;padding:22px 0;border-bottom:1px solid #CFCCC2;text-decoration:none">
-<span style="display:flex;gap:24px;align-items:baseline"><span class="mono" style="color:#555">03</span><span style="font-size:clamp(28px,3.4vw,44px);font-weight:800;letter-spacing:-0.03em">UULA</span></span>
-<span style="font-size:15px;line-height:1.45;color:#333;text-align:left">3D assets, video and micro-interactions for Kuwait’s largest edtech app for schoolchildren.</span>
-<span class="mono" style="color:#555;text-align:left">EdTech · 3D · Motion</span>
-</a>
-
-<a href="lenovo.html" class="mw" style="display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,3fr);align-items:center;gap:12px 32px;padding:22px 0;border-bottom:1px solid #CFCCC2;text-decoration:none">
-<span style="display:flex;gap:24px;align-items:baseline"><span class="mono" style="color:#555">04</span><span style="font-size:clamp(28px,3.4vw,44px);font-weight:800;letter-spacing:-0.03em">Lenovo</span></span>
-<span style="font-size:15px;line-height:1.45;color:#333;text-align:left">Redesign of the full laptop purchase path: catalog, configurator, checkout. Expected conversion +8–12%; the configurator works live.</span>
-<span class="mono" style="color:#555;text-align:left">E-commerce · Web · Code · 2021–2022</span>
-</a>
-
-<a href="#" class="mw" style="display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,3fr);align-items:center;gap:12px 32px;padding:22px 0;border-bottom:1px solid #CFCCC2;text-decoration:none">
-<span style="display:flex;gap:24px;align-items:baseline"><span class="mono" style="color:#555">05</span><span style="font-size:clamp(28px,3.4vw,44px);font-weight:800;letter-spacing:-0.03em">Skyro</span></span>
-<span style="font-size:15px;line-height:1.45;color:#333;text-align:left">Credit product landing and merchant onboarding that branches by business type. Form components in Storybook.</span>
-<span class="mono" style="color:#555;text-align:left">Fintech · Web · Mobile · Code</span>
-</a>
-
-<a href="#" class="mw" style="display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,3fr);align-items:center;gap:12px 32px;padding:22px 0;border-bottom:1px solid #CFCCC2;text-decoration:none">
-<span style="display:flex;gap:24px;align-items:baseline"><span class="mono" style="color:#555">06</span><span style="font-size:clamp(28px,3.4vw,44px);font-weight:800;letter-spacing:-0.03em">Sber</span></span>
-<span style="font-size:15px;line-height:1.45;color:#333;text-align:left">Redesign of the brokerage app on iOS, Android and desktop: account, asset card, transaction history. −17% drop-off, −20% time to action, CSAT +9%.</span>
-<span class="mono" style="color:#555;text-align:left">Fintech · iOS · Android · Web · 2021–2022</span>
-</a>
-
-<a href="akiva.html" class="mw" style="display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,3fr);align-items:center;gap:12px 32px;padding:22px 0;border-bottom:1px solid #CFCCC2;text-decoration:none">
-<span style="display:flex;gap:24px;align-items:baseline"><span class="mono" style="color:#555">07</span><span style="font-size:clamp(28px,3.4vw,44px);font-weight:800;letter-spacing:-0.03em">Akiva</span></span>
-<span style="font-size:15px;line-height:1.45;color:#333;text-align:left">AI-driven marketing system on n8n and AI agents. 14× growth in a week at $0.13 CPC.</span>
-<span class="mono" style="color:#555;text-align:left">AI tool · n8n</span>
-</a>
-
-<a href="atria.html" class="mw" style="display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,3fr);align-items:center;gap:12px 32px;padding:22px 0;border-bottom:1px solid #CFCCC2;text-decoration:none">
-<span style="display:flex;gap:24px;align-items:baseline"><span class="mono" style="color:#555">08</span><span style="font-size:clamp(28px,3.4vw,44px);font-weight:800;letter-spacing:-0.03em">Atria</span></span>
-<span style="font-size:15px;line-height:1.45;color:#333;text-align:left">A natal chart read like a dashboard: a year-by-year timeline, an interactive globe of astro-lines and chart readings. Designed and built end to end with Claude Code.</span>
-<span class="mono" style="color:#555;text-align:left">Natal chart · Pet project · Web · Code</span>
-</a>
-
-</div>
-</section>
-
-
-<section id="motion" style="margin-top:88px">
-<div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;border-bottom:1px solid #111;padding-bottom:16px;margin-bottom:28px">
-<h2 style="margin:0;font-size:32px;font-weight:800;letter-spacing:-0.03em">Motion</h2>
-<span class="mono" style="color:#555">After Effects · Lottie · Blender</span>
-</div>
-<div style="position:relative">
-<div class="car" style="display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-ms-overflow-style:none">
-
-<a href="https://player.vimeo.com/video/986483979?h=e9f316cb5d&amp;autoplay=1" class="vid" target="_blank" rel="noopener" style="position:relative;flex:0 0 calc((100% - 24px) / 3);scroll-snap-align:start;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#0A0A0A url('assets/216a211a01ed80aed8533065c5272e13.webp') center/cover no-repeat"><span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:rgba(242,241,236,.92);display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M8 5v14l11-7z" fill="#111"></path></svg></span></a>
-
-<a href="https://player.vimeo.com/video/708579268?h=015769af14&amp;autoplay=1" class="vid" target="_blank" rel="noopener" style="position:relative;flex:0 0 calc((100% - 24px) / 3);scroll-snap-align:start;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#0A0A0A url('assets/e36b73cc93fdcaa5118139614f8dba41.webp') center/cover no-repeat"><span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:rgba(242,241,236,.92);display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M8 5v14l11-7z" fill="#111"></path></svg></span></a>
-
-<a href="https://player.vimeo.com/video/729928768?h=a2adcaecd3&amp;autoplay=1" class="vid" target="_blank" rel="noopener" style="position:relative;flex:0 0 calc((100% - 24px) / 3);scroll-snap-align:start;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#0A0A0A url('assets/fed4226be884e07b4942747be7c9d9d9.webp') center/cover no-repeat"><span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:rgba(242,241,236,.92);display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M8 5v14l11-7z" fill="#111"></path></svg></span></a>
-
-<a href="https://player.vimeo.com/video/715960847?h=0071d9c262&amp;autoplay=1" class="vid" target="_blank" rel="noopener" style="position:relative;flex:0 0 calc((100% - 24px) / 3);scroll-snap-align:start;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#0A0A0A url('assets/fb40371ea70b0108be4b5733cf7f1eea.webp') center/cover no-repeat"><span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:rgba(242,241,236,.92);display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M8 5v14l11-7z" fill="#111"></path></svg></span></a>
-
-<a href="https://player.vimeo.com/video/493337381?h=d1ba2b0b23&amp;autoplay=1" class="vid" target="_blank" rel="noopener" style="position:relative;flex:0 0 calc((100% - 24px) / 3);scroll-snap-align:start;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#0A0A0A url('assets/34181fa4c173d7931ae9aa600fde94b8.webp') center/cover no-repeat"><span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:rgba(242,241,236,.92);display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M8 5v14l11-7z" fill="#111"></path></svg></span></a>
-
-<a href="https://player.vimeo.com/video/338222790?h=0c25a9f865&amp;autoplay=1" class="vid" target="_blank" rel="noopener" style="position:relative;flex:0 0 calc((100% - 24px) / 3);scroll-snap-align:start;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#0A0A0A url('assets/13e1843a36309d5b5a994d2c0812da1e.webp') center/cover no-repeat"><span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:rgba(242,241,236,.92);display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M8 5v14l11-7z" fill="#111"></path></svg></span></a>
-
-</div>
-<div style="display:flex;gap:24px;justify-content:space-between;align-items:flex-start;margin-top:20px">
-<p style="margin:0;max-width:640px;font-size:16px;line-height:1.55;color:#333">Seven years in motion design: crypto platforms, television, and international edtech and fintech products. Today that experience works for the product: I design transitions and animation from the start and hand them to engineering through Lottie.</p>
-<div class="carNav" style="display:flex;gap:8px;flex:none">
-<button class="carBtn" data-dir="-1" aria-label="Previous" style="width:44px;height:44px;border-radius:50%;border:1px solid #111;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M15 18l-6-6 6-6" stroke="#111" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
-<button class="carBtn" data-dir="1" aria-label="Next" style="width:44px;height:44px;border-radius:50%;border:1px solid #111;background:#111;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M9 18l6-6-6-6" stroke="#F2F1EC" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
-</div>
-</div>
-</div>
-</section>
-
-<section id="about" style="margin-top:88px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px" class="about">
-<div style="grid-column:span 12;border-bottom:1px solid #111;padding-bottom:20px;margin-bottom:28px">
-<h2 class="disp" style="font-size:clamp(40px,6vw,88px)">About</h2>
-</div>
-
-<div class="s4" style="display:flex;align-items:flex-start;gap:16px">
-<img src="assets/e5157fd100ef3cd66f9bed6673a7c051.webp" alt="Anastasia Volkova" style="width:64px;height:64px;flex:none;border-radius:50%;object-fit:cover;display:block">
-<div><div style="font-size:18px;font-weight:800;letter-spacing:-0.02em">Anastasia Volkova</div><div style="font-size:14px;color:#555;margin-top:2px">Product Designer &amp; Design Engineer</div></div>
-</div>
-<p class="s8" style="margin:0;font-size:clamp(24px,2.6vw,38px);line-height:1.2;font-weight:500;letter-spacing:-0.025em">Product designer with a motion background. I design transitions, states and animation from the start, so engineering can ship them as they are — and now I build them in React myself.</p>
-
-<div style="grid-column:span 12;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px;border-top:1px solid #CFCCC2;margin-top:48px;padding-top:28px">
-<div class="s4" style="display:flex;flex-direction:column;gap:12px">
-<span class="mono" style="color:#555">Background</span>
-<p style="margin:0;font-size:16px;line-height:1.5;color:#333">Fintech and edtech. International English-speaking teams, mentoring and small-team lead experience. AI is part of my workflow: Claude Code, Figma MCP, Midjourney, custom agents for synthetic research.</p>
-</div>
-<div class="s4" style="display:flex;flex-direction:column;gap:12px">
-<span class="mono" style="color:#555">Tools</span>
-<div style="display:flex;gap:6px;flex-wrap:wrap"><span class="lnk" style="cursor:default;height:32px;padding:0 12px">Figma</span><span class="lnk" style="cursor:default;height:32px;padding:0 12px">After Effects</span><span class="lnk" style="cursor:default;height:32px;padding:0 12px">Lottie</span><span class="lnk" style="cursor:default;height:32px;padding:0 12px">Blender</span><span class="lnk" style="cursor:default;height:32px;padding:0 12px">Midjourney</span><span class="lnk" style="cursor:default;height:32px;padding:0 12px">n8n</span></div>
-<div style="display:flex;gap:6px;flex-wrap:wrap"><span class="lnk code" style="cursor:default;height:32px;padding:0 12px">React</span><span class="lnk code" style="cursor:default;height:32px;padding:0 12px">TypeScript</span><span class="lnk code" style="cursor:default;height:32px;padding:0 12px">Next.js</span><span class="lnk code" style="cursor:default;height:32px;padding:0 12px">Tailwind</span><span class="lnk code" style="cursor:default;height:32px;padding:0 12px">Storybook</span><span class="lnk code" style="cursor:default;height:32px;padding:0 12px">Motion</span><span class="lnk code" style="cursor:default;height:32px;padding:0 12px">Claude Code</span></div>
-</div>
-<div class="s4" style="display:flex;flex-direction:column;gap:12px">
-<span class="mono" style="color:#555">Details</span>
-<div style="display:flex;flex-direction:column;gap:10px;font-size:16px">
-<div style="display:flex;justify-content:space-between;gap:12px"><span style="color:#555">Based in</span><span>Almaty · UTC+5</span></div>
-<div style="display:flex;justify-content:space-between;gap:12px"><span style="color:#555">Open to</span><span>Remote · Relocation</span></div>
-<div style="display:flex;justify-content:space-between;gap:12px"><span style="color:#555">Languages</span><span>English · Russian</span></div>
-</div>
-</div>
-</div>
-</section>
-
-<section id="experience" style="margin-top:88px">
-<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;border-bottom:1px solid #111;padding-bottom:20px">
-<h2 class="disp" style="font-size:clamp(40px,6vw,88px)">Experience</h2>
-<a href="#" class="lnk">Download CV</a>
-</div>
-
-<article style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px;padding:32px 0;border-bottom:1px solid #CFCCC2" class="job">
-<span class="mono s2j" style="color:#555;padding-top:8px">2026</span>
-<div class="s4j"><h3 style="margin:0;font-size:clamp(24px,2.4vw,32px);font-weight:800;letter-spacing:-0.03em;line-height:1.1">Spedia</h3><div style="font-size:15px;color:#555;margin-top:6px">Product Designer</div></div>
-<p class="s4j" style="margin:0;font-size:16px;line-height:1.5;color:#333">Redesign of onboarding and in-app pages for an edtech app for schoolchildren in Kuwait.</p>
-<div class="s2j" style="display:flex;flex-direction:column;gap:8px">
-
-</div>
-</article>
-
-<article style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px;padding:32px 0;border-bottom:1px solid #CFCCC2" class="job">
-<span class="mono s2j" style="color:#555;padding-top:8px">2022 — 2025</span>
-<div class="s4j"><h3 style="margin:0;font-size:clamp(24px,2.4vw,32px);font-weight:800;letter-spacing:-0.03em;line-height:1.1">UULA Technologies</h3><div style="font-size:15px;color:#555;margin-top:6px">UI Designer · 3D &amp; Product Visual</div></div>
-<p class="s4j" style="margin:0;font-size:16px;line-height:1.5;color:#333">Interfaces, assets for A/B tests, 3D and Lottie animation. Brought AI into illustration production.</p>
-<div class="s2j" style="display:flex;flex-direction:column;gap:8px">
-<div><div style="font-size:26px;font-weight:800;letter-spacing:-0.03em;line-height:1">−20%</div><div style="font-size:13px;color:#555">time to market</div></div><div><div style="font-size:26px;font-weight:800;letter-spacing:-0.03em;line-height:1">1 week</div><div style="font-size:13px;color:#555">illustration cycle, was weeks</div></div>
-</div>
-</article>
-
-<article style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px;padding:32px 0;border-bottom:1px solid #CFCCC2" class="job">
-<span class="mono s2j" style="color:#555;padding-top:8px">2021 — 2022</span>
-<div class="s4j"><h3 style="margin:0;font-size:clamp(24px,2.4vw,32px);font-weight:800;letter-spacing:-0.03em;line-height:1.1">Outside Digital</h3><div style="font-size:15px;color:#555;margin-top:6px">UX/UI Designer</div></div>
-<p class="s4j" style="margin:0;font-size:16px;line-height:1.5;color:#333">Web and mobile for international clients: Sber brokerage account redesign, Lenovo e-commerce redesign.</p>
-<div class="s2j" style="display:flex;flex-direction:column;gap:8px">
-<div><div style="font-size:26px;font-weight:800;letter-spacing:-0.03em;line-height:1">+12–15%</div><div style="font-size:13px;color:#555">section visits</div></div><div><div style="font-size:26px;font-weight:800;letter-spacing:-0.03em;line-height:1">−18%</div><div style="font-size:13px;color:#555">balance support requests</div></div>
-</div>
-</article>
-
-<article style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px;padding:32px 0;border-bottom:1px solid #CFCCC2" class="job">
-<span class="mono s2j" style="color:#555;padding-top:8px">2019 — 2021</span>
-<div class="s4j"><h3 style="margin:0;font-size:clamp(24px,2.4vw,32px);font-weight:800;letter-spacing:-0.03em;line-height:1.1">Dataduck</h3><div style="font-size:15px;color:#555;margin-top:6px">Motion Designer</div></div>
-<p class="s4j" style="margin:0;font-size:16px;line-height:1.5;color:#333">Training and marketing video for an international fintech product; localization system for 10 languages.</p>
-<div class="s2j" style="display:flex;flex-direction:column;gap:8px">
-<div><div style="font-size:26px;font-weight:800;letter-spacing:-0.03em;line-height:1">−40%</div><div style="font-size:13px;color:#555">localization cost</div></div><div><div style="font-size:26px;font-weight:800;letter-spacing:-0.03em;line-height:1">−50%</div><div style="font-size:13px;color:#555">time to new markets</div></div>
-</div>
-</article>
-
-</section>
-
-
-<section id="reviews" style="margin-top:32px">
-<div class="revs" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px">
-
-<figure style="margin:0;background:#E9E7DF;border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:28px">
-<blockquote style="margin:0;font-size:18px;line-height:1.4;letter-spacing:-0.01em;color:#111">“Anastasia delivered stunning UI visuals, upgraded our processes, and automated key parts of the design routine.”</blockquote>
-<figcaption style="margin-top:auto;display:flex;align-items:center;gap:12px">
-<img src="assets/d4173a3a8a74e032e4add7128210a2dc.webp" alt="German Shalov" style="width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none">
-<span><span style="display:block;font-size:15px;font-weight:700">German Shalov</span><span style="display:block;font-size:13px;color:#555">Senior Product Manager</span></span>
-</figcaption>
-</figure>
-
-<figure style="margin:0;background:#E9E7DF;border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:28px">
-<blockquote style="margin:0;font-size:18px;line-height:1.4;letter-spacing:-0.01em;color:#111">“I recommend Anastasia for her timely delivery and professionalism. She’s a joy to work with! Positive and collaborative.”</blockquote>
-<figcaption style="margin-top:auto;display:flex;align-items:center;gap:12px">
-<img src="assets/3fd4af2c030471163f761b2a870dc382.webp" alt="Ahmad Al-Karmi" style="width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none">
-<span><span style="display:block;font-size:15px;font-weight:700">Ahmad Al-Karmi</span><span style="display:block;font-size:13px;color:#555">Product Manager</span></span>
-</figcaption>
-</figure>
-
-<figure style="margin:0;background:#E9E7DF;border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:28px">
-<blockquote style="margin:0;font-size:18px;line-height:1.4;letter-spacing:-0.01em;color:#111">“Anastasia is an outstanding mentor with deep expertise. She helped me master complex After Effects techniques. Highly recommend.”</blockquote>
-<figcaption style="margin-top:auto;display:flex;align-items:center;gap:12px">
-<img src="assets/74659c48deae0e493b885026dfaa2239.webp" alt="Passant Khattab" style="width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none">
-<span><span style="display:block;font-size:15px;font-weight:700">Passant Khattab</span><span style="display:block;font-size:13px;color:#555">Graphic Designer</span></span>
-</figcaption>
-</figure>
-
-</div>
-</section>
-
-<footer id="contact" style="margin-top:72px;border-top:1px solid #111;padding-top:32px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap">
-<h2 class="disp" style="font-size:clamp(40px,7vw,112px)">Let’s talk</h2>
-<div style="display:flex;gap:8px;flex-wrap:wrap">
-<a href="mailto:volkova.workpost@gmail.com" class="lnk code">Email</a>
-<a href="#" class="lnk">Telegram</a>
-<a href="#" class="lnk">LinkedIn</a>
-<a href="#" class="lnk">GitHub</a>
-<a href="#" class="lnk">CV</a>
-</div>
-</footer>
-</div>
-
-<style>
+#field{position:fixed;inset:64px 0 0 0;overflow:hidden;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+#field.drag{cursor:grabbing}
+#plane{position:absolute;left:0;top:0;will-change:transform}
+.t{position:absolute;border-radius:18px;overflow:hidden;background:#DAD8D0;display:block;text-decoration:none;color:#F2F1EC}
+.t img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.t:hover img{transform:scale(1.04)}
+.t .cap{position:absolute;left:0;right:0;bottom:0;padding:48px 16px 14px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.75));display:flex;justify-content:space-between;align-items:flex-end;gap:8px;opacity:0;transform:translateY(6px);transition:.25s}
+.t:hover .cap{opacity:1;transform:none}
+.cap b{font-size:20px;font-weight:800;letter-spacing:-.02em}
+.t.big .cap b{font-size:28px}
+.cap span{font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;opacity:.85;text-align:right}
+.t .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;background:rgba(242,241,236,.92);display:flex;align-items:center;justify-content:center}
+#hero{position:fixed;left:50%;top:50%;z-index:10;width:min(620px,calc(100vw - 48px));transform:translate(-50%,-46%);background:#0A0A0A;color:#F2F1EC;border-radius:28px;padding:40px 40px 32px;box-shadow:0 40px 100px rgba(0,0,0,.35);transition:all .55s cubic-bezier(.2,.8,.2,1);overflow:hidden}
+#hero::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 90% at 100% 0%,rgba(200,240,75,.22),rgba(200,240,75,0) 60%),radial-gradient(60% 80% at 0% 100%,rgba(43,80,230,.35),rgba(43,80,230,0) 60%);pointer-events:none}
+#hero > *{position:relative}
+#hero .kick{color:#C8F04B}
+#hero h1{margin:14px 0 12px;font-size:56px;line-height:.95;letter-spacing:-.045em;font-weight:900;text-transform:uppercase}
+#hero p{margin:0 0 24px;color:#B9B8B2;font-size:16px;line-height:1.45;max-width:440px}
+#hero .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{white-space:nowrap;flex:none;height:48px;padding:0 22px;border-radius:999px;display:inline-flex;align-items:center;font-weight:600;font-size:15px;text-decoration:none;border:1px solid rgba(242,241,236,.25);color:#F2F1EC}
+.btn.lime{background:#C8F04B;border-color:#C8F04B;color:#111}
+#hero .mini{display:none;align-items:center;justify-content:space-between;gap:16px;width:100%}
+#hero .mini .t1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;font-size:18px;font-weight:800;letter-spacing:-.02em}
+#hero .mini .t1 span{color:#B9B8B2;font-weight:500;margin-left:8px;font-size:15px;letter-spacing:0}
+#hero.small{top:84px;transform:translate(-50%,0);padding:10px 10px 10px 22px;border-radius:999px}
+#hero.small .full{display:none}
+#hero.small .mini{display:flex}
+#hero.small .btn{height:40px;padding:0 18px;font-size:14px}
+#back{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);z-index:10;height:44px;padding:0 20px;border-radius:999px;border:0;background:#111;color:#F2F1EC;font:600 14px 'Archivo',sans-serif;cursor:pointer;opacity:0;pointer-events:none;transition:.3s;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+#back.on{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
 #lb{position:fixed;inset:0;z-index:1000;background:rgba(8,8,8,.94);display:none;align-items:center;justify-content:center;padding:24px}
-#lb.on{display:flex;animation:lbIn .25s ease}
-@keyframes lbIn{from{opacity:0}to{opacity:1}}
+#lb.on{display:flex}
 #lb .box{width:min(92vw,calc(84vh * 16 / 9));aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000}
 #lb iframe{width:100%;height:100%;border:0;display:block}
-#lb .x{position:absolute;top:20px;right:20px;width:48px;height:48px;border-radius:50%;border:0;background:rgba(242,241,236,.12);color:#F2F1EC;font-size:26px;line-height:1;cursor:pointer}
+#lb .x{position:absolute;top:20px;right:20px;width:48px;height:48px;border-radius:50%;border:0;background:rgba(242,241,236,.12);color:#F2F1EC;font-size:26px;cursor:pointer}
 </style>
+</head>
+<body>
+<nav class="gnav"><a class="me" href="index.html">Anastasia Volkova</a><div class="links"><div class="dd"><button type="button" aria-expanded="false">Cases<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="#111" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button><div class="menu"><a href="bitlime.html"><b>Bitlime</b><i>Crypto · Mobile · Code</i></a><span class="soon"><b>Spedia</b><i>Soon</i></span><a href="lenovo.html"><b>Lenovo</b><i>E-commerce · Web</i></a><span class="soon"><b>Sber</b><i>Soon</i></span><a href="atria.html"><b>Atria</b><i>Pet project · Web · Code</i></a><a href="uula.html"><b>UULA</b><i>EdTech · 3D · Motion</i></a><span class="soon"><b>Skyro</b><i>Soon</i></span><a href="akiva.html"><b>Akiva</b><i>AI tool · n8n</i></a></div></div><a href="about.html#about">About</a><a href="about.html#experience">Experience</a><a href="about.html#contact" class="cta">Contact</a></div></nav>
+<div id="field" aria-label="Case wall: drag to explore"><div id="plane"></div></div>
+<section id="hero">
+<div class="full">
+<div class="mono kick">Product designer · Design engineer</div>
+<h1>Product designer<br>who ships code</h1>
+<p>Fintech and edtech products — designed in Figma, built in React. 8+ years in product and motion design.</p>
+<div class="row"><a class="btn lime" href="about.html#contact">Contact</a><a class="btn" href="#">Download CV</a><span class="mono" style="color:#8A8983;margin-left:8px">Drag to explore</span></div>
+</div>
+<div class="mini"><div class="t1">Anastasia Volkova<span>Product designer who ships code</span></div><a class="btn lime" href="about.html#contact">Contact</a></div>
+</section>
+<button id="back">Back to center</button>
 <div id="lb" role="dialog" aria-modal="true" aria-label="Video"><button class="x" aria-label="Close">&times;</button><div class="box"></div></div>
 <script>
-(function(){var lb=document.getElementById('lb'),box=lb.querySelector('.box');
-function close(){lb.classList.remove('on');box.innerHTML='';document.body.style.overflow='';}
-document.querySelectorAll('a.vid').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();box.innerHTML='<iframe src="'+a.href+'" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';lb.classList.add('on');document.body.style.overflow='hidden';});});
-lb.addEventListener('click',function(e){if(e.target===lb||e.target.classList.contains('x'))close();});
-document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
-var car=document.querySelector('.car');document.querySelectorAll('.carBtn').forEach(function(b){b.addEventListener('click',function(){var it=car.querySelector('a');car.scrollBy({left:(+b.dataset.dir)*(it.offsetWidth+12),behavior:'smooth'});});});
+const TILES = [{"c": "Bitlime", "s": "assets/covers/bitlime.webp", "href": "bitlime.html", "t": "Crypto \u00b7 Mobile \u00b7 Code", "big": true}, {"c": "Spedia", "s": "assets/covers/spedia.webp", "href": null, "t": "EdTech \u00b7 Audit \u00b7 Redesign", "big": true}, {"c": "Lenovo", "s": "assets/covers/lenovo.webp", "href": "lenovo.html", "t": "E-commerce \u00b7 Web", "big": true}, {"c": "Sber", "s": "assets/covers/sber.webp", "href": null, "t": "Fintech \u00b7 Brokerage app", "big": true}, {"c": "Atria", "s": "assets/covers/atria.webp", "href": "atria.html", "t": "Pet project \u00b7 Web \u00b7 Code", "big": false}, {"c": "UULA", "s": "assets/covers/uula.webp", "href": "uula.html", "t": "EdTech \u00b7 3D \u00b7 Motion", "big": false}, {"c": "Skyro", "s": "assets/covers/skyro.webp", "href": null, "t": "Fintech \u00b7 Onboarding", "big": false}, {"c": "Akiva", "s": "assets/covers/akiva.webp", "href": "akiva.html", "t": "AI tool \u00b7 n8n", "big": false}, {"c": "Motion", "s": "assets/covers/motion.webp", "href": null, "t": "Showreel \u00b7 7 years", "big": false, "v": "https://player.vimeo.com/video/986483979?h=e9f316cb5d&autoplay=1"}];
+(function(){
+const C=236, G=16, P=C+G, NC=14, NR=10, W=NC*P, H=NR*P;
+const bigs=TILES.filter(t=>t.big), smalls=TILES.filter(t=>!t.big);
+const occ=Array.from({length:NR},()=>Array(NC).fill(null));
+const block=[]; let bi=0, si=0;
+const near=(r,c,w)=>{const s=new Set();for(let i=-1;i<=w;i++){for(const [rr,cc] of [[r-1,c+i],[r+w,c+i],[r+i,c-1],[r+i,c+w]]){const R=(rr+NR)%NR,Cc=(cc+NC)%NC;if(occ[R][Cc])s.add(occ[R][Cc]);}}return s;};
+const pick=(list,idx,r,c,w)=>{const bad=near(r,c,w);for(let k=0;k<list.length;k++){const t=list[(idx+k)%list.length];if(!bad.has(t.c))return [t,idx+k+1];}return [list[idx%list.length],idx+1];};
+for(let r=0;r<NR;r++)for(let c=0;c<NC;c++){
+  if(occ[r][c]) continue;
+  const fits=r+1<NR&&c+1<NC&&!occ[r][c+1]&&!occ[r+1][c]&&!occ[r+1][c+1];
+  const wantBig=fits&&((r*7+c*3)%5===0);
+  if(wantBig){ let t;[t,bi]=pick(bigs,bi,r,c,2); occ[r][c]=occ[r][c+1]=occ[r+1][c]=occ[r+1][c+1]=t.c; block.push({t,x:c*P,y:r*P,s:2*C+G}); }
+  else { let t;[t,si]=pick(smalls,si,r,c,1); occ[r][c]=t.c; block.push({t,x:c*P,y:r*P,s:C}); }
+}
+const plane=document.getElementById('plane'), field=document.getElementById('field');
+const frag=document.createDocumentFragment();
+for(let bx=-1;bx<=1;bx++)for(let by=-1;by<=1;by++)for(const b of block){
+  const t=b.t, a=document.createElement('a'); a.className='t'+(b.s>C?' big':'');
+  a.style.cssText=`left:${b.x+bx*W}px;top:${b.y+by*H}px;width:${b.s}px;height:${b.s}px`;
+  a.href=t.v||t.href||'#'; if(t.v)a.dataset.v=t.v;
+  a.innerHTML=`<img src="${t.s}" alt="${t.c} cover" loading="lazy" draggable="false">`+(t.v?'<span class="play"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M8 5v14l11-7z" fill="#111"/></svg></span>':'')+`<div class="cap"><b>${t.c}</b><span>${t.href||t.v?t.t:'Case soon'}</span></div>`;
+  frag.appendChild(a);
+}
+plane.appendChild(frag);
+const ox0=-(W/2-field.clientWidth/2), oy0=-(H/2-field.clientHeight/2);
+let ox=ox0, oy=oy0, vx=0, vy=0, drag=false, lx=0, ly=0, moved=0, anim=null;
+const hero=document.getElementById('hero'), back=document.getElementById('back');
+const mod=(a,n)=>((a%n)+n)%n;
+function render(){ plane.style.transform=`translate3d(${mod(ox,W)-W}px,${mod(oy,H)-H}px,0)`; const far=Math.hypot(ox-ox0,oy-oy0)>40; hero.classList.toggle('small',far); back.classList.toggle('on',far); }
+function loop(){ if(!drag){ ox+=vx; oy+=vy; vx*=0.94; vy*=0.94; if(Math.abs(vx)<0.05&&Math.abs(vy)<0.05) vx=vy=0; } render(); anim=(drag||vx||vy)?requestAnimationFrame(loop):null; }
+const kick=()=>{ if(!anim) anim=requestAnimationFrame(loop); };
+field.addEventListener('pointerdown',e=>{drag=true;moved=0;lx=e.clientX;ly=e.clientY;vx=vy=0;field.classList.add('drag');field.setPointerCapture(e.pointerId);kick();});
+field.addEventListener('pointermove',e=>{ if(!drag)return; const dx=e.clientX-lx, dy=e.clientY-ly; lx=e.clientX; ly=e.clientY; ox+=dx; oy+=dy; vx=dx; vy=dy; moved+=Math.abs(dx)+Math.abs(dy); });
+const up=e=>{ if(!drag)return; drag=false; field.classList.remove('drag'); kick(); if(moved<6){ const el=document.elementFromPoint(e.clientX,e.clientY); const a=el&&el.closest('.t'); if(a) openTile(a); } };
+field.addEventListener('pointerup',up); field.addEventListener('pointercancel',up);
+field.addEventListener('click',e=>e.preventDefault());
+field.addEventListener('wheel',e=>{ e.preventDefault(); ox-=e.deltaX; oy-=e.deltaY; vx=vy=0; render(); },{passive:false});
+back.addEventListener('click',()=>{ const sx=ox, sy=oy, t0=performance.now(); vx=vy=0;
+  const tx=ox0+Math.round((ox-ox0)/W)*W, ty=oy0+Math.round((oy-oy0)/H)*H;
+  (function step(t){ const p=Math.min(1,(t-t0)/700), k=1-Math.pow(1-p,3); ox=sx+(tx-sx)*k; oy=sy+(ty-sy)*k; render(); if(p<1) requestAnimationFrame(step); else {ox=ox0;oy=oy0;render();} })(t0);
+});
+const lb=document.getElementById('lb'), box=lb.querySelector('.box');
+function openTile(a){ if(a.dataset.v){ box.innerHTML='<iframe src="'+a.dataset.v+'" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>'; lb.classList.add('on'); } else { const h=a.getAttribute('href'); if(h&&h!=='#') location.href=h; } }
+function close(){ lb.classList.remove('on'); box.innerHTML=''; }
+lb.addEventListener('click',e=>{ if(e.target===lb||e.target.classList.contains('x')) close(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') close(); });
+window.addEventListener('resize',render);
+render();
 })();
+</script>
+<script>
+(function(){var dd=document.querySelector('.gnav .dd'),b=dd.querySelector('button');
+b.addEventListener('click',function(e){e.stopPropagation();var o=dd.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+document.addEventListener('click',function(e){if(!dd.contains(e.target)){dd.classList.remove('open');b.setAttribute('aria-expanded','false');}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')dd.classList.remove('open');});})();
 </script>
 </body>
 </html>
