@@ -135,6 +135,15 @@ def run(OUT):
         t = t.replace(a_, b_)
     open(f, 'w', encoding='utf-8').write(t)
 
+    # ---- Bitlime: live prototype, Storybook, repo; stack chips match the real build
+    f = OUT + 'bitlime.html'
+    t = open(f, encoding='utf-8').read()
+    B = 'https://neurotesa.github.io/Bitlime/'
+    for lbl, url in [('Open live app', B), ('Storybook', B + 'storybook/'), ('GitHub', 'https://github.com/neurotesa/Bitlime')]:
+        t = re.sub(r'<a href="#"( class="pill"[^>]*)>' + lbl + '</a>', lambda m: f'<a href="{url}" target="_blank" rel="noopener"{m.group(1)}>{lbl}</a>', t)
+    t = t.replace('>Next.js</span>', '>Vite</span>').replace('>Radix UI</span>', '>Lucide</span>').replace('>Vercel</span>', '>GitHub Pages</span>')
+    open(f, 'w', encoding='utf-8').write(t)
+
     # ---- CV download
     CVA = 'href="assets/Anastasia_Volkova_CV.pdf" download="Anastasia_Volkova_CV.pdf"'
     for p in ('index', 'about'):
