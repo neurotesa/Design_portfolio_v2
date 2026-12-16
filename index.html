@@ -32,11 +32,13 @@ html,body{margin:0;height:100%;overflow:hidden;background:#07080C;color:#F2F1EC;
 .t{position:absolute;border-radius:20px;overflow:hidden;background:#14151B;display:block;text-decoration:none;color:#F2F1EC}
 .t img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .t:hover img{transform:scale(1.04)}
-.t .cap{position:absolute;left:0;right:0;bottom:0;padding:48px 16px 14px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.75));display:flex;justify-content:space-between;align-items:flex-end;gap:8px;opacity:0;transform:translateY(6px);transition:.25s}
+.t .cap{position:absolute;right:12px;bottom:12px;display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:8px 14px;border-radius:14px;background:rgba(10,10,12,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.12);opacity:0;transform:translateY(6px);transition:.25s;white-space:nowrap}
 .t:hover .cap{opacity:1;transform:none}
-.cap b{font-size:20px;font-weight:800;letter-spacing:-.02em}
-.t.big .cap b{font-size:28px}
-.cap span{font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;opacity:.85;text-align:right}
+.cap b{font-size:15px;font-weight:800;letter-spacing:-.02em}
+.t.big .cap{right:20px;bottom:20px;padding:11px 18px}
+.t.big .cap b{font-size:18px}
+.cap span{font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;color:#B9B8B2}
+.t:not(.big) .cap span{display:none}
 .t .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;background:rgba(242,241,236,.92);display:flex;align-items:center;justify-content:center}
 #hero{position:fixed;left:50%;top:50%;z-index:10;width:min(620px,calc(100vw - 48px));transform:translate(-50%,-46%);background:rgba(10,10,12,.88);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.1);color:#F2F1EC;border-radius:28px;padding:40px 40px 32px;box-shadow:0 40px 100px rgba(0,0,0,.6);transition:all .55s cubic-bezier(.2,.8,.2,1);overflow:hidden}
 #hero::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 90% at 100% 0%,rgba(200,240,75,.22),rgba(200,240,75,0) 60%),radial-gradient(60% 80% at 0% 100%,rgba(43,80,230,.35),rgba(43,80,230,0) 60%);pointer-events:none}
