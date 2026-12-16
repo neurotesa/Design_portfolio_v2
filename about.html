@@ -201,9 +201,9 @@ html{scroll-behavior:smooth}
 <footer id="contact" style="margin-top:72px;border-top:1px solid rgba(255,255,255,.16);padding-top:32px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap">
 <h2 class="disp" style="font-size:clamp(40px,7vw,112px)">Let’s talk</h2>
 <div style="display:flex;gap:8px;flex-wrap:wrap">
-<a href="mailto:volkova.workpost@gmail.com" class="lnk code">Email</a>
-<a href="#" class="lnk">Telegram</a>
-<a href="#" class="lnk">LinkedIn</a>
+<a href="mailto:volkova.workpost@gmail.com" class="lnk code" id="mailbtn">Email</a>
+<a href="https://t.me/siavolkova" target="_blank" rel="noopener" class="lnk">Telegram</a>
+<a href="https://www.linkedin.com/in/siavolkova/" target="_blank" rel="noopener" class="lnk">LinkedIn</a>
 <a href="#" class="lnk">GitHub</a>
 <a href="#" class="lnk">CV</a>
 </div>
@@ -236,6 +236,35 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')dd.classList
 var bg=document.querySelector('.gnav .burger'),sh=document.querySelector('.msheet');
 if(bg&&sh){bg.addEventListener('click',function(){var o=sh.classList.toggle('open');bg.setAttribute('aria-expanded',o);});
 sh.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){sh.classList.remove('open');bg.setAttribute('aria-expanded','false');});});}})();
+</script>
+<style>
+#mailbox{position:fixed;inset:0;z-index:1100;background:rgba(7,8,12,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:20px}
+#mailbox.on{display:flex;animation:lbIn .2s ease}
+#mailbox .card{position:relative;width:min(440px,100%);box-sizing:border-box;background:#14151B;border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:28px;color:#F2F1EC;font-family:'Archivo',system-ui,sans-serif;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+#mailbox .lab{font:400 11px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.04em;color:#8A8983}
+#mailbox .addr{font-size:clamp(18px,5vw,24px);font-weight:600;letter-spacing:-.02em;margin:10px 0 22px;word-break:break-all;user-select:all}
+#mailbox .row{display:flex;gap:8px;flex-wrap:wrap}
+#mailbox .row > *{height:44px;padding:0 18px;border-radius:999px;border:0;display:inline-flex;align-items:center;font:600 14px 'Archivo',system-ui,sans-serif;cursor:pointer;text-decoration:none}
+#mailbox .cp{background:#C8F04B;color:#111}
+#mailbox .cp .t2{display:none}#mailbox .cp.done .t1{display:none}#mailbox .cp.done .t2{display:inline}
+#mailbox .open{background:rgba(255,255,255,.08);color:#F2F1EC}
+#mailbox .x{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:#F2F1EC;font-size:22px;line-height:1;cursor:pointer}
+</style>
+<div id="mailbox" role="dialog" aria-modal="true" aria-label="Email"><div class="card"><button class="x" type="button" aria-label="Close">&times;</button>
+<div class="lab">Email</div><div class="addr">volkova.workpost@gmail.com</div>
+<div class="row"><button class="cp" type="button"><span class="t1">Copy</span><span class="t2">Copied</span></button><a class="open" href="mailto:volkova.workpost@gmail.com">Open mail app</a></div></div></div>
+<script>
+(function(){var m=document.getElementById('mailbox'),b=document.getElementById('mailbtn');if(!m||!b)return;
+var cp=m.querySelector('.cp'),ad=m.querySelector('.addr').textContent;
+function close(){m.classList.remove('on');cp.classList.remove('done');}
+b.addEventListener('click',function(e){e.preventDefault();m.classList.add('on');});
+m.addEventListener('click',function(e){if(e.target===m||e.target.closest('.x'))close();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+cp.addEventListener('click',function(){
+ function ok(){cp.classList.add('done');setTimeout(function(){cp.classList.remove('done');},1800);}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ad).then(ok,fallback);}else fallback();
+ function fallback(){var r=document.createRange();r.selectNodeContents(m.querySelector('.addr'));var s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');ok();}catch(e){}}
+});})();
 </script>
 </body>
 </html>
