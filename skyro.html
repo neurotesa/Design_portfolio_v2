@@ -6,7 +6,7 @@
 <title>Skyro — case study</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700&family=Archivo:wght@500;800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:        #0A0A0B;
@@ -17,8 +17,8 @@
   --text-mute: #8C8C91;
   --text-faint:#5C5C61;
   --accent:    #4ADE80;
-  --font-display: 'Manrope', sans-serif;
-  --font-body: 'Inter', sans-serif;
+  --font-display:'Onest',sans-serif;
+  --font-body:'Onest',sans-serif;
   --container: 980px;
 }
 *,*::before,*::after{box-sizing:border-box;}
@@ -28,7 +28,7 @@ a{color:inherit;text-decoration:none;}
 
 .nav{padding:20px 0;position:sticky;top:0;z-index:50;background:rgba(10,10,11,0.75);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
 .nav-inner{max-width:var(--container);margin:0 auto;padding:0 32px;display:flex;align-items:center;justify-content:space-between;}
-.nav-name{font-family:var(--font-display);font-weight:600;font-size:15px;letter-spacing:-0.01em;}
+.nav-name{font-family:var(--font-display);font-weight:500;font-size:15px;letter-spacing:-0.04em;}
 .nav-right{display:flex;align-items:center;gap:16px;}
 .back-link{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--text-mute);}
 .back-link:hover{color:var(--text);}
@@ -40,7 +40,7 @@ a{color:inherit;text-decoration:none;}
 .case-layout{padding:64px 0 96px;}
 .case-tags{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px;}
 .case-tags span{font-size:13px;color:var(--text-mute);background:var(--surface-2);border:1px solid var(--line);padding:8px 16px;border-radius:8px;}
-.case-text h1{font-family:var(--font-display);font-size:clamp(30px,5vw,52px);font-weight:800;letter-spacing:-0.01em;margin:0 0 16px;}
+.case-text h1{font-family:var(--font-display);font-size:clamp(30px,5vw,52px);font-weight:500;letter-spacing:-0.04em;margin:0 0 16px;}
 .case-text p{font-size:17px;line-height:1.6;color:var(--text-mute);max-width:640px;margin:0;}
 
 .proto-frame{width:340px;height:753px;overflow:hidden;position:relative;flex-shrink:0;}
@@ -58,13 +58,13 @@ a{color:inherit;text-decoration:none;}
 .shot-frame::-webkit-scrollbar-thumb{background:var(--text-mute);border-radius:8px;border:2px solid var(--surface-2);}
 .shot-frame::-webkit-scrollbar-thumb:hover{background:var(--text);}
 .shot-frame img{width:100%;display:block;}
-.before-text h2{font-family:var(--font-display);font-size:clamp(22px,4vw,30px);font-weight:800;letter-spacing:-0.01em;margin:32px 0 14px;}
+.before-text h2{font-family:var(--font-display);font-size:clamp(22px,4vw,30px);font-weight:500;letter-spacing:-0.04em;margin:32px 0 14px;}
 .problem-intro{font-size:16px;color:var(--text-mute);margin:0 0 10px;}
 
 .content-section{padding:0 0 40px;}
 .content-block{margin-bottom:56px;max-width:700px;}
-.content-block h2{font-family:var(--font-display);font-size:clamp(24px,4vw,32px);font-weight:800;letter-spacing:-0.01em;margin:0 0 20px;}
-.content-block h3{font-family:var(--font-display);font-size:14px;font-weight:700;color:var(--text-faint);text-transform:uppercase;letter-spacing:0.04em;margin:28px 0 14px;}
+.content-block h2{font-family:var(--font-display);font-size:clamp(24px,4vw,32px);font-weight:500;letter-spacing:-0.04em;margin:0 0 20px;}
+.content-block h3{font-family:var(--font-display);font-size:14px;font-weight:500;color:var(--text-faint);text-transform:uppercase;letter-spacing:0.04em;margin:28px 0 14px;}
 .content-block p{font-size:16px;line-height:1.65;color:var(--text-mute);margin:0 0 10px;}
 .content-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;}
 .content-list li{font-size:16px;line-height:1.6;color:var(--text-mute);padding-left:20px;position:relative;}
@@ -73,7 +73,7 @@ a{color:inherit;text-decoration:none;}
 
 .stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;max-width:980px;}
 .stat-card{border-top:1px solid var(--line);padding-top:20px;}
-.stat-num{font-family:var(--font-display);font-size:clamp(32px,4vw,42px);font-weight:800;color:var(--accent);letter-spacing:-0.01em;margin:0 0 8px;}
+.stat-num{font-family:var(--font-display);font-size:clamp(32px,4vw,42px);font-weight:500;color:var(--accent);letter-spacing:-0.04em;margin:0 0 8px;}
 .stat-label{font-size:14px;line-height:1.5;color:var(--text-mute);margin:0;}
 
 .flow-block{max-width:980px;}
@@ -128,7 +128,7 @@ a{color:inherit;text-decoration:none;}
 @media (max-width:760px){ .land-embed{height:calc(780px + 69vw);} }
 .hyp-item{margin:0 0 26px;}
 .hyp-item:last-child{margin-bottom:0;}
-.hyp-title{font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--text);margin:0 0 6px;letter-spacing:-0.01em;}
+.hyp-title{font-family:var(--font-display);font-size:17px;font-weight:500;color:var(--text);margin:0 0 6px;letter-spacing:-0.04em;}
 .hyp-item p{font-size:16px;line-height:1.6;color:var(--text-mute);margin:0 0 6px;}
 .hyp-item .did{color:var(--text-mute);}
 .hyp-item .did b,.content-list li b{color:var(--text);}
@@ -137,25 +137,32 @@ a{color:inherit;text-decoration:none;}
 .uikit-wrap{padding-bottom:0;}
 .uikit-wrap .content-block{margin-bottom:0;}
 .uikit-wrap .calc-embed{margin-top:6px;}
+
+.gnav{position:fixed;top:0;left:0;right:0;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;z-index:50;background:rgba(10,10,12,.55);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border-bottom:1px solid rgba(255,255,255,.08);font-family:'Archivo',system-ui,sans-serif;box-sizing:border-box}
+.gnav .me{font-weight:800;letter-spacing:-.02em;font-size:18px;color:#F2F1EC;text-decoration:none}
+.gnav .links{display:flex;gap:4px;align-items:center}
+.gnav .links > a,.gnav .dd > button{color:#F2F1EC;text-decoration:none;font:500 14px 'Archivo',sans-serif;padding:8px 14px;border-radius:999px;background:none;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.gnav .links > a:hover,.gnav .dd > button:hover,.gnav .dd.open > button{background:rgba(255,255,255,.08)}
+.gnav .links > a.cta{background:#C8F04B;color:#111}
+.gnav .dd{position:relative}
+.gnav .menu{position:absolute;top:calc(100% + 10px);left:-8px;width:340px;background:rgba(20,21,27,.97);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.1);color:#F2F1EC;border-radius:20px;padding:10px;box-shadow:0 30px 80px rgba(0,0,0,.3);opacity:0;transform:translateY(-6px);pointer-events:none;transition:.2s}
+.gnav .dd.open .menu{opacity:1;transform:none;pointer-events:auto}
+.gnav .menu a,.gnav .menu span.soon{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 12px;border-radius:12px;color:#F2F1EC;text-decoration:none}
+.gnav .menu a:hover{background:rgba(242,241,236,.08)}
+.gnav .menu b{font-size:18px;font-weight:800;letter-spacing:-.02em}
+.gnav .menu i{font:normal 10px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.02em;color:#8A8983;text-align:right}
+.gnav .menu span.soon{opacity:.45}
+
+body{padding-top:64px}
+.gnav .lang-switch{margin-right:4px}
 </style>
 </head>
 <body>
 
-<header class="nav">
-  <div class="nav-inner">
-    <a href="index.html" class="back-link">
-      <svg viewBox="0 0 24 24" width="16" height="16"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span data-i18n="back">Назад</span>
-    </a>
-    <span class="nav-name">Anastasia Volkova</span>
-    <div class="nav-right">
-      <div class="lang-switch" id="langSwitch" role="group" aria-label="Язык / Language">
+<nav class="gnav"><a class="me" href="index.html">Anastasia Volkova</a><div class="links"><div class="lang-switch" id="langSwitch" role="group" aria-label="Язык / Language">
         <button class="lang-opt" data-lang="ru">RU</button>
         <button class="lang-opt active" data-lang="en">EN</button>
-      </div>
-    </div>
-  </div>
-</header>
+      </div><span style="width:8px"></span><div class="dd"><button type="button" aria-expanded="false">Cases<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="#F2F1EC" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button><div class="menu"><a href="bitlime.html"><b>Bitlime</b><i>Crypto · Mobile · Code</i></a><span class="soon"><b>Spedia</b><i>Soon</i></span><a href="lenovo.html"><b>Lenovo</b><i>E-commerce · Web</i></a><span class="soon"><b>Sber</b><i>Soon</i></span><a href="atria.html"><b>Atria</b><i>Pet project · Web · Code</i></a><a href="uula.html"><b>UULA</b><i>EdTech · 3D · Motion</i></a><a href="skyro.html"><b>Skyro</b><i>Fintech · Onboarding</i></a><a href="akiva.html"><b>Akiva</b><i>AI tool · n8n</i></a></div></div><a href="about.html#about">About</a><a href="about.html#experience">Experience</a><a href="about.html#contact" class="cta">Contact</a></div></nav>
 
 <main class="wrap">
   <!-- ===================== TASK 1 · LANDING ===================== -->
@@ -647,6 +654,12 @@ window.addEventListener('message', function(e){
   if(e.data.skycalc){ var f=document.getElementById('skycalcFrame'); if(f) f.style.height=e.data.height+'px'; }
   if(e.data.skyuikit){ var g=document.getElementById('skyuikitFrame'); if(g) g.style.height=e.data.height+'px'; }
 });
+</script>
+<script>
+(function(){var dd=document.querySelector('.gnav .dd'),b=dd.querySelector('button');
+b.addEventListener('click',function(e){e.stopPropagation();var o=dd.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+document.addEventListener('click',function(e){if(!dd.contains(e.target)){dd.classList.remove('open');b.setAttribute('aria-expanded','false');}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')dd.classList.remove('open');});})();
 </script>
 </body>
 </html>
