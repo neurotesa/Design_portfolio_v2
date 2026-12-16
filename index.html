@@ -8,17 +8,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;overflow:hidden;background:#F2F1EC;color:#111;font-family:'Archivo',system-ui,sans-serif}
+html,body{margin:0;height:100%;overflow:hidden;background:#07080C;color:#F2F1EC;font-family:'Archivo',system-ui,sans-serif}
 .mono{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.02em;text-transform:uppercase}
 
-.gnav{position:fixed;top:0;left:0;right:0;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;z-index:50;background:rgba(242,241,236,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(17,17,17,.08);font-family:'Archivo',system-ui,sans-serif;box-sizing:border-box}
-.gnav .me{font-weight:800;letter-spacing:-.02em;font-size:18px;color:#111;text-decoration:none}
+.gnav{position:fixed;top:0;left:0;right:0;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;z-index:50;background:rgba(10,10,12,.55);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border-bottom:1px solid rgba(255,255,255,.08);font-family:'Archivo',system-ui,sans-serif;box-sizing:border-box}
+.gnav .me{font-weight:800;letter-spacing:-.02em;font-size:18px;color:#F2F1EC;text-decoration:none}
 .gnav .links{display:flex;gap:4px;align-items:center}
-.gnav .links > a,.gnav .dd > button{color:#111;text-decoration:none;font:500 14px 'Archivo',sans-serif;padding:8px 14px;border-radius:999px;background:none;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
-.gnav .links > a:hover,.gnav .dd > button:hover,.gnav .dd.open > button{background:rgba(17,17,17,.06)}
-.gnav .links > a.cta{background:#111;color:#F2F1EC}
+.gnav .links > a,.gnav .dd > button{color:#F2F1EC;text-decoration:none;font:500 14px 'Archivo',sans-serif;padding:8px 14px;border-radius:999px;background:none;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.gnav .links > a:hover,.gnav .dd > button:hover,.gnav .dd.open > button{background:rgba(255,255,255,.08)}
+.gnav .links > a.cta{background:#C8F04B;color:#111}
 .gnav .dd{position:relative}
-.gnav .menu{position:absolute;top:calc(100% + 10px);left:-8px;width:340px;background:#0A0A0A;color:#F2F1EC;border-radius:20px;padding:10px;box-shadow:0 30px 80px rgba(0,0,0,.3);opacity:0;transform:translateY(-6px);pointer-events:none;transition:.2s}
+.gnav .menu{position:absolute;top:calc(100% + 10px);left:-8px;width:340px;background:rgba(20,21,27,.97);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.1);color:#F2F1EC;border-radius:20px;padding:10px;box-shadow:0 30px 80px rgba(0,0,0,.3);opacity:0;transform:translateY(-6px);pointer-events:none;transition:.2s}
 .gnav .dd.open .menu{opacity:1;transform:none;pointer-events:auto}
 .gnav .menu a,.gnav .menu span.soon{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 12px;border-radius:12px;color:#F2F1EC;text-decoration:none}
 .gnav .menu a:hover{background:rgba(242,241,236,.08)}
@@ -26,10 +26,10 @@ html,body{margin:0;height:100%;overflow:hidden;background:#F2F1EC;color:#111;fon
 .gnav .menu i{font:normal 10px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.02em;color:#8A8983;text-align:right}
 .gnav .menu span.soon{opacity:.45}
 
-#field{position:fixed;inset:64px 0 0 0;overflow:hidden;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+#field{position:fixed;inset:0;overflow:hidden;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
 #field.drag{cursor:grabbing}
 #plane{position:absolute;left:0;top:0;will-change:transform}
-.t{position:absolute;border-radius:18px;overflow:hidden;background:#DAD8D0;display:block;text-decoration:none;color:#F2F1EC}
+.t{position:absolute;border-radius:18px;overflow:hidden;background:#14151B;display:block;text-decoration:none;color:#F2F1EC}
 .t img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .t:hover img{transform:scale(1.04)}
 .t .cap{position:absolute;left:0;right:0;bottom:0;padding:48px 16px 14px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.75));display:flex;justify-content:space-between;align-items:flex-end;gap:8px;opacity:0;transform:translateY(6px);transition:.25s}
@@ -38,7 +38,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#F2F1EC;color:#111;fon
 .t.big .cap b{font-size:28px}
 .cap span{font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;opacity:.85;text-align:right}
 .t .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;background:rgba(242,241,236,.92);display:flex;align-items:center;justify-content:center}
-#hero{position:fixed;left:50%;top:50%;z-index:10;width:min(620px,calc(100vw - 48px));transform:translate(-50%,-46%);background:#0A0A0A;color:#F2F1EC;border-radius:28px;padding:40px 40px 32px;box-shadow:0 40px 100px rgba(0,0,0,.35);transition:all .55s cubic-bezier(.2,.8,.2,1);overflow:hidden}
+#hero{position:fixed;left:50%;top:50%;z-index:10;width:min(620px,calc(100vw - 48px));transform:translate(-50%,-46%);background:rgba(10,10,12,.88);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.1);color:#F2F1EC;border-radius:28px;padding:40px 40px 32px;box-shadow:0 40px 100px rgba(0,0,0,.6);transition:all .55s cubic-bezier(.2,.8,.2,1);overflow:hidden}
 #hero::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 90% at 100% 0%,rgba(200,240,75,.22),rgba(200,240,75,0) 60%),radial-gradient(60% 80% at 0% 100%,rgba(43,80,230,.35),rgba(43,80,230,0) 60%);pointer-events:none}
 #hero > *{position:relative}
 #hero .kick{color:#C8F04B}
@@ -54,7 +54,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#F2F1EC;color:#111;fon
 #hero.small .full{display:none}
 #hero.small .mini{display:flex}
 #hero.small .btn{height:40px;padding:0 18px;font-size:14px}
-#back{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);z-index:10;height:44px;padding:0 20px;border-radius:999px;border:0;background:#111;color:#F2F1EC;font:600 14px 'Archivo',sans-serif;cursor:pointer;opacity:0;pointer-events:none;transition:.3s;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+#back{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);z-index:10;height:44px;padding:0 20px;border-radius:999px;border:0;background:#F2F1EC;color:#111;font:600 14px 'Archivo',sans-serif;cursor:pointer;opacity:0;pointer-events:none;transition:.3s;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 #back.on{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
 #lb{position:fixed;inset:0;z-index:1000;background:rgba(8,8,8,.94);display:none;align-items:center;justify-content:center;padding:24px}
 #lb.on{display:flex}
@@ -64,7 +64,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#F2F1EC;color:#111;fon
 </style>
 </head>
 <body>
-<nav class="gnav"><a class="me" href="index.html">Anastasia Volkova</a><div class="links"><div class="dd"><button type="button" aria-expanded="false">Cases<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="#111" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button><div class="menu"><a href="bitlime.html"><b>Bitlime</b><i>Crypto · Mobile · Code</i></a><span class="soon"><b>Spedia</b><i>Soon</i></span><a href="lenovo.html"><b>Lenovo</b><i>E-commerce · Web</i></a><span class="soon"><b>Sber</b><i>Soon</i></span><a href="atria.html"><b>Atria</b><i>Pet project · Web · Code</i></a><a href="uula.html"><b>UULA</b><i>EdTech · 3D · Motion</i></a><span class="soon"><b>Skyro</b><i>Soon</i></span><a href="akiva.html"><b>Akiva</b><i>AI tool · n8n</i></a></div></div><a href="about.html#about">About</a><a href="about.html#experience">Experience</a><a href="about.html#contact" class="cta">Contact</a></div></nav>
+<nav class="gnav"><a class="me" href="index.html">Anastasia Volkova</a><div class="links"><div class="dd"><button type="button" aria-expanded="false">Cases<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="#F2F1EC" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button><div class="menu"><a href="bitlime.html"><b>Bitlime</b><i>Crypto · Mobile · Code</i></a><span class="soon"><b>Spedia</b><i>Soon</i></span><a href="lenovo.html"><b>Lenovo</b><i>E-commerce · Web</i></a><span class="soon"><b>Sber</b><i>Soon</i></span><a href="atria.html"><b>Atria</b><i>Pet project · Web · Code</i></a><a href="uula.html"><b>UULA</b><i>EdTech · 3D · Motion</i></a><span class="soon"><b>Skyro</b><i>Soon</i></span><a href="akiva.html"><b>Akiva</b><i>AI tool · n8n</i></a></div></div><a href="about.html#about">About</a><a href="about.html#experience">Experience</a><a href="about.html#contact" class="cta">Contact</a></div></nav>
 <div id="field" aria-label="Case wall: drag to explore"><div id="plane"></div></div>
 <section id="hero">
 <div class="full">
