@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkyroCredit — interactive calculator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+.skycalc{
+  --blue:#5DA5FD; --blue-press:#3C82F5;
+  --ink:#14213A;          /* amount navy      */
+  --dark:#232323;         /* headings          */
+  --gray:#6B7280;         /* muted text        */
+  --card:#F8F8F8;         /* card fill         */
+  --track:#DCE9FE;        /* slider track      */
+  --line:#ECECEE;
+  --green:#129E56;        /* cashback          */
+  --font:'Poppins',-apple-system,BlinkMacSystemFont,sans-serif;
+
+  background:#0A0A0B;
+  display:flex; flex-direction:column; align-items:center;
+  padding:48px 20px; font-family:var(--font); overflow-x:hidden;
+}
+.skycalc *{box-sizing:border-box;}
+
+.skycalc-head{font-family:var(--font);font-weight:800;font-size:clamp(28px,4vw,40px);
+  letter-spacing:-0.02em;color:#F2F2F0;text-align:center;line-height:1.1;margin:0 0 40px;}
+.skycalc-head b{color:var(--blue);font-weight:800;}
+
+.skycalc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px;
+  width:100%;max-width:920px;align-items:stretch;}
+.card{background:var(--card);border-radius:22px;padding:30px 30px 32px;display:flex;flex-direction:column;}
+.card h3{font-family:var(--font);font-weight:700;font-size:21px;color:var(--dark);margin:0 0 6px;letter-spacing:-0.01em;}
+.card .sub{font-size:14.5px;color:var(--gray);margin:0 0 26px;line-height:1.4;}
+
+/* amount */
+.amount-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px;}
+.amount-row .lbl{font-size:15px;color:var(--gray);}
+.amount-row .val{font-family:var(--font);font-weight:700;font-size:26px;color:var(--ink);letter-spacing:-0.01em;}
+
+/* slider */
+.slider{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:6px;
+  background:var(--track);outline:none;cursor:pointer;margin:6px 0 8px;}
+.slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;border-radius:50%;
+  background:#fff;border:none;box-shadow:0 2px 6px rgba(20,33,58,.25),0 0 0 1px rgba(20,33,58,.06);cursor:pointer;
+  margin-top:0;}
+.slider::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:none;
+  box-shadow:0 2px 6px rgba(20,33,58,.25);cursor:pointer;}
+.slider::-moz-range-track{height:8px;border-radius:6px;background:transparent;}
+.range-ends{display:flex;justify-content:space-between;font-size:13px;color:var(--gray);margin-bottom:24px;}
+
+/* toggle */
+.toggle{display:flex;background:#fff;border-radius:999px;padding:5px;gap:4px;margin-bottom:24px;
+  box-shadow:inset 0 0 0 1px var(--line);}
+.toggle button{flex:1;border:none;background:none;font-family:var(--font);font-weight:600;font-size:15px;
+  color:var(--gray);padding:11px;border-radius:999px;cursor:pointer;transition:background .18s,color .18s;}
+.toggle button.on{background:var(--blue);color:#fff;}
+
+/* months (installments) */
+.months{display:none;gap:8px;margin-bottom:22px;}
+.months.show{display:flex;}
+.months button{flex:1;border:1px solid var(--line);background:#fff;padding:10px 0;
+  font-family:var(--font);font-weight:600;font-size:14px;color:var(--gray);cursor:pointer;transition:.15s;border-radius:999px;}
+.months button.on{border-color:var(--blue);color:var(--blue);background:#EFF6FF;}
+
+/* result rows */
+.rows{border-top:1px solid var(--line);padding-top:18px;display:flex;flex-direction:column;gap:13px;}
+.row{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;}
+.row .k{color:var(--gray);}
+.row .v{color:var(--dark);font-weight:500;}
+.row.total .k{color:var(--dark);font-weight:600;}
+.row.total .v{font-family:var(--font);font-weight:700;font-size:20px;color:var(--ink);}
+.row.cash .v{color:var(--green);font-weight:600;}
+
+/* phone card */
+.pcard .steps{display:flex;gap:6px;margin:0 0 26px;}
+.pcard .steps i{flex:1;height:5px;border-radius:3px;background:var(--track);}
+.pcard .steps i.on{background:var(--blue);}
+.field-lbl{font-size:14px;color:var(--gray);margin:0 0 8px;}
+.phone-field{display:flex;gap:10px;margin-bottom:10px;}
+.cc{flex:0 0 auto;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid var(--line);
+  border-radius:12px;padding:0 16px;font-size:15px;color:var(--dark);font-weight:500;}
+.phone-field input{flex:1;min-width:0;background:#fff;border:1px solid var(--line);border-radius:12px;
+  padding:14px 16px;font-family:var(--font);font-size:15px;color:var(--dark);outline:none;transition:border-color .15s;}
+.phone-field input:focus{border-color:var(--blue);}
+.hint{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--gray);margin:0 0 24px;}
+.pcard .btn{margin-top:auto;}
+.btn{width:100%;border:none;background:var(--blue);color:#fff;font-family:var(--font);font-weight:600;font-size:16px;
+  padding:16px;border-radius:22px;cursor:pointer;transition:background .15s,transform .08s;}
+.btn:hover{background:var(--blue-press);}
+.btn:active{transform:scale(.99);}
+.safe{text-align:center;font-size:13px;color:var(--gray);margin:14px 0 0;}
+
+@media (max-width:700px){ .skycalc-grid{max-width:420px;} }
+</style>
+</head>
+<body>
+<div class="skycalc">
+  <h2 class="skycalc-head">How much do you <b>need?</b></h2>
+
+  <div class="skycalc-grid">
+
+    <!-- calculator -->
+    <div class="card">
+      <h3>See how your repayment looks</h3>
+      <p class="sub">Use your credit line at any Skyro partner store</p>
+
+      <div class="amount-row">
+        <span class="lbl">Credit amount</span>
+        <span class="val" id="amtOut">₱7,500</span>
+      </div>
+      <input type="range" class="slider" id="amt" min="1000" max="15000" step="500" value="7500" aria-label="Credit amount">
+      <div class="range-ends"><span id="minOut">₱1,000</span><span id="maxOut">₱15,000</span></div>
+
+      <div class="toggle" role="tablist">
+        <button id="tab45" class="on" role="tab" aria-selected="true">Pay in 45 days</button>
+        <button id="tabInst" role="tab" aria-selected="false">Installments</button>
+      </div>
+
+      <div class="months" id="months">
+        <button data-m="3" class="on">3 mo</button>
+        <button data-m="6">6 mo</button>
+        <button data-m="12">12 mo</button>
+      </div>
+
+      <div class="rows" id="rows"></div>
+    </div>
+
+    <!-- phone entry -->
+    <div class="card pcard">
+      <h3>Almost there</h3>
+      <p class="sub">Start with your number — we'll ask the rest after</p>
+      <div class="steps"><i class="on"></i><i></i><i></i></div>
+
+      <p class="field-lbl">Mobile number</p>
+      <div class="phone-field">
+        <span class="cc">+63</span>
+        <input type="tel" inputmode="numeric" placeholder="912 345 6789" aria-label="Mobile number">
+      </div>
+      <p class="hint">
+        <svg width="14" height="14" viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5Zm3 8H9V7a3 3 0 0 1 6 0v3Z" fill="#9CA3AF"/></svg>
+        We'll text a 6-digit code — takes a sec
+      </p>
+      <button class="btn">Text me the code</button>
+      <p class="safe">🛡 No hidden fees · your data stays safe</p>
+    </div>
+
+  </div>
+</div>
+
+<script>
+(function(){
+  var MIN=1000, MAX=15000, CASHBACK=0.01;
+  var amt=document.getElementById('amt'),
+      amtOut=document.getElementById('amtOut'),
+      rows=document.getElementById('rows'),
+      tab45=document.getElementById('tab45'),
+      tabInst=document.getElementById('tabInst'),
+      months=document.getElementById('months');
+  var mode='45', term=3;
+
+  document.getElementById('minOut').textContent='₱'+MIN.toLocaleString('en-US');
+  document.getElementById('maxOut').textContent='₱'+MAX.toLocaleString('en-US');
+  amt.min=MIN; amt.max=MAX;
+
+  function peso(n){ return '₱'+Math.round(n).toLocaleString('en-US'); }
+  function fill(){
+    var pct=(amt.value-MIN)/(MAX-MIN)*100;
+    amt.style.background='linear-gradient(90deg, var(--blue) '+pct+'%, var(--track) '+pct+'%)';
+  }
+  function dueDate(){
+    var d=new Date(); d.setDate(d.getDate()+45);
+    return d.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+  }
+  function render(){
+    var v=+amt.value;
+    amtOut.textContent=peso(v);
+    var cash=peso(v*CASHBACK);
+    var html='';
+    if(mode==='45'){
+      html+='<div class="row total"><span class="k">Your payment</span><span class="v">'+peso(v)+'</span></div>';
+      html+='<div class="row"><span class="k">Due by</span><span class="v">in 45 days · '+dueDate()+'</span></div>';
+      html+='<div class="row"><span class="k">Interest rate</span><span class="v">0%</span></div>';
+    } else {
+      html+='<div class="row total"><span class="k">Monthly payment</span><span class="v">'+peso(v/term)+'</span></div>';
+      html+='<div class="row"><span class="k">Term</span><span class="v">'+term+' months</span></div>';
+      html+='<div class="row"><span class="k">Total</span><span class="v">'+peso(v)+'</span></div>';
+    }
+    html+='<div class="row cash"><span class="k">Cashback (1%)</span><span class="v">+ '+cash+'</span></div>';
+    rows.innerHTML=html;
+    fill();
+  }
+  function setMode(m){
+    mode=m;
+    tab45.classList.toggle('on',m==='45'); tab45.setAttribute('aria-selected',m==='45');
+    tabInst.classList.toggle('on',m==='inst'); tabInst.setAttribute('aria-selected',m==='inst');
+    months.classList.toggle('show',m==='inst');
+    render();
+  }
+  amt.addEventListener('input',render);
+  tab45.addEventListener('click',function(){setMode('45');});
+  tabInst.addEventListener('click',function(){setMode('inst');});
+  months.querySelectorAll('button').forEach(function(b){
+    b.addEventListener('click',function(){
+      months.querySelectorAll('button').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on'); term=+b.dataset.m; render();
+    });
+  });
+  render();
+
+  // --- report height to parent so an embedding iframe can auto-resize ---
+  function postHeight(){
+    var hgt=document.documentElement.scrollHeight;
+    if(window.parent!==window) window.parent.postMessage({skycalc:true,height:hgt},'*');
+  }
+  window.addEventListener('load',postHeight);
+  window.addEventListener('resize',postHeight);
+  if(window.ResizeObserver){ new ResizeObserver(postHeight).observe(document.body); }
+  setTimeout(postHeight,300);
+})();
+</script>
+</body>
+</html>
