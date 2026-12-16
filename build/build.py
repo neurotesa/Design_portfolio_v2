@@ -5,7 +5,7 @@ P='/home/claude/canvas/project/'
 OUT='/home/claude/design_portfolio_v2/'
 BM=json.load(open('/home/claude/blobmap.json'))
 pages={'Main.dc.html':('index.html',{}),
- 'Bitlime.dc.html':('bitlime.html',{'from':0,'to':99,'next':''}),
+ 'Bitlime.dc.html':('bitlime.html',{'mode':'all','from':0,'to':99,'next':''}),
  'AtriaCase.dc.html':('atria.html',{'from':0,'to':99,'next':''}),
  'LenovoCase.dc.html':('lenovo.html',{'from':0,'to':99,'next':''}),
  'UulaCase.dc.html':('uula.html',{'from':0,'to':99,'next':''}),
