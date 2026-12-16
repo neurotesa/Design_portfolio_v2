@@ -13,7 +13,7 @@ CASES = [
 
 PROTOS = [
     ("Atria", "atria-try.html", "Chart builder · Code"),
-    ("Bitlime", None, "Crypto app · React"),
+    ("Bitlime", "https://neurotesa.github.io/Bitlime/", "Crypto app · React"),
     ("Skyro", "skyro-prototype.html", "Onboarding form · Mobile"),
     ("SkyroCredit", "skyro-landing.html", "Landing · Web"),
     ("SkyroCredit", "skyro-calculator.html", "Calculator"),
