@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anastasia Volkova — Product Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#F2F1EC;color:#111;font-family:'Archivo',system-ui,sans-serif}
+.mono{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.02em;text-transform:uppercase}
+nav{position:fixed;top:0;left:0;right:0;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;z-index:20;background:rgba(242,241,236,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(17,17,17,.08)}
+nav .me{font-weight:800;letter-spacing:-.02em;font-size:18px}
+nav .links{display:flex;gap:6px}
+nav a{color:#111;text-decoration:none;font-size:14px;font-weight:500;padding:8px 14px;border-radius:999px}
+nav a:hover{background:rgba(17,17,17,.06)}
+nav a.cta{background:#111;color:#F2F1EC}
+#field{position:fixed;inset:64px 0 0 0;overflow:hidden;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+#field.drag{cursor:grabbing}
+#plane{position:absolute;left:0;top:0;will-change:transform}
+.t{position:absolute;border-radius:14px;overflow:hidden;background:#DAD8D0;display:block;text-decoration:none;color:#F2F1EC}
+.t img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;pointer-events:none;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.t:hover img{transform:scale(1.04)}
+.t .cap{position:absolute;left:0;right:0;bottom:0;padding:40px 14px 12px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.72));display:flex;justify-content:space-between;align-items:flex-end;gap:8px;opacity:0;transform:translateY(6px);transition:.25s}
+.t:hover .cap{opacity:1;transform:none}
+.cap b{font-size:16px;font-weight:800;letter-spacing:-.02em}
+.cap span{font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;opacity:.85;text-align:right}
+.t .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:rgba(242,241,236,.92);display:flex;align-items:center;justify-content:center}
+#hero{position:fixed;left:50%;top:50%;z-index:10;width:min(620px,calc(100vw - 48px));transform:translate(-50%,-46%);background:#0A0A0A;color:#F2F1EC;border-radius:28px;padding:40px 40px 32px;box-shadow:0 40px 100px rgba(0,0,0,.35);transition:all .55s cubic-bezier(.2,.8,.2,1);overflow:hidden}
+#hero::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 90% at 100% 0%,rgba(200,240,75,.22),rgba(200,240,75,0) 60%),radial-gradient(60% 80% at 0% 100%,rgba(43,80,230,.35),rgba(43,80,230,0) 60%);pointer-events:none}
+#hero > *{position:relative}
+#hero .kick{color:#C8F04B}
+#hero h1{margin:14px 0 12px;font-size:56px;line-height:.95;letter-spacing:-.045em;font-weight:900;text-transform:uppercase}
+#hero p{margin:0 0 24px;color:#B9B8B2;font-size:16px;line-height:1.45;max-width:440px}
+#hero .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{white-space:nowrap;flex:none;height:48px;padding:0 22px;border-radius:999px;display:inline-flex;align-items:center;font-weight:600;font-size:15px;text-decoration:none;border:1px solid rgba(242,241,236,.25);color:#F2F1EC}
+.btn.lime{background:#C8F04B;border-color:#C8F04B;color:#111}
+#hero .mini{display:none;align-items:center;justify-content:space-between;gap:16px;width:100%}
+#hero .mini .t1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;font-size:18px;font-weight:800;letter-spacing:-.02em}
+#hero .mini .t1 span{color:#B9B8B2;font-weight:500;margin-left:8px;font-size:15px;letter-spacing:0}
+#hero.small{top:84px;transform:translate(-50%,0);padding:10px 10px 10px 22px;border-radius:999px;width:min(620px,calc(100vw - 48px))}
+#hero.small .full{display:none}
+#hero.small .mini{display:flex}
+#hero.small .btn{height:40px;padding:0 18px;font-size:14px}
+#back{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);z-index:10;height:44px;padding:0 20px;border-radius:999px;border:0;background:#111;color:#F2F1EC;font:600 14px 'Archivo',sans-serif;cursor:pointer;opacity:0;pointer-events:none;transition:.3s;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+#back.on{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+#hint{position:fixed;right:24px;bottom:28px;z-index:10;color:#555;transition:opacity .4s}
+#lb{position:fixed;inset:0;z-index:1000;background:rgba(8,8,8,.94);display:none;align-items:center;justify-content:center;padding:24px}
+#lb.on{display:flex}
+#lb .box{width:min(92vw,calc(84vh * 16 / 9));aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000}
+#lb iframe{width:100%;height:100%;border:0;display:block}
+#lb .x{position:absolute;top:20px;right:20px;width:48px;height:48px;border-radius:50%;border:0;background:rgba(242,241,236,.12);color:#F2F1EC;font-size:26px;cursor:pointer}
+</style>
+</head>
+<body>
+<nav>
+<div class="me">Anastasia Volkova</div>
+<div class="links"><a href="index.html#cases">Cases</a><a href="index.html#motion">Motion</a><a href="index.html#about">About</a><a href="index.html#contact" class="cta">Contact</a></div>
+</nav>
+<div id="field" aria-label="Project wall: drag to explore"><div id="plane"></div></div>
+<section id="hero">
+<div class="full">
+<div class="mono kick">Product designer · Design engineer</div>
+<h1>Product designer<br>who ships code</h1>
+<p>Fintech and edtech products — designed in Figma, built in React. 8+ years in product and motion design.</p>
+<div class="row"><a class="btn lime" href="index.html#cases">See cases</a><a class="btn" href="#">Download CV</a><span class="mono" style="color:#8A8983;margin-left:8px">Drag to explore</span></div>
+</div>
+<div class="mini"><div class="t1">Anastasia Volkova<span>Product designer who ships code</span></div><a class="btn lime" href="index.html#cases">See cases</a></div>
+</section>
+<button id="back">Back to center</button>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Video"><button class="x" aria-label="Close">&times;</button><div class="box"></div></div>
+<script>
+const TILES = [{"c": "Atria", "s": "assets/adc50021cdc897940a74c4ac1e458b7b.jpg", "r": 0.625, "href": "atria.html", "t": "Pet project \u00b7 Web \u00b7 Code"}, {"c": "Atria", "s": "assets/0dd2c321706acfd9266b0eb0ea6cb59a.jpg", "r": 0.625, "href": "atria.html", "t": "Pet project \u00b7 Web \u00b7 Code"}, {"c": "Atria", "s": "assets/f001397727df32a0936754c9f6afc721.jpg", "r": 0.625, "href": "atria.html", "t": "Pet project \u00b7 Web \u00b7 Code"}, {"c": "Atria", "s": "assets/781f9655faa321705670f26dc883bdff.jpg", "r": 0.625, "href": "atria.html", "t": "Pet project \u00b7 Web \u00b7 Code"}, {"c": "Atria", "s": "assets/38043b6012f8f52c7bc45c1215bd061d.jpg", "r": 0.625, "href": "atria.html", "t": "Pet project \u00b7 Web \u00b7 Code"}, {"c": "Atria", "s": "assets/039ffb31c04518b9f0dcd85ab01845a9.jpg", "r": 0.543, "href": "atria.html", "t": "Pet project \u00b7 Web \u00b7 Code"}, {"c": "Atria", "s": "assets/0a6255134da2b306beb16be95fcdb5f9.jpg", "r": 0.998, "href": "atria.html", "t": "Pet project \u00b7 Web \u00b7 Code"}, {"c": "Atria", "s": "assets/8eb616d30927f84ab90d846f0996d286.jpg", "r": 1.509, "href": "atria.html", "t": "Pet project \u00b7 Web \u00b7 Code"}, {"c": "Lenovo", "s": "assets/7a4466850f630eaaf0b463a2778063d3.webp", "r": 0.603, "href": "lenovo.html", "t": "E-commerce \u00b7 Web"}, {"c": "Lenovo", "s": "assets/dbb538a02c9d0ba38315dc470c569a29.webp", "r": 1.215, "href": "lenovo.html", "t": "E-commerce \u00b7 Web"}, {"c": "Lenovo", "s": "assets/c12e67e8b5510b2f008e9330a02593c1.webp", "r": 1.21, "href": "lenovo.html", "t": "E-commerce \u00b7 Web"}, {"c": "Lenovo", "s": "assets/5c206a229e9d7e5c26b201f3a897f1a9.webp", "r": 1.45, "href": "lenovo.html", "t": "E-commerce \u00b7 Web"}, {"c": "Lenovo", "s": "assets/054cde816dd283f0d2f16dde2f56a250.webp", "r": 0.714, "href": "lenovo.html", "t": "E-commerce \u00b7 Web"}, {"c": "Lenovo", "s": "assets/b3dbf7b0718bbfd09729306d6bd9b9e3.webp", "r": 1.261, "href": "lenovo.html", "t": "E-commerce \u00b7 Web"}, {"c": "Lenovo", "s": "assets/8db32545eb2cb9f025526aabad4631b5.webp", "r": 0.899, "href": "lenovo.html", "t": "E-commerce \u00b7 Web"}, {"c": "Lenovo", "s": "assets/30e42ea36298440cf56721863abf40d4.webp", "r": 1.431, "href": "lenovo.html", "t": "E-commerce \u00b7 Web"}, {"c": "Lenovo", "s": "assets/320bdcfa55b4499c403cadbcdf3216a5.webp", "r": 1.101, "href": "lenovo.html", "t": "E-commerce \u00b7 Web"}, {"c": "UULA", "s": "assets/fc23dee9e970fad7a78b1c76e562ca64.webp", "r": 1.0, "href": "uula.html", "t": "EdTech \u00b7 3D \u00b7 Motion"}, {"c": "UULA", "s": "assets/7926f977ad82ce1a012e23b8cb9e50e1.webp", "r": 0.681, "href": "uula.html", "t": "EdTech \u00b7 3D \u00b7 Motion"}, {"c": "UULA", "s": "assets/ea2062485530a5ef5414351042216eab.webp", "r": 0.681, "href": "uula.html", "t": "EdTech \u00b7 3D \u00b7 Motion"}, {"c": "UULA", "s": "assets/b5dcb156c05df2f6faff1ff66cde9b30.webp", "r": 0.858, "href": "uula.html", "t": "EdTech \u00b7 3D \u00b7 Motion"}, {"c": "UULA", "s": "assets/4583ba9cca65116de89e999c0d87e478.webp", "r": 0.681, "href": "uula.html", "t": "EdTech \u00b7 3D \u00b7 Motion"}, {"c": "UULA", "s": "assets/862037e3f2d0bf0e15e8bc05c52e25b1.webp", "r": 1.0, "href": "uula.html", "t": "EdTech \u00b7 3D \u00b7 Motion"}, {"c": "Akiva", "s": "assets/56420452282aa2bc68d012db209c3f38.webp", "r": 0.74, "href": "akiva.html", "t": "AI tool \u00b7 n8n"}, {"c": "Akiva", "s": "assets/5dec0c2059125f9677c32788b72c2699.webp", "r": 0.609, "href": "akiva.html", "t": "AI tool \u00b7 n8n"}, {"c": "Akiva", "s": "assets/23625a8b6f5a920bf0391162b17180dd.webp", "r": 0.437, "href": "akiva.html", "t": "AI tool \u00b7 n8n"}, {"c": "Akiva", "s": "assets/404b709bc432f86d372a314fe8369a03.webp", "r": 0.618, "href": "akiva.html", "t": "AI tool \u00b7 n8n"}, {"c": "Akiva", "s": "assets/8a51dc9daa5de018c11e0241cd3b6711.webp", "r": 0.751, "href": "akiva.html", "t": "AI tool \u00b7 n8n"}, {"c": "Bitlime", "s": "assets/fe8634ca33eab5b366c26eba6ba5b591.webp", "r": 2.164, "href": "bitlime.html", "t": "Crypto \u00b7 Mobile \u00b7 Code"}, {"c": "Bitlime", "s": "assets/fec2b854b981abe76eeffe0b4658d42b.webp", "r": 2.164, "href": "bitlime.html", "t": "Crypto \u00b7 Mobile \u00b7 Code"}, {"c": "Bitlime", "s": "assets/20167bb174251e0aa87e22dd9ee9a30c.webp", "r": 2.164, "href": "bitlime.html", "t": "Crypto \u00b7 Mobile \u00b7 Code"}, {"c": "Bitlime", "s": "assets/c5d0c9b752059e1aa1f8717d899d936e.webp", "r": 2.164, "href": "bitlime.html", "t": "Crypto \u00b7 Mobile \u00b7 Code"}, {"c": "Bitlime", "s": "assets/5bd7e3ffae7b6a7575a5fdb11eea4e4d.webp", "r": 2.164, "href": "bitlime.html", "t": "Crypto \u00b7 Mobile \u00b7 Code"}, {"c": "Bitlime", "s": "assets/fb10a836b5b90508e968feb17bed6d6e.webp", "r": 2.164, "href": "bitlime.html", "t": "Crypto \u00b7 Mobile \u00b7 Code"}, {"c": "Bitlime", "s": "assets/2ff627c0e60749c93d09e026a9ffa9bc.webp", "r": 2.164, "href": "bitlime.html", "t": "Crypto \u00b7 Mobile \u00b7 Code"}, {"c": "Bitlime", "s": "assets/8060e86a3282ef7991ccaf0719a0418f.webp", "r": 2.164, "href": "bitlime.html", "t": "Crypto \u00b7 Mobile \u00b7 Code"}, {"c": "Bitlime", "s": "assets/db31f6b24a060ae0f27b2f28134dbf8b.webp", "r": 2.164, "href": "bitlime.html", "t": "Crypto \u00b7 Mobile \u00b7 Code"}, {"c": "Bitlime", "s": "assets/60dba0cd4e4a82d65fa77556c58b29de.webp", "r": 2.164, "href": "bitlime.html", "t": "Crypto \u00b7 Mobile \u00b7 Code"}, {"c": "Bitlime", "s": "assets/342fd6077b9a03857072a3978494acad.webp", "r": 2.164, "href": "bitlime.html", "t": "Crypto \u00b7 Mobile \u00b7 Code"}, {"c": "Bitlime", "s": "assets/39a099ffcf843b3b3f10c9a18d65148d.webp", "r": 2.164, "href": "bitlime.html", "t": "Crypto \u00b7 Mobile \u00b7 Code"}, {"c": "Spedia", "s": "assets/e1867505be3ab53dfc76ea389174cbac.webp", "r": 1.0, "href": "#", "t": "EdTech \u00b7 Audit"}, {"c": "Skyro", "s": "assets/8ccde2912d7eb086afdb023e0f73c454.webp", "r": 1.0, "href": "#", "t": "Fintech \u00b7 Onboarding"}, {"c": "Lenovo", "s": "assets/54afd44d23b55d08477bb624bcd31e76.webp", "r": 1.0, "href": "lenovo.html", "t": "E-commerce \u00b7 Web"}, {"c": "UULA", "s": "assets/a7be6c542dbf7e6da7eadde688780242.webp", "r": 1.0, "href": "uula.html", "t": "EdTech \u00b7 3D \u00b7 Motion"}, {"c": "Akiva", "s": "assets/707cf0fe974a2c0732d323f7fe6460da.webp", "r": 1.0, "href": "akiva.html", "t": "AI tool \u00b7 n8n"}, {"c": "Motion", "s": "assets/216a211a01ed80aed8533065c5272e13.webp", "r": 0.562, "href": null, "t": "Motion \u00b7 Video", "v": "https://player.vimeo.com/video/986483979?h=e9f316cb5d&autoplay=1"}, {"c": "Motion", "s": "assets/e36b73cc93fdcaa5118139614f8dba41.webp", "r": 0.562, "href": null, "t": "Motion \u00b7 Video", "v": "https://player.vimeo.com/video/708579268?h=015769af14&autoplay=1"}, {"c": "Motion", "s": "assets/fed4226be884e07b4942747be7c9d9d9.webp", "r": 0.562, "href": null, "t": "Motion \u00b7 Video", "v": "https://player.vimeo.com/video/729928768?h=a2adcaecd3&autoplay=1"}, {"c": "Motion", "s": "assets/fb40371ea70b0108be4b5733cf7f1eea.webp", "r": 0.562, "href": null, "t": "Motion \u00b7 Video", "v": "https://player.vimeo.com/video/715960847?h=0071d9c262&autoplay=1"}, {"c": "Motion", "s": "assets/34181fa4c173d7931ae9aa600fde94b8.webp", "r": 0.562, "href": null, "t": "Motion \u00b7 Video", "v": "https://player.vimeo.com/video/493337381?h=d1ba2b0b23&autoplay=1"}, {"c": "Motion", "s": "assets/13e1843a36309d5b5a994d2c0812da1e.webp", "r": 0.562, "href": null, "t": "Motion \u00b7 Video", "v": "https://player.vimeo.com/video/338222790?h=0c25a9f865&autoplay=1"}];
+(function(){
+const COLW=272, GAP=16, NCOL=9, H=2600;
+const W=NCOL*(COLW+GAP);
+// deterministic shuffle
+let seed=7; const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646;};
+const pool=TILES.slice(); for(let i=pool.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
+let k=0; const next=()=>pool[(k++)%pool.length];
+const block=[];
+for(let c=0;c<NCOL;c++){
+  let y=(c%2)*-60; const x=c*(COLW+GAP);
+  while(y<H){
+    const t=next(); let h=Math.round(COLW*Math.min(Math.max(t.r,0.56),1.9));
+    let rem=H-y; if(rem-h<150) h=rem-GAP>120?rem-GAP:h; // fill column end
+    block.push({t,x,y,h}); y+=h+GAP;
+  }
+}
+const plane=document.getElementById('plane'), field=document.getElementById('field');
+const frag=document.createDocumentFragment();
+for(let bx=-1;bx<=1;bx++)for(let by=-1;by<=1;by++){
+  for(const b of block){
+    const t=b.t; const a=document.createElement('a'); a.className='t';
+    a.style.cssText=`left:${b.x+bx*W}px;top:${b.y+by*H}px;width:${COLW}px;height:${b.h}px`;
+    a.href=t.v||t.href||'#'; if(t.v)a.dataset.v=t.v;
+    a.innerHTML=`<img src="${t.s}" alt="${t.c}" loading="lazy" draggable="false">`+(t.v?'<span class="play"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5v14l11-7z" fill="#111"/></svg></span>':'')+`<div class="cap"><b>${t.c}</b><span>${t.t}</span></div>`;
+    frag.appendChild(a);
+  }
+}
+plane.appendChild(frag);
+let ox=-(W/2-field.clientWidth/2), oy=-(H/2-field.clientHeight/2); const ox0=ox, oy0=oy;
+let vx=0,vy=0,drag=false,lx=0,ly=0,moved=0,anim=null;
+const hero=document.getElementById('hero'), back=document.getElementById('back');
+const mod=(a,n)=>((a%n)+n)%n;
+function render(){
+  const x=mod(ox,W)-W, y=mod(oy,H)-H;
+  plane.style.transform=`translate3d(${x}px,${y}px,0)`;
+  const far=Math.hypot(ox-ox0,oy-oy0)>40;
+  hero.classList.toggle('small',far); back.classList.toggle('on',far);
+}
+function loop(){ if(!drag){ ox+=vx; oy+=vy; vx*=0.94; vy*=0.94; if(Math.abs(vx)<0.05&&Math.abs(vy)<0.05){vx=vy=0;} } render(); anim=(drag||vx||vy)?requestAnimationFrame(loop):null; }
+const kick=()=>{ if(!anim) anim=requestAnimationFrame(loop); };
+field.addEventListener('pointerdown',e=>{drag=true;moved=0;lx=e.clientX;ly=e.clientY;vx=vy=0;field.classList.add('drag');field.setPointerCapture(e.pointerId);kick();});
+field.addEventListener('pointermove',e=>{ if(!drag)return; const dx=e.clientX-lx, dy=e.clientY-ly; lx=e.clientX; ly=e.clientY; ox+=dx; oy+=dy; vx=dx; vy=dy; moved+=Math.abs(dx)+Math.abs(dy); });
+const up=e=>{ if(!drag)return; drag=false; field.classList.remove('drag'); kick(); if(moved<6){ const el=document.elementFromPoint(e.clientX,e.clientY); const a=el&&el.closest('.t'); if(a) openTile(a); } };
+field.addEventListener('pointerup',up); field.addEventListener('pointercancel',up);
+field.addEventListener('click',e=>e.preventDefault());
+field.addEventListener('wheel',e=>{ e.preventDefault(); ox-=e.deltaX; oy-=e.deltaY; vx=vy=0; render(); },{passive:false});
+back.addEventListener('click',()=>{ const sx=ox, sy=oy, t0=performance.now(); vx=vy=0;
+  // go to the nearest copy of the center
+  const tx=ox0+Math.round((ox-ox0)/W)*W, ty=oy0+Math.round((oy-oy0)/H)*H;
+  (function step(t){ const p=Math.min(1,(t-t0)/700), e=1-Math.pow(1-p,3); ox=sx+(tx-sx)*e; oy=sy+(ty-sy)*e; render(); if(p<1) requestAnimationFrame(step); else {ox=ox0;oy=oy0;render();} })(t0);
+});
+// lightbox
+const lb=document.getElementById('lb'), box=lb.querySelector('.box');
+function openTile(a){ if(a.dataset.v){ box.innerHTML='<iframe src="'+a.dataset.v+'" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>'; lb.classList.add('on'); } else if(a.getAttribute('href')&&a.getAttribute('href')!=='#'){ location.href=a.getAttribute('href'); } }
+function close(){ lb.classList.remove('on'); box.innerHTML=''; }
+lb.addEventListener('click',e=>{ if(e.target===lb||e.target.classList.contains('x')) close(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') close(); });
+window.addEventListener('resize',render);
+render();
+})();
+</script>
+</body>
+</html>
