@@ -130,7 +130,7 @@ def run(OUT):
     for a_, b_ in [('<a href="#" class="pill pri">Try the live demo</a>', '<a href="atria-try.html" class="pill pri">Build your own chart</a>'),
                    ('<a href="#" class="pill pri">Open Atria</a>', '<a href="atria-try.html" class="pill pri">Build your chart</a>'),
                    ('>See it live<', '>Try it on your own chart<'),
-                   ('<a href="#" class="pill sec">GitHub</a>', '<a href="https://github.com/neurotesa/atria" target="_blank" rel="noopener" class="pill sec">GitHub</a>'),
+                   ('<a href="#" class="pill sec">GitHub</a>', '<a href="https://github.com/siavolkova/atria" target="_blank" rel="noopener" class="pill sec">GitHub</a>'),
                    ('>The demo runs on a fictional birth chart.<', '>Enter a birth date, time and city. The chart is calculated in your browser: nothing is sent or stored. English and Russian.<')]:
         t = t.replace(a_, b_)
     open(f, 'w', encoding='utf-8').write(t)
@@ -138,8 +138,8 @@ def run(OUT):
     # ---- Bitlime: live prototype, Storybook, repo; stack chips match the real build
     f = OUT + 'bitlime.html'
     t = open(f, encoding='utf-8').read()
-    B = 'https://neurotesa.github.io/Bitlime/'
-    for lbl, url in [('Open live app', B), ('Storybook', B + 'storybook/'), ('GitHub', 'https://github.com/neurotesa/Bitlime')]:
+    B = 'https://siavolkova.github.io/Bitlime/'
+    for lbl, url in [('Open live app', B), ('Storybook', B + 'storybook/'), ('GitHub', 'https://github.com/siavolkova/Bitlime')]:
         t = re.sub(r'<a href="#"( class="pill"[^>]*)>' + lbl + '</a>', lambda m: f'<a href="{url}" target="_blank" rel="noopener"{m.group(1)}>{lbl}</a>', t)
     t = t.replace('>Next.js</span>', '>Vite</span>').replace('>Radix UI</span>', '>Lucide</span>').replace('>Vercel</span>', '>GitHub Pages</span>')
     open(f, 'w', encoding='utf-8').write(t)
@@ -161,7 +161,7 @@ def run(OUT):
                   '<a href="mailto:volkova.workpost@gmail.com" class="lnk code" id="mailbtn">Email</a>')
     a = a.replace('<a href="#" class="lnk">Telegram</a>', '<a href="https://t.me/siavolkova" target="_blank" rel="noopener" class="lnk">Telegram</a>')
     a = a.replace('<a href="#" class="lnk">LinkedIn</a>', '<a href="https://www.linkedin.com/in/siavolkova/" target="_blank" rel="noopener" class="lnk">LinkedIn</a>')
-    a = a.replace('<a href="#" class="lnk">GitHub</a>', '<a href="https://github.com/neurotesa" target="_blank" rel="noopener" class="lnk">GitHub</a>')
+    a = a.replace('<a href="#" class="lnk">GitHub</a>', '<a href="https://github.com/siavolkova" target="_blank" rel="noopener" class="lnk">GitHub</a>')
     if 'id="mailbox"' not in a:
         a = a.replace('</body>', MAILBOX + '\n</body>', 1)
     open(f, 'w', encoding='utf-8').write(a)

@@ -8,4 +8,4 @@ Pipeline that produces the site in the repo root. Not deployed (see `.verceligno
 - `skyro-case.html` — original Skyro case from the old portfolio.
 - `gen_covers.py`, `covers.py`, `shotc.py` — case covers.
 
-The Atria chart builder (`atria-try.html`) is built in https://github.com/neurotesa/Atria.
+The Atria chart builder (`atria-try.html`) is built in https://github.com/siavolkova/Atria.
