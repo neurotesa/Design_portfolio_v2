@@ -158,25 +158,6 @@ def run(OUT):
               '.proto-cta .pc-ar{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:var(--pc-fg);color:var(--pc-ac)}'
               '@media (max-width:600px){.proto-cta{height:68px;padding-left:24px;gap:14px}.proto-cta b{font-size:19px}.proto-cta i{font-size:12px}.proto-cta .pc-ar{width:48px;height:48px}}</style>')
 
-    # Bitlime: the hero fits the first screen, phones shown whole, big button to the live app
-    f = OUT + 'bitlime.html'
-    t = open(f, encoding='utf-8').read()
-    i = t.find('<section style="border-radius:40px;overflow:hidden;'); j = t.find('</section>', i)
-    h = t[i:j]
-    h = h.replace('padding:clamp(32px,6vw,96px) clamp(20px,4vw,64px) 0">', 'padding:28px clamp(20px,4vw,64px) 44px;min-height:calc(100svh - 48px);box-sizing:border-box;display:flex;flex-direction:column">', 1)
-    h = h.replace('align-items:center;margin-bottom:56px">', 'align-items:center;margin-bottom:24px">', 1)
-    h = h.replace('<h1 class="h" style="font-size:clamp(48px,8vw,124px);text-align:center">', '<h1 class="h" style="font-size:clamp(44px,min(7vw,9svh),104px);text-align:center">', 1)
-    h = h.replace('margin:20px auto 0;max-width:720px">', 'margin:10px auto 0;max-width:720px">', 1)
-    h = re.sub(r'(left out\.</p>)', r'\1<div style="display:flex;justify-content:center;margin-top:clamp(20px,3svh,32px)">' + cta('https://siavolkova.github.io/Bitlime/', 'Open the prototype', 'Clickable app · no sign-up', '#D5F24D', '#0C1020', True).replace('\\', '\\\\') + '</div>', h, 1)
-    h = h.replace('gap:28px;margin-top:64px;height:clamp(340px,40vw,560px);overflow:hidden">', 'gap:clamp(16px,2.4vw,32px);margin-top:clamp(24px,4svh,44px);flex:1">', 1)
-    PW = 'width:clamp(150px,calc((100svh - 470px) * 0.47),250px)'
-    h = h.replace('width:clamp(180px,20vw,280px)', PW)
-    h = h.replace('margin-top:60px">', 'margin-top:clamp(20px,4svh,48px)">')
-    h = h.replace('style="width:100%;display:block;border-radius:30px">', 'style="width:100%;display:block;border-radius:30px;aspect-ratio:390/844;object-fit:cover;object-position:top">')
-    t = t[:i] + h + t[j:]
-    t = t.replace('</head>', PC_CSS + '\n</head>', 1)
-    open(f, 'w', encoding='utf-8').write(t)
-
     # Atria: shorter top, big button to the chart builder, screenshot fits the viewport
     f = OUT + 'atria.html'
     t = open(f, encoding='utf-8').read()
