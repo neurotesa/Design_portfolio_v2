@@ -148,15 +148,12 @@ def run(OUT):
     ARROW = '<span class="pc-ar"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'
     def cta(href, label, sub, bg, fg, ext=False, ac=None):
         tgt = ' target="_blank" rel="noopener"' if ext else ''
-        return (f'<a class="proto-cta" href="{href}"{tgt} style="--pc-bg:{bg};--pc-fg:{fg};--pc-ac:{ac or bg}">'
-                f'<span class="pc-t"><b>{label}</b><i>{sub}</i></span>{ARROW}</a>')
-    PC_CSS = ('<style>.proto-cta{display:inline-flex;align-items:center;gap:22px;height:84px;padding:0 12px 0 36px;border-radius:999px;'
-              'background:var(--pc-bg);color:var(--pc-fg);text-decoration:none;box-shadow:0 20px 60px rgba(0,0,0,.35);transition:transform .2s}'
+        return f'<a class="proto-cta" href="{href}"{tgt} style="background:{bg};color:{fg}"><b>{label}</b></a>'
+    PC_CSS = ('<style>.proto-cta{display:inline-flex;align-items:center;justify-content:center;text-align:center;padding:13px 32px 15px;border-radius:999px;'
+              'text-decoration:none;box-shadow:0 20px 60px rgba(0,0,0,.35);transition:transform .2s}'
               '.proto-cta:hover{transform:translateY(-2px) scale(1.015)}'
-              '.proto-cta .pc-t{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15;text-align:left}'
-              '.proto-cta b{font-size:24px;font-weight:600;letter-spacing:-.02em}.proto-cta i{font-style:normal;font-size:14px;opacity:.7;margin-top:3px}'
-              '.proto-cta .pc-ar{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:var(--pc-fg);color:var(--pc-ac)}'
-              '@media (max-width:600px){.proto-cta{height:68px;padding-left:24px;gap:14px}.proto-cta b{font-size:19px}.proto-cta i{font-size:12px}.proto-cta .pc-ar{width:48px;height:48px}}</style>')
+              '.proto-cta b{font-size:24px;font-weight:500;line-height:1;letter-spacing:-.02em}'
+              '@media (max-width:600px){.proto-cta{padding:12px 22px 14px}.proto-cta b{font-size:17px;white-space:nowrap}}</style>')
 
     # Atria: shorter top, big button to the chart builder, screenshot fits the viewport
     f = OUT + 'atria.html'
@@ -173,7 +170,7 @@ def run(OUT):
     f = OUT + 'skyro.html'
     t = open(f, encoding='utf-8').read()
     t = t.replace('<iframe class="land-embed" src="skyro-landing.html"',
-                  '<div class="pc-row">' + cta('skyro-prototype.html', 'Open the prototype', 'Onboarding form · mobile', '#4ADE80', '#0B0C10') +
+                  '<div class="pc-row">' + cta('skyro-prototype.html', 'Open interactive prototype', 'Onboarding form · mobile', '#4ADE80', '#0B0C10') +
                   cta('skyro-landing.html', 'Open the landing', 'Live page · desktop and mobile', 'rgba(255,255,255,.08)', '#F2F3F7', ac='#0B0C10') + '</div>\n    <iframe class="land-embed" src="skyro-landing.html"', 1)
     t = t.replace('</head>', PC_CSS + '<style>.pc-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}.landing-intro{padding-top:40px}</style>\n</head>', 1)
     open(f, 'w', encoding='utf-8').write(t)

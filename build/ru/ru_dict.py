@@ -23,6 +23,7 @@ NAV = {
  "Belgrade · UTC+1": "Белград · UTC+1",
  "Copy": "Скопировать",
  "Open the prototype": "Открыть прототип",
+ "Open interactive prototype": "Открыть интерактивный прототип",
  "Clickable app · no sign-up": "Кликабельное приложение · без регистрации",
  "Runs in the browser · EN / RU": "Работает в браузере · RU / EN",
  "Onboarding form · mobile": "Форма онбординга · мобайл",
