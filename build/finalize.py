@@ -1,0 +1,193 @@
+"""Favicon, language switch on case pages, and the Russian copy of the site in /ru/."""
+import re, os, json, sys
+sys.path.insert(0, '/home/claude/ru')
+import ru_dict
+
+PAGES = ['index', 'about', 'bitlime', 'atria', 'lenovo', 'uula', 'akiva', 'skyro']
+CASEPAGES = ['bitlime', 'atria', 'lenovo', 'uula', 'akiva']
+
+FAV = ('<link rel="icon" href="assets/favicon.ico" sizes="any">'
+       '<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">'
+       '<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">')
+
+LSW_CSS = ("<style>.lsw{display:inline-flex;gap:2px;padding:3px;border-radius:999px;border:1px solid rgba(255,255,255,.14);"
+           "background:rgba(255,255,255,.04);font:600 12px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.02em;vertical-align:middle}"
+           ".lsw span,.lsw a{padding:6px 10px;border-radius:999px;color:#8A8983 !important;text-decoration:none;line-height:1}"
+           ".lsw a:hover{color:#F2F1EC !important}.lsw .on{background:#F2F1EC;color:#111 !important}"
+           "@media (max-width:760px){.lswrap ~ *{display:none !important}}</style>")
+
+
+MAILBOX = """<style>
+#mailbox{position:fixed;inset:0;z-index:1100;background:rgba(7,8,12,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:20px}
+#mailbox.on{display:flex;animation:lbIn .2s ease}
+#mailbox .card{position:relative;width:min(440px,100%);box-sizing:border-box;background:#14151B;border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:28px;color:#F2F1EC;font-family:'Archivo',system-ui,sans-serif;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+#mailbox .lab{font:400 11px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.04em;color:#8A8983}
+#mailbox .addr{font-size:clamp(18px,5vw,24px);font-weight:600;letter-spacing:-.02em;margin:10px 0 22px;word-break:break-all;user-select:all}
+#mailbox .row{display:flex;gap:8px;flex-wrap:wrap}
+#mailbox .row > *{height:44px;padding:0 18px;border-radius:999px;border:0;display:inline-flex;align-items:center;font:600 14px 'Archivo',system-ui,sans-serif;cursor:pointer;text-decoration:none}
+#mailbox .cp{background:#C8F04B;color:#111}
+#mailbox .cp .t2{display:none}#mailbox .cp.done .t1{display:none}#mailbox .cp.done .t2{display:inline}
+#mailbox .open{background:rgba(255,255,255,.08);color:#F2F1EC}
+#mailbox .x{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:#F2F1EC;font-size:22px;line-height:1;cursor:pointer}
+</style>
+<div id="mailbox" role="dialog" aria-modal="true" aria-label="Email"><div class="card"><button class="x" type="button" aria-label="Close">&times;</button>
+<div class="lab">Email</div><div class="addr">volkova.workpost@gmail.com</div>
+<div class="row"><button class="cp" type="button"><span class="t1">Copy</span><span class="t2">Copied</span></button><a class="open" href="mailto:volkova.workpost@gmail.com">Open mail app</a></div></div></div>
+<script>
+(function(){var m=document.getElementById('mailbox'),b=document.getElementById('mailbtn');if(!m||!b)return;
+var cp=m.querySelector('.cp'),ad=m.querySelector('.addr').textContent;
+function close(){m.classList.remove('on');cp.classList.remove('done');}
+b.addEventListener('click',function(e){e.preventDefault();m.classList.add('on');});
+m.addEventListener('click',function(e){if(e.target===m||e.target.closest('.x'))close();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+cp.addEventListener('click',function(){
+ function ok(){cp.classList.add('done');setTimeout(function(){cp.classList.remove('done');},1800);}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ad).then(ok,fallback);}else fallback();
+ function fallback(){var r=document.createRange();r.selectNodeContents(m.querySelector('.addr'));var s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');ok();}catch(e){}}
+});})();
+</script>"""
+
+
+def lsw_en(page):
+    return f'<div class="lsw" data-page="{page}"><span class="on">EN</span><a href="ru/{page}">RU</a></div>'
+
+
+def lsw_ru(page):
+    return f'<div class="lsw" data-page="{page}"><a href="../{page}">EN</a><span class="on">RU</span></div>'
+
+
+def keyframes(words, name='heroType'):
+    """Same rhythm as the English typer: type, hold, erase, short pause."""
+    TY, HOLD, DEL, PAUSE = 0.13, 1.73, 0.07, 0.42
+    steps, t = [], 0.0
+    for w in words:
+        for i in range(1, len(w) + 1):
+            steps.append((t, w[:i])); t += TY
+        t += HOLD - TY
+        for i in range(len(w) - 1, -1, -1):
+            steps.append((t, w[:i])); t += DEL
+        t += PAUSE
+    total = t
+    body = ''.join('%.2f%%{content:"%s"}' % (100 * a / total, s) for a, s in steps) + '100%{content:""}'
+    return '@keyframes %s{%s}' % (name, body), total
+
+
+def merged():
+    src = json.load(open('/home/claude/ru/src.json'))
+    d = dict(ru_dict.NAV)
+    for p, vals in ru_dict.PAGES.items():
+        for en, ru in zip(src[p], vals):
+            if ru is not None:
+                d[en] = ru
+    return d
+
+
+SPLIT_SCRIPTS = re.compile(r'(<script\b[\s\S]*?</script>|<style\b[\s\S]*?</style>)', re.I)
+ENT = re.compile(r'(&[a-zA-Z#0-9]+;|&)')
+
+
+def tr_text(html, D):
+    def node(m):
+        raw = m.group(1)
+        st = raw.strip()
+        if not st:
+            return m.group(0)
+        if st in D:
+            return '>' + raw.replace(st, D[st]) + '<'
+        parts = ENT.split(raw)
+        if len(parts) > 1:
+            out = []
+            for p in parts:
+                ps = p.strip()
+                out.append(p.replace(ps, D[ps]) if ps and ps in D else p)
+            return '>' + ''.join(out) + '<'
+        return m.group(0)
+    chunks = SPLIT_SCRIPTS.split(html)
+    for i in range(0, len(chunks), 2):
+        chunks[i] = re.sub(r'>([^<]+)<', node, chunks[i])
+    return ''.join(chunks)
+
+
+def run(OUT):
+    D = merged()
+    # ---- English pages: favicon + language switch on case pages
+    for p in PAGES:
+        f = OUT + p + '.html'
+        s = open(f, encoding='utf-8').read()
+        if 'favicon.ico' not in s:
+            s = s.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + FAV, 1)
+            if 'favicon.ico' not in s:
+                s = re.sub(r'(<head[^>]*>)', r'\1\n' + FAV, s, 1)
+        if p in CASEPAGES and 'class="lsw"' not in s:
+            s = re.sub(r'(<a href="index.html"[^>]*>All cases</a>)',
+                       lambda m: '<span class="lswrap" style="display:inline-flex;align-items:center;gap:16px">' + m.group(1) + lsw_en(p + '.html') + '</span>', s, 1)
+            s = s.replace('</head>', LSW_CSS + '\n</head>', 1)
+        open(f, 'w', encoding='utf-8').write(s)
+
+    # ---- Atria: build-your-own-chart page
+    f = OUT + 'atria.html'
+    t = open(f, encoding='utf-8').read()
+    for a_, b_ in [('<a href="#" class="pill pri">Try the live demo</a>', '<a href="atria-try.html" class="pill pri">Build your own chart</a>'),
+                   ('<a href="#" class="pill pri">Open Atria</a>', '<a href="atria-try.html" class="pill pri">Build your chart</a>'),
+                   ('>See it live<', '>Try it on your own chart<'),
+                   ('<a href="#" class="pill sec">GitHub</a>', '<a href="https://github.com/neurotesa/atria" target="_blank" rel="noopener" class="pill sec">GitHub</a>'),
+                   ('>The demo runs on a fictional birth chart.<', '>Enter a birth date, time and city. The chart is calculated in your browser: nothing is sent or stored. English and Russian.<')]:
+        t = t.replace(a_, b_)
+    open(f, 'w', encoding='utf-8').write(t)
+
+    # ---- CV download
+    CVA = 'href="assets/Anastasia_Volkova_CV.pdf" download="Anastasia_Volkova_CV.pdf"'
+    for p in ('index', 'about'):
+        f = OUT + p + '.html'
+        t = open(f, encoding='utf-8').read()
+        t = t.replace('<a class="btn" href="#">Download CV</a>', f'<a class="btn" {CVA}>Download CV</a>')
+        t = t.replace('<a href="#" class="lnk">Download CV</a>', f'<a {CVA} class="lnk">Download CV</a>')
+        t = t.replace('<a href="#" class="lnk">CV</a>', f'<a {CVA} class="lnk">CV</a>')
+        open(f, 'w', encoding='utf-8').write(t)
+
+    # ---- contact links + email pop-up on About
+    f = OUT + 'about.html'
+    a = open(f, encoding='utf-8').read()
+    a = a.replace('<a href="mailto:volkova.workpost@gmail.com" class="lnk code">Email</a>',
+                  '<a href="mailto:volkova.workpost@gmail.com" class="lnk code" id="mailbtn">Email</a>')
+    a = a.replace('<a href="#" class="lnk">Telegram</a>', '<a href="https://t.me/siavolkova" target="_blank" rel="noopener" class="lnk">Telegram</a>')
+    a = a.replace('<a href="#" class="lnk">LinkedIn</a>', '<a href="https://www.linkedin.com/in/siavolkova/" target="_blank" rel="noopener" class="lnk">LinkedIn</a>')
+    a = a.replace('<a href="#" class="lnk">GitHub</a>', '<a href="https://github.com/neurotesa" target="_blank" rel="noopener" class="lnk">GitHub</a>')
+    if 'id="mailbox"' not in a:
+        a = a.replace('</body>', MAILBOX + '\n</body>', 1)
+    open(f, 'w', encoding='utf-8').write(a)
+
+    # ---- Russian copy
+    R = OUT + 'ru/'
+    os.makedirs(R, exist_ok=True)
+    kf_ru, dur = keyframes(['пишет код', 'строит системы', 'делает моушен'])
+    for p in PAGES:
+        s = open(OUT + p + '.html', encoding='utf-8').read()
+        s = s.replace('<html lang="en">', '<html lang="ru">', 1)
+        s = s.replace(lsw_en(p + '.html'), lsw_ru(p + '.html'))
+        # paths one level up
+        s = re.sub(r'''(["'(`])assets/''', r'\1../assets/', s)
+        s = re.sub(r'''(["'])(skyro-(?:landing|prototype|uikit|calculator)\.html|atria-try\.html)''', r'\1../\2', s)
+        # Archivo has no Cyrillic: Onest instead
+        s = re.sub(r'family=Archivo:wght@[0-9;]+', 'family=Onest:wght@400;500;600;700;800;900', s)
+        s = s.replace("'Archivo'", "'Onest'")
+        if p == 'index':
+            s = re.sub(r'<h1>Product designer<br><span style="white-space:nowrap">who ships ',
+                       '<h1>Дизайнер, который<br><span style="white-space:nowrap">', s, 1)
+            s = s.replace('</head>', '<style>#hero h1{font-size:54px}@media (max-width:760px){#hero h1{font-size:clamp(22px,7.2vw,30px)}}</style>\n</head>', 1)
+            s = re.sub(r'@keyframes heroType\{.*?\}\}', kf_ru, s, 1, flags=re.S)
+            s = re.sub(r'animation:heroType [0-9.]+s', 'animation:heroType %.2fs' % dur, s)
+            s = s.replace('.typer::before{content:"code"', '.typer::before{content:"пишет код"')
+            # captions inside the tile data
+            m = re.search(r'const TILES = (\[.*?\]);', s)
+            tiles = json.loads(m.group(1))
+            for t in tiles:
+                t['t'] = D.get(t['t'], t['t'])
+            s = s[:m.start(1)] + json.dumps(tiles, ensure_ascii=False) + s[m.end(1):]
+            s = s.replace("'Case soon'", "'Кейс скоро'").replace('alt="${t.c} cover"', 'alt="${t.c}, обложка"')
+            s = s.replace('aria-label="Case wall: drag to explore"', 'aria-label="Стена кейсов: потяните, чтобы смотреть"')
+        if p == 'skyro':
+            s = s.replace("applyLang('en');", "applyLang('ru');")
+        s = tr_text(s, D)
+        open(R + p + '.html', 'w', encoding='utf-8').write(s)
+    print('ru built')
