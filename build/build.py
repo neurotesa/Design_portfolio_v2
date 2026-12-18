@@ -88,3 +88,4 @@ open(OUT+'uula.html','w',encoding='utf-8').write(_u)
 import skyro_build as _sk; _sk.build(OUT+'skyro.html'); print('skyro built')
 
 import finalize as _fin; _fin.run(OUT)
+_fin.favicons(OUT)

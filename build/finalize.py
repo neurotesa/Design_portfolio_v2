@@ -242,3 +242,23 @@ def run(OUT):
         s = tr_text(s, D)
         open(R + p + '.html', 'w', encoding='utf-8').write(s)
     print('ru built')
+
+
+def favicons(OUT):
+    """Every page of the site gets the site's favicon, child pages included (prototypes, builders, RU copies)."""
+    for root, dirs, files in os.walk(OUT):
+        dirs[:] = [d for d in dirs if d not in ('build', 'assets', '.git', 'node_modules')]
+        for fn in files:
+            if not fn.endswith('.html'):
+                continue
+            f = os.path.join(root, fn)
+            s = open(f, encoding='utf-8').read()
+            if 'favicon' in s:
+                continue
+            rel = os.path.relpath(root, OUT)
+            pre = '' if rel == '.' else '../' * (rel.count(os.sep) + 1)
+            fav = FAV.replace('href="assets/', 'href="' + pre + 'assets/')
+            s2 = re.sub(r'(<head[^>]*>)', lambda m: m.group(1) + '\n' + fav, s, 1)
+            if s2 != s:
+                open(f, 'w', encoding='utf-8').write(s2)
+                print('favicon +', os.path.relpath(f, OUT))
