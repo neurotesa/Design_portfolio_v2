@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SberInvestor — interactive prototype</title>
+<link rel="icon" href="assets/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#07080C;color:#ECEEF4;font-family:'Onest',system-ui,sans-serif}
+body{display:flex;align-items:center;justify-content:center;gap:56px;padding:24px;min-height:100vh;background:radial-gradient(900px 600px at 15% 0%,rgba(33,160,56,.18),transparent 60%),radial-gradient(700px 500px at 100% 100%,rgba(115,45,160,.2),transparent 60%),#07080C}
+.side{width:320px;display:flex;flex-direction:column;gap:18px}
+.side h1{margin:0;font-size:30px;font-weight:500;letter-spacing:-.03em;line-height:1.1}
+.side p{margin:0;color:#B4B9C8;font-size:15px;line-height:1.55}
+.side ol{margin:0;padding-left:18px;color:#B4B9C8;font-size:14px;line-height:1.7}
+.side a,.side button{color:#ECEEF4}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);font:500 14px 'Onest',sans-serif;color:#ECEEF4;text-decoration:none;cursor:pointer}
+.btn:hover{background:rgba(255,255,255,.09)}
+.btn.on{background:#21A038;border-color:#21A038;color:#fff}
+.hint{font-size:13px;color:#8D93A5}
+.phone{position:relative;width:375px;height:812px;border-radius:52px;padding:0;background:#000;box-shadow:0 0 0 10px #15161c,0 0 0 11px rgba(255,255,255,.12),0 40px 120px rgba(0,0,0,.6);flex:none;transform-origin:center;overflow:hidden}
+.screen{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;border-radius:34px;background:#fff;scrollbar-width:none}
+.screen::-webkit-scrollbar{display:none}
+.page{position:relative;width:375px}
+.page img{display:block;width:375px;height:auto;user-select:none;-webkit-user-drag:none}
+.hs{position:absolute;cursor:pointer;border-radius:10px}
+.flash .hs{background:rgba(33,160,56,.22);outline:2px solid rgba(33,160,56,.7)}
+.notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:120px;height:32px;border-radius:20px;background:#000;z-index:5;pointer-events:none}
+.toast{position:absolute;left:16px;right:16px;bottom:28px;z-index:6;padding:12px 14px;border-radius:14px;background:rgba(20,21,27,.94);color:#fff;font-size:13px;line-height:1.4;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}
+.toast.on{opacity:1;transform:none}
+.enter{animation:in .28s ease}
+@keyframes in{from{opacity:.4;transform:translateX(24px)}to{opacity:1;transform:none}}
+@media (max-width:820px){body{flex-direction:column;gap:24px}.side{width:min(375px,100%)}}
+</style>
+</head>
+<body>
+<aside class="side">
+  <div class="row"><a class="btn" href="sber.html" data-t="back">← Case study</a><span class="btn on" style="cursor:default">EN</span><a class="btn" href="ru/sber-prototype.html">RU</a></div>
+  <h1 data-t="title">SberInvestor: account and asset cards</h1>
+  <p data-t="lead">A clickable prototype assembled from the final screens. Start in Sber Online’s Investments tab and open any account.</p>
+  <ol>
+    <li data-t="s1">Open the first brokerage account: the whole portfolio on one screen</li>
+    <li data-t="s2">Tap “Top up without commission” or “Answers”</li>
+    <li data-t="s3">Open a stock, a bond, a fund or the dollar position</li>
+    <li data-t="s4">Switch the asset card tabs: metrics, coupons, order book, news</li>
+    <li data-t="s5">Go back and open the account with a margin requirement</li>
+  </ol>
+  <div class="row"><button class="btn" id="restart" data-t="restart">Start over</button><button class="btn" id="show" data-t="show">Show tap areas</button></div>
+  <div class="hint" data-t="hint">Tapping outside a tap area highlights where you can go.</div>
+</aside>
+<div class="phone" id="phone"><div class="screen" id="screen"></div><div class="toast" id="toast"></div></div>
+<script>
+const RU = location.pathname.includes('/ru/')
+const A = (RU ? '../' : '') + 'assets/sber/'
+const BACK = [0, 22, 64, 52]
+// [x, y, w, h, target]  (target: screen id, 'back', or '!message')
+const S = {
+  invest: { h: 1338, hs: [[0, 420, 375, 64, 'loading'], [0, 496, 375, 64, 'iis'], [0, 572, 375, 64, 'margin'], [0, 670, 375, 64, 'closing']] },
+  loading: { h: 667, auto: ['account', 700], hs: [] },
+  account: { h: 2512, hs: [[...BACK, 'invest'], [16, 560, 180, 112, 'topup'], [204, 560, 155, 112, 'faq'], [318, 132, 46, 46, 'account_collapsed'], [0, 812, 375, 58, 'currency'], [0, 1020, 375, 62, 'stock'], [0, 1092, 375, 130, 'stock'], [0, 1300, 375, 360, 'bond'], [0, 1780, 375, 62, 'bond_card'], [0, 1980, 375, 62, 'fund']] },
+  account_collapsed: { h: 2212, hs: [[...BACK, 'invest'], [16, 260, 180, 112, 'topup'], [204, 260, 155, 112, 'faq'], [318, 132, 46, 46, 'account'], [0, 512, 375, 58, 'currency'], [0, 720, 375, 62, 'stock'], [0, 1000, 375, 360, 'bond'], [0, 1480, 375, 62, 'bond_card'], [0, 1680, 375, 62, 'fund']] },
+  iis: { h: 1292, hs: [[...BACK, 'invest'], [16, 260, 180, 112, 'topup'], [204, 260, 155, 112, 'tax']] },
+  iis_close: { h: 1292, hs: [[...BACK, 'back']] },
+  margin: { h: 1488, hs: [[...BACK, 'invest'], [16, 260, 180, 112, 'topup'], [204, 260, 155, 112, 'faq'], [16, 400, 343, 64, 'margin_details']] },
+  closing: { h: 1666, hs: [[...BACK, 'invest'], [16, 260, 180, 112, 'topup'], [204, 260, 155, 112, 'faq'], [16, 400, 343, 64, 'closing_details']] },
+  margin_details: { h: 992, hs: [[...BACK, 'back'], [16, 500, 200, 44, 'topup']] },
+  closing_details: { h: 667, hs: [[...BACK, 'back']] },
+  topup: { h: 667, hs: [[...BACK, 'back'], [16, 584, 343, 52, '!topup']] },
+  faq: { h: 667, hs: [[0, 22, 80, 40, 'back']] },
+  tax: { h: 667, hs: [[0, 22, 80, 40, 'back']] },
+  stock: { h: 1588, hs: [[0, 30, 56, 50, 'back'], [92, 104, 92, 34, 'metrics'], [302, 104, 90, 34, 'dividends'], [16, 1486, 172, 46, '!sell'], [192, 1486, 172, 46, '!buy']] },
+  metrics: { h: 1098, hs: [[0, 30, 56, 50, 'back']] },
+  dividends: { h: 812, hs: [[0, 30, 56, 50, 'back']] },
+  bond: { h: 1999, hs: [[0, 30, 56, 50, 'back'], [92, 104, 66, 34, 'coupons'], [174, 104, 62, 34, 'book'], [250, 104, 72, 34, 'news'], [338, 104, 72, 34, 'history'], [16, 1902, 172, 46, '!sell'], [192, 1902, 172, 46, '!buy']] },
+  coupons: { h: 812, hs: [[0, 30, 56, 50, 'back']] },
+  book: { h: 812, hs: [[0, 30, 56, 50, 'back']] },
+  news: { h: 812, hs: [[0, 30, 56, 50, 'back']] },
+  history: { h: 812, hs: [[0, 30, 56, 50, 'back']] },
+  fund: { h: 1567, hs: [[0, 30, 56, 50, 'back']] },
+  currency: { h: 1241, hs: [[0, 30, 56, 50, 'back']] },
+  bond_card: { h: 1304, hs: [[0, 22, 56, 50, 'back']] },
+}
+const T = {
+  topup: ['Top-up form: the account and market are already filled in.', 'Форма пополнения: счёт и площадка уже подставлены.'],
+  buy: ['Buy opens the order form in the app. Not part of this prototype.', 'Кнопка «Купить» открывает форму заявки. В прототип не входит.'],
+  sell: ['Sell and Buy are equal on purpose: the interface does not push either way.', '«Продать» и «Купить» равны намеренно: интерфейс не подталкивает ни к одному действию.'],
+}
+const scr = document.getElementById('screen'), toast = document.getElementById('toast')
+let stack = [], timer
+function go(id, push = true) {
+  const s = S[id]; if (!s) return
+  if (push && stack.length) stack[stack.length - 1].y = scr.scrollTop
+  if (push) stack.push({ id, y: 0 })
+  clearTimeout(timer)
+  const page = document.createElement('div'); page.className = 'page enter'; page.style.height = s.h + 'px'
+  const img = new Image(); img.src = A + id + '.webp'; img.alt = id; img.width = 375; page.appendChild(img)
+  for (const [x, y, w, h, t] of s.hs) {
+    const a = document.createElement('div'); a.className = 'hs'; Object.assign(a.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px' })
+    a.onclick = (e) => { e.stopPropagation(); if (t === 'back') back(); else if (t[0] === '!') say(T[t.slice(1)][RU ? 1 : 0]); else go(t) }
+    page.appendChild(a)
+  }
+  page.onclick = () => { scr.classList.add('flash'); setTimeout(() => scr.classList.remove('flash'), 500) }
+  scr.innerHTML = ''; scr.appendChild(page); scr.scrollTop = push ? 0 : stack[stack.length - 1].y
+  if (s.auto) timer = setTimeout(() => { stack.pop(); go(s.auto[0]) }, s.auto[1])
+}
+function back() { if (stack.length > 1) { stack.pop(); go(stack[stack.length - 1].id, false) } }
+function say(m) { toast.textContent = m; toast.classList.add('on'); clearTimeout(say.t); say.t = setTimeout(() => toast.classList.remove('on'), 2600) }
+document.getElementById('restart').onclick = () => { stack = []; go('invest') }
+document.getElementById('show').onclick = () => { scr.classList.add('flash'); setTimeout(() => scr.classList.remove('flash'), 1400) }
+// preload
+Object.keys(S).forEach((k) => { const i = new Image(); i.src = A + k + '.webp' })
+// fit the phone into the window
+function fit() { const k = Math.min(1, (innerHeight - 48) / 832); document.getElementById('phone').style.transform = `scale(${k})`; document.getElementById('phone').style.margin = `${-(1 - k) * 406}px ${-(1 - k) * 187}px` }
+addEventListener('resize', fit); fit()
+go('invest')
+</script>
+</body>
+</html>

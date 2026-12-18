@@ -1,5 +1,7 @@
 import json,re,os,shutil,sys
 sys.path.insert(0,'/home/claude/deploy')
+import sber_case
+sys.path.insert(0,'/home/claude/deploy')
 from expand import page
 P='/home/claude/canvas/project/'
 OUT='/home/claude/design_portfolio_v2/'
@@ -9,7 +11,8 @@ pages={'Main.dc.html':('index.html',{}),
  'AtriaCase.dc.html':('atria.html',{'from':0,'to':99,'next':''}),
  'LenovoCase.dc.html':('lenovo.html',{'from':0,'to':99,'next':''}),
  'UulaCase.dc.html':('uula.html',{'from':0,'to':99,'next':''}),
- 'AkivaCase.dc.html':('akiva.html',{'from':0,'to':99,'next':''})}
+ 'AkivaCase.dc.html':('akiva.html',{'from':0,'to':99,'next':''}),
+ 'SberCase.dc.html':('sber.html',{'from':0,'to':99})}
 links={k:v[0] for k,v in pages.items()}
 os.makedirs(OUT+'assets',exist_ok=True)
 used=set()
@@ -89,3 +92,4 @@ import skyro_build as _sk; _sk.build(OUT+'skyro.html'); print('skyro built')
 
 import finalize as _fin; _fin.run(OUT)
 _fin.favicons(OUT)
+sber_case.proto_ru(OUT)

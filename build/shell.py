@@ -4,7 +4,7 @@ CASES = [
     ("Bitlime", "bitlime.html", "Crypto · Mobile · Code"),
     ("Spedia", None, "EdTech · Audit · Redesign"),
     ("Lenovo", "lenovo.html", "E-commerce · Web"),
-    ("Sber", None, "Fintech · Brokerage app"),
+    ("Sber", "sber.html", "Fintech · Brokerage app"),
     ("Atria", "atria.html", "Pet project · Web · Code"),
     ("UULA", "uula.html", "EdTech · 3D · Motion"),
     ("Skyro", "skyro.html", "Fintech · Onboarding"),
@@ -14,6 +14,7 @@ CASES = [
 PROTOS = [
     ("Atria", "atria-try.html", "Chart builder · Code"),
     ("Bitlime", "https://siavolkova.github.io/Bitlime/", "Crypto app · React"),
+    ("Sber", "sber-prototype.html", "Brokerage app · iOS"),
     ("Skyro", "skyro-prototype.html", "Onboarding form · Mobile"),
     ("SkyroCredit", "skyro-landing.html", "Landing · Web"),
     ("SkyroCredit", "skyro-calculator.html", "Calculator"),

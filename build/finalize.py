@@ -3,8 +3,8 @@ import re, os, json, sys
 sys.path.insert(0, '/home/claude/ru')
 import ru_dict
 
-PAGES = ['index', 'about', 'bitlime', 'atria', 'lenovo', 'uula', 'akiva', 'skyro']
-CASEPAGES = ['bitlime', 'atria', 'lenovo', 'uula', 'akiva']
+PAGES = ['index', 'about', 'bitlime', 'atria', 'lenovo', 'uula', 'akiva', 'skyro', 'sber']
+CASEPAGES = ['bitlime', 'atria', 'lenovo', 'uula', 'akiva', 'sber']
 
 FAV = ('<link rel="icon" href="assets/favicon.ico" sizes="any">'
        '<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">'
@@ -75,6 +75,7 @@ def keyframes(words, name='heroType'):
 def merged():
     src = json.load(open('/home/claude/ru/src.json'))
     d = dict(ru_dict.NAV)
+    d.update(json.load(open('/home/claude/ru/sber_ru.json')))
     for p, vals in ru_dict.PAGES.items():
         for en, ru in zip(src[p], vals):
             if ru is not None:
