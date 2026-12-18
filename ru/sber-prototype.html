@@ -29,10 +29,13 @@ body{display:flex;align-items:center;justify-content:center;gap:56px;padding:24p
 .screen::-webkit-scrollbar{display:none}
 .page{position:relative;width:375px}
 .page img{display:block;width:375px;height:auto;user-select:none;-webkit-user-drag:none}
-.hs{position:absolute;cursor:pointer;border-radius:10px}
+.hs{position:absolute;cursor:pointer;border-radius:10px;z-index:5}
+.fix{position:sticky;left:0;width:375px;z-index:4;background-repeat:no-repeat;background-size:375px auto}
+.fix.top{top:0}
+.fix.bot{bottom:0}
 .flash .hs{background:rgba(33,160,56,.22);outline:2px solid rgba(33,160,56,.7)}
 .notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:120px;height:32px;border-radius:20px;background:#000;z-index:5;pointer-events:none}
-.toast{position:absolute;left:40px;right:40px;bottom:118px;z-index:6;padding:12px 14px;border-radius:14px;background:rgba(20,21,27,.94);color:#fff;font-size:13px;line-height:1.4;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}
+.toast{position:absolute;left:40px;right:40px;bottom:200px;z-index:6;padding:12px 14px;border-radius:14px;background:rgba(20,21,27,.94);color:#fff;font-size:13px;line-height:1.4;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}
 .toast.on{opacity:1;transform:none}
 .enter{animation:in .28s ease}
 @keyframes in{from{opacity:.4;transform:translateX(24px)}to{opacity:1;transform:none}}
@@ -90,7 +93,7 @@ const S = {
   history: { h: 812, hs: [[0, 30, 56, 50, 'back']] },
   fund: { h: 1567, hs: [[0, 30, 56, 50, 'back'], [16, 1465, 172, 46, '!sell'], [192, 1465, 172, 46, '!buy']] },
   currency: { h: 1241, hs: [[0, 30, 56, 50, 'back'], [16, 1139, 172, 46, '!sell'], [192, 1139, 172, 46, '!buy']] },
-  bond_card: { h: 1304, hs: [[0, 22, 56, 50, 'back']] },
+  bond_card: { h: 1304, hs: [[0, 22, 56, 50, 'back'], [16, 1175, 343, 49, '!buy'], [16, 1250, 343, 28, '!sell']] },
 }
 // asset card tabs: a scrollable strip, each pill cut from the rendered screens and hugging its label
 const TW = {"ru":{"ov":65,"metrics":100,"analytics":93,"coupons":73,"book":69,"news":79,"history":79,"dividends":99},"en":{"ov":82,"metrics":71,"analytics":82,"dividends":86,"coupons":79,"book":94,"news":58,"history":70}}
@@ -100,6 +103,9 @@ const ACTIVE = { stock: 'ov', bond: 'ov', fund: 'ov', currency: 'ov', metrics: '
 let stripX = 0
 const OV = { stock: 1, bond: 1, fund: 1, currency: 1 }
 let asset = 'stock'
+// fixed while scrolling: the status bar (pt) and the bottom action / tab bar (pt)
+const SB = {"account":20,"account_collapsed":20,"account_dark":20,"alert_end":44,"alert_end_d":44,"alert_other":44,"alert_other_d":44,"alert_start":44,"alert_start_d":44,"bar_both":20,"bar_buy":20,"bar_complex":20,"bar_guest":20,"bar_noacc":20,"bar_sellonly":20,"bond":44,"bond_card":20,"book":44,"chart_land":20,"closing":20,"closing_details":20,"coupons":44,"currency":44,"dividends":44,"faq":20,"fund":44,"history":44,"iis":20,"iis_close":20,"invest":44,"loading":20,"margin":20,"margin_details":20,"metrics":44,"news":44,"news_empty":44,"news_error":44,"stock":44,"tax":20,"topup":20}
+const BAR = {"stock":118,"bond":113,"fund":115,"currency":117,"bond_card":145}
 const T = {
   analytics: ['Analytics is a separate section of the app. Not part of this prototype.', 'Аналитика — отдельный раздел приложения. В прототип не входит.'],
   topup: ['Top-up form: the account and market are already filled in.', 'Форма пополнения: счёт и площадка уже подставлены.'],
@@ -114,12 +120,18 @@ function go(id, push = true) {
   if (push) stack.push({ id, y: 0 })
   clearTimeout(timer)
   const page = document.createElement('div'); page.className = 'page enter'; page.style.height = s.h + 'px'
-  const img = new Image(); img.src = A + id + '.webp'; img.alt = id; img.width = 375; page.appendChild(img)
+  const src = A + id + '.webp'
+  const top = document.createElement('div'); top.className = 'fix top'; const th = SB[id] || 20
+  Object.assign(top.style, { height: th + 'px', marginBottom: -th + 'px', backgroundImage: `url(${src})` }); page.appendChild(top)
+  const img = new Image(); img.src = src; img.alt = id; img.width = 375; page.appendChild(img)
+  let bar = null, bh = BAR[id] || 0
+  if (bh) { bar = document.createElement('div'); bar.className = 'fix bot'; Object.assign(bar.style, { height: bh + 'px', marginTop: -bh + 'px', backgroundImage: `url(${src})`, backgroundPosition: `0 ${-(s.h - bh)}px` }); page.appendChild(bar) }
   if (OV[id]) asset = id
   for (const [x, y, w, h, t] of s.hs) {
-    const a = document.createElement('div'); a.className = 'hs'; Object.assign(a.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px' })
+    const inBar = bar && y >= s.h - bh
+    const a = document.createElement('div'); a.className = 'hs'; Object.assign(a.style, { left: x + 'px', top: (inBar ? y - (s.h - bh) : y) + 'px', width: w + 'px', height: h + 'px' })
     a.onclick = (e) => { e.stopPropagation(); if (t === 'back') back(); else if (t[0] === '~') tab(t.slice(1)); else if (t[0] === '!') say(T[t.slice(1)][RU ? 1 : 0]); else go(t) }
-    page.appendChild(a)
+    (inBar ? bar : page).appendChild(a)
   }
   page.onclick = () => { scr.classList.add('flash'); setTimeout(() => scr.classList.remove('flash'), 500) }
   let strip = null
