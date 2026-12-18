@@ -202,7 +202,7 @@ async function drawNode(ctx, n0, prefix, ov, der, props) {
   const hugH = n.stackMode === 'HORIZONTAL' && n.stackPrimarySizing !== 'FIXED'
   if (TR.on && hugH && ['FRAME', 'INSTANCE', 'SYMBOL'].includes(n.type)) {
     grow = await growOf(n, pk, prefix, ov, der, props)
-    if (grow > 0.5) {
+    if (Math.abs(grow) > 0.5) {
       const r = n.cornerRadius ?? n.rectangleTopLeftCornerRadius ?? 0
       const rr = new Path2D(); rr.roundRect(0, 0, w + grow, h, Math.min(r, h / 2))
       if (fills.length) fills = [[rr, 'nonzero']]
@@ -210,6 +210,7 @@ async function drawNode(ctx, n0, prefix, ov, der, props) {
     } else grow = 0
   }
   PARENTS.push(n)
+  if (globalThis.POS && hugH && h >= 26 && h <= 44) { const m = ctx.getTransform(); globalThis.POS.push({ x: (m.e - (TR.pad||0)) / TR.scale, y: (m.f - (TR.pad||0)) / TR.scale, w: w + grow, h }) }
   // drop shadows: draw the shape's silhouette with a shadow
   for (const e of effects.filter((e) => e.type === 'DROP_SHADOW')) {
     const sil = fills.length ? fills : strokes
@@ -321,6 +322,7 @@ const PARENTS = []
 export const TR = { on: false, dict: {}, atlas: null, miss: new Set(), scale: 1 }
 import { trText, layoutEN, measureGrow } from './tr.mjs'
 async function drawText(ctx, n) {
+  if (globalThis.TXT && n.textData?.characters) { const m = ctx.getTransform(); globalThis.TXT.push({ t: n.textData.characters, x: (m.e - (TR.pad||0)) / TR.scale, y: (m.f - (TR.pad||0)) / TR.scale }) }
   if (TR.on && n.textData?.characters) { const en = trText(n.textData.characters, TR); if (en !== null && en !== n.textData.characters) { return await layoutEN(ctx, n, en, TR, PARENTS[PARENTS.length - 2], fillWith, P) } }
   if (HOOK.on) { const m = ctx.getTransform(); HOOK.out.push({ t: n.textData?.characters || '', x: m.e, y: m.f, w: n.size?.x * m.a, fs: n.fontSize, name: n.name }); return }
   const d = n.derivedTextData

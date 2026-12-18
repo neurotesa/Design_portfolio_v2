@@ -54,7 +54,7 @@ export function measureGrow(n, TR) {
   if (en === n.textData.characters) return 0
   const { width } = metrics(n, TR)
   const w = Math.max(...en.split('\n').map(width))
-  return Math.max(0, w - n.size.x)
+  return w - n.size.x
 }
 function metrics(n, TR) {
   const d = n.derivedTextData
@@ -123,5 +123,5 @@ export async function layoutEN(ctx, n, en, TR, parent, fillWith, P) {
     y += step
   }
   if (!autoW || anchorRight || k < 1 || (!canGrow && align !== 'LEFT')) return 0
-  return Math.max(0, Math.max(...lines.map(width)) - oldW)
+  return canGrow ? Math.max(...lines.map(width)) - oldW : Math.max(0, Math.max(...lines.map(width)) - oldW)
 }
