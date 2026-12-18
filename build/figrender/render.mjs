@@ -251,7 +251,16 @@ async function drawNode(ctx, n0, prefix, ov, der, props) {
     ctx.restore()
   }
   // strokes on top
-  for (const pt of n.strokePaints || []) await fillWith(ctx, strokes, pt, w, h)
+  // Figma stores INSIDE/OUTSIDE strokes as a doubled centre band: clip it to (or away from) the fill shape
+  const sps = (n.strokePaints || []).filter((p) => p.visible !== false)
+  if (sps.length && strokes.length) {
+    ctx.save()
+    const al = n.strokeAlign, fg = shapes(n, 'fillGeometry')
+    if (al === 'INSIDE' && fg.length) { const c = new Path2D(); for (const [p] of fg) c.addPath(p); ctx.clip(c, fg[0][1]) }
+    else if (al === 'OUTSIDE' && fg.length) { const c = new Path2D(); c.rect(-1e5, -1e5, 2e5, 2e5); for (const [p] of fg) c.addPath(p); ctx.clip(c, 'evenodd') }
+    for (const pt of sps) await fillWith(ctx, strokes, pt, w, h)
+    ctx.restore()
+  }
   PARENTS.pop()
   ctx.restore()
   return grow
