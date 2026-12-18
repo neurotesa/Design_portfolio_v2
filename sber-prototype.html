@@ -9,7 +9,7 @@
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:#07080C;color:#ECEEF4;font-family:'Onest',system-ui,sans-serif}
-body{display:flex;align-items:center;justify-content:center;gap:56px;padding:24px;min-height:100vh;background:radial-gradient(900px 600px at 15% 0%,rgba(33,160,56,.18),transparent 60%),radial-gradient(700px 500px at 100% 100%,rgba(115,45,160,.2),transparent 60%),#07080C}
+body{display:flex;align-items:center;justify-content:center;gap:56px;padding:24px;min-height:100vh;background:radial-gradient(900px 600px at 15% 0%,rgba(33,160,56,.18),transparent 60%),radial-gradient(700px 500px at 100% 100%,rgba(10,110,50,.18),transparent 60%),#07080C}
 .side{width:320px;display:flex;flex-direction:column;gap:18px}
 .side h1{margin:0;font-size:30px;font-weight:500;letter-spacing:-.03em;line-height:1.1}
 .side p{margin:0;color:#B4B9C8;font-size:15px;line-height:1.55}
@@ -20,15 +20,19 @@ body{display:flex;align-items:center;justify-content:center;gap:56px;padding:24p
 .btn:hover{background:rgba(255,255,255,.09)}
 .btn.on{background:#21A038;border-color:#21A038;color:#fff}
 .hint{font-size:13px;color:#8D93A5}
-.phone{position:relative;width:375px;height:812px;border-radius:52px;padding:0;background:#000;box-shadow:0 0 0 10px #15161c,0 0 0 11px rgba(255,255,255,.12),0 40px 120px rgba(0,0,0,.6);flex:none;transform-origin:center;overflow:hidden}
-.screen{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;border-radius:34px;background:#fff;scrollbar-width:none}
+.phone{position:relative;width:423px;height:867px;border-radius:60px;background:linear-gradient(145deg,#2b2d33,#111216 55%,#1c1d22);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.16),inset 0 0 0 5px #0b0b0e,0 40px 120px rgba(0,0,0,.6);flex:none;transform-origin:center}
+.phone .spk{position:absolute;top:47px;left:50%;width:76px;height:6px;transform:translateX(-50%);border-radius:6px;background:#050507}
+.phone .cam{position:absolute;top:44px;left:132px;width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#2a3550,#050507 60%)}
+.phone .home{position:absolute;bottom:25px;left:50%;width:66px;height:66px;transform:translateX(-50%);border-radius:50%;background:#0d0e11;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.12);cursor:pointer;border:0;padding:0}
+.phone .home:active{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.3)}
+.screen{position:absolute;left:24px;top:100px;width:375px;height:667px;overflow-y:auto;overflow-x:hidden;background:#fff;scrollbar-width:none}
 .screen::-webkit-scrollbar{display:none}
 .page{position:relative;width:375px}
 .page img{display:block;width:375px;height:auto;user-select:none;-webkit-user-drag:none}
 .hs{position:absolute;cursor:pointer;border-radius:10px}
 .flash .hs{background:rgba(33,160,56,.22);outline:2px solid rgba(33,160,56,.7)}
 .notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:120px;height:32px;border-radius:20px;background:#000;z-index:5;pointer-events:none}
-.toast{position:absolute;left:16px;right:16px;bottom:28px;z-index:6;padding:12px 14px;border-radius:14px;background:rgba(20,21,27,.94);color:#fff;font-size:13px;line-height:1.4;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}
+.toast{position:absolute;left:40px;right:40px;bottom:118px;z-index:6;padding:12px 14px;border-radius:14px;background:rgba(20,21,27,.94);color:#fff;font-size:13px;line-height:1.4;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}
 .toast.on{opacity:1;transform:none}
 .enter{animation:in .28s ease}
 @keyframes in{from{opacity:.4;transform:translateX(24px)}to{opacity:1;transform:none}}
@@ -46,11 +50,12 @@ body{display:flex;align-items:center;justify-content:center;gap:56px;padding:24p
     <li data-t="s3">Open a stock, a bond, a fund or the dollar position</li>
     <li data-t="s4">Switch the asset card tabs: metrics, coupons, order book, news</li>
     <li data-t="s5">Go back and open the account with a margin requirement</li>
+    <li data-t="s6">The home button takes you back to the start</li>
   </ol>
   <div class="row"><button class="btn" id="restart" data-t="restart">Start over</button><button class="btn" id="show" data-t="show">Show tap areas</button></div>
   <div class="hint" data-t="hint">Tapping outside a tap area highlights where you can go.</div>
 </aside>
-<div class="phone" id="phone"><div class="screen" id="screen"></div><div class="toast" id="toast"></div></div>
+<div class="phone" id="phone"><i class="spk"></i><i class="cam"></i><div class="screen" id="screen"></div><button class="home" id="home" aria-label="Home"></button><div class="toast" id="toast"></div></div>
 <script>
 const RU = location.pathname.includes('/ru/')
 const A = (RU ? '../' : '') + 'assets/sber/'
@@ -107,12 +112,12 @@ function go(id, push = true) {
 }
 function back() { if (stack.length > 1) { stack.pop(); go(stack[stack.length - 1].id, false) } }
 function say(m) { toast.textContent = m; toast.classList.add('on'); clearTimeout(say.t); say.t = setTimeout(() => toast.classList.remove('on'), 2600) }
-document.getElementById('restart').onclick = () => { stack = []; go('invest') }
+document.getElementById('restart').onclick = document.getElementById('home').onclick = () => { stack = []; go('invest') }
 document.getElementById('show').onclick = () => { scr.classList.add('flash'); setTimeout(() => scr.classList.remove('flash'), 1400) }
 // preload
 Object.keys(S).forEach((k) => { const i = new Image(); i.src = A + k + '.webp' })
 // fit the phone into the window
-function fit() { const k = Math.min(1, (innerHeight - 48) / 832); document.getElementById('phone').style.transform = `scale(${k})`; document.getElementById('phone').style.margin = `${-(1 - k) * 406}px ${-(1 - k) * 187}px` }
+function fit() { const k = Math.min(1, (innerHeight - 48) / 867); document.getElementById('phone').style.transform = `scale(${k})`; document.getElementById('phone').style.margin = `${-(1 - k) * 433}px ${-(1 - k) * 211}px` }
 addEventListener('resize', fit); fit()
 go('invest')
 </script>
