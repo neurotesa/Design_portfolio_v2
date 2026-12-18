@@ -58,7 +58,7 @@ body{display:flex;align-items:center;justify-content:center;gap:56px;padding:24p
 <div class="phone" id="phone"><i class="spk"></i><i class="cam"></i><div class="screen" id="screen"></div><button class="home" id="home" aria-label="Home"></button><div class="toast" id="toast"></div></div>
 <script>
 const RU = location.pathname.includes('/ru/')
-const A = (RU ? '../' : '') + 'assets/sber/'
+const A = RU ? '../assets/sber/' : 'assets/sber/en/'
 const BACK = [0, 22, 64, 52]
 // [x, y, w, h, target]  (target: screen id, 'back', or '!message')
 const S = {

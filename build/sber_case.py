@@ -186,6 +186,17 @@ PROTO_RU = {
 }
 
 
+def ru_images(out='/home/claude/design_portfolio_v2/'):
+    """The Russian case shows the Russian screens: swap each English screen for its Russian render."""
+    f = out + 'ru/sber.html'
+    s = open(f, encoding='utf-8').read()
+    for n, i in B.items():
+        if n.startswith('before'):
+            continue
+        s = s.replace(f'../assets/{i}.webp', f'../assets/sber/{n}.webp')
+    open(f, 'w', encoding='utf-8').write(s)
+
+
 def proto_ru(out='/home/claude/design_portfolio_v2/'):
     s = open(out + 'sber-prototype.html', encoding='utf-8').read()
     for en, ru in PROTO_RU.items():
@@ -193,5 +204,6 @@ def proto_ru(out='/home/claude/design_portfolio_v2/'):
     s = s.replace('<html lang="en">', '<html lang="ru">').replace('href="sber.html"', 'href="sber.html"')
     s = s.replace('<span class="btn on" style="cursor:default">EN</span><a class="btn" href="ru/sber-prototype.html">RU</a>', '<a class="btn" href="../sber-prototype.html">EN</a><span class="btn on" style="cursor:default">RU</span>')
     s = s.replace('href="assets/', 'href="../assets/')
+    s = s.replace("const A = (RU ? '../' : '') + 'assets/sber/en/'", "const A = '../assets/sber/'")
     s = s.replace('<title>SberInvestor — interactive prototype</title>', '<title>СберИнвестор — интерактивный прототип</title>')
     open(out + 'ru/sber-prototype.html', 'w', encoding='utf-8').write(s)
