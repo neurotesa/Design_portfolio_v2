@@ -171,7 +171,7 @@ print('blocks', len(blocks), 'strings', len(T))
 
 
 PROTO_RU = {
-    '← Case study': '← Кейс',
+    'Case study': 'Кейс',
     'SberInvestor: account and asset cards': 'СберИнвестор: карточки счёта и актива',
     'A clickable prototype assembled from the final screens. Start in Sber Online’s Investments tab and open any account.': 'Кликабельный прототип из финальных экранов. Начните с вкладки «Инвестиции» в Сбербанк Онлайн и откройте любой счёт.',
     'Open the first brokerage account: the whole portfolio on one screen': 'Откройте первый брокерский счёт: весь портфель на одном экране',
