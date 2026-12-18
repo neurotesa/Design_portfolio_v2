@@ -122,6 +122,12 @@ def run(OUT):
             s = re.sub(r'(<a href="index.html"[^>]*>All cases</a>)',
                        lambda m: '<span class="lswrap" style="display:inline-flex;align-items:center;gap:16px">' + m.group(1) + lsw_en(p + '.html') + '</span>', s, 1)
             s = s.replace('</head>', LSW_CSS + '\n</head>', 1)
+        # the home page's top bar, fixed, on every case page; it carries the language switch, so the one in the hero goes
+        if p in CASEPAGES and 'class="gnav"' not in s:
+            from shell import NAV_CSS, nav_html, NAV_JS
+            s = s.replace('</head>', '<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&display=swap" rel="stylesheet">\n<style>' + NAV_CSS + '\nbody{padding-top:64px}\n.lswrap{display:none !important}\n</style>\n</head>', 1)
+            s = re.sub(r'(<body[^>]*>)', lambda m: m.group(1) + '\n' + nav_html(page=p + '.html'), s, 1)
+            s = s.replace('</body>', NAV_JS + '\n</body>', 1)
         open(f, 'w', encoding='utf-8').write(s)
 
     # ---- Atria: build-your-own-chart page
