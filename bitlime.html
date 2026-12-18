@@ -346,10 +346,10 @@ a{color:#D5F24D}a:hover{color:#E8FF8A}
 
 <section style="display:flex;flex-direction:column;align-items:center;gap:28px;text-align:center">
 <h2 class="h" style="font-size:clamp(36px,5.6vw,84px)">Designed in Figma.<br><span class="lime">Shipped in React.</span></h2>
-<p class="p" style="text-align:center">Tokens from Figma become code. The key screens are rebuilt from the same components, documented in Storybook.</p>
+<p class="p" style="text-align:center">Tokens from Figma become code. The key screens are rebuilt from the same components, a Storybook for them is in progress.</p>
 <a class="proto-cta" href="https://siavolkova.github.io/Bitlime/" target="_blank" rel="noopener"><b>Open interactive prototype</b></a>
 <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
-<a href="https://siavolkova.github.io/Bitlime/storybook/" target="_blank" rel="noopener" class="pill" style="background:rgba(255,255,255,0.06);color:#EEF2FF;border:1px solid rgba(255,255,255,0.14)">Storybook</a>
+<button type="button" class="pill soon" style="background:rgba(255,255,255,0.06);color:#EEF2FF;border:1px solid rgba(255,255,255,0.14);cursor:pointer;font:inherit"><span class="soon-a">Storybook</span><span class="soon-b" hidden>In progress</span></button>
 <a href="https://github.com/siavolkova/Bitlime" target="_blank" rel="noopener" class="pill" style="background:rgba(255,255,255,0.06);color:#EEF2FF;border:1px solid rgba(255,255,255,0.14)">GitHub</a>
 </div>
 <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:760px">
@@ -368,5 +368,6 @@ a{color:#D5F24D}a:hover{color:#E8FF8A}
 
 </div>
 
+<script>document.querySelectorAll(".soon").forEach(function(b){b.addEventListener("click",function(){var a=b.querySelector(".soon-a"),c=b.querySelector(".soon-b");a.hidden=true;c.hidden=false;clearTimeout(b._t);b._t=setTimeout(function(){a.hidden=false;c.hidden=true},1800)})})</script>
 </body>
 </html>

@@ -24,6 +24,8 @@ NAV = {
  "Copy": "Скопировать",
  "Open the prototype": "Открыть прототип",
  "Open interactive prototype": "Открыть интерактивный прототип",
+ "In progress": "В процессе",
+ "Tokens from Figma become code. The key screens are rebuilt from the same components, a Storybook for them is in progress.": "Токены из Figma становятся кодом. Ключевые экраны собраны из тех же компонентов, Storybook для них в процессе.",
  "Clickable app · no sign-up": "Кликабельное приложение · без регистрации",
  "Runs in the browser · EN / RU": "Работает в браузере · RU / EN",
  "Onboarding form · mobile": "Форма онбординга · мобайл",

@@ -139,7 +139,12 @@ def run(OUT):
     f = OUT + 'bitlime.html'
     t = open(f, encoding='utf-8').read()
     B = 'https://siavolkova.github.io/Bitlime/'
-    for lbl, url in [('Open live app', B), ('Storybook', B + 'storybook/'), ('GitHub', 'https://github.com/siavolkova/Bitlime')]:
+    # Storybook is being redone: the pill says "In progress" on tap instead of opening it
+    t = re.sub(r'<a href="#"( class="pill"[^>]*)>Storybook</a>',
+               lambda m: '<button type="button"' + m.group(1).replace('class="pill"', 'class="pill soon"')[:-1] + ';cursor:pointer;font:inherit"><span class="soon-a">Storybook</span><span class="soon-b" hidden>In progress</span></button>', t)
+    t = t.replace('</body>', '<script>document.querySelectorAll(".soon").forEach(function(b){b.addEventListener("click",function(){var a=b.querySelector(".soon-a"),c=b.querySelector(".soon-b");a.hidden=true;c.hidden=false;clearTimeout(b._t);b._t=setTimeout(function(){a.hidden=false;c.hidden=true},1800)})})</script>\n</body>', 1)
+    t = t.replace('documented in Storybook.</p>', 'a Storybook for them is in progress.</p>')
+    for lbl, url in [('Open live app', B), ('GitHub', 'https://github.com/siavolkova/Bitlime')]:
         t = re.sub(r'<a href="#"( class="pill"[^>]*)>' + lbl + '</a>', lambda m: f'<a href="{url}" target="_blank" rel="noopener"{m.group(1)}>{lbl}</a>', t)
     t = t.replace('>Next.js</span>', '>Vite</span>').replace('>Radix UI</span>', '>Lucide</span>').replace('>Vercel</span>', '>GitHub Pages</span>')
     open(f, 'w', encoding='utf-8').write(t)
