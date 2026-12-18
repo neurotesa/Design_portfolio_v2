@@ -40,7 +40,8 @@ body{display:flex;align-items:center;justify-content:center;gap:56px;padding:24p
 .enter{animation:in .28s ease}
 @keyframes in{from{opacity:.4;transform:translateX(24px)}to{opacity:1;transform:none}}
 @media (max-width:820px){body{flex-direction:column;gap:24px}.side{width:min(375px,100%)}}
-.tabs{position:absolute;left:0;top:112px;width:375px;height:32px;display:flex;gap:8px;padding:0 16px;box-sizing:border-box;overflow-x:auto;background:#fff;scrollbar-width:none;z-index:2}
+.tabwrap{position:sticky;top:104px;width:375px;height:52px;margin:104px 0 -156px;background:#fff;z-index:4}
+.tabs{position:absolute;left:0;top:8px;width:375px;height:32px;display:flex;gap:8px;padding:0 16px;box-sizing:border-box;overflow-x:auto;background:#fff;scrollbar-width:none;z-index:2}
 .tabs::-webkit-scrollbar{display:none}
 .tabs img{flex:none;height:32px!important;cursor:pointer;display:block;max-width:none!important}
 .tabs::after{content:'';flex:none;width:8px}
@@ -146,7 +147,7 @@ function go(id, push = true) {
       im.onclick = (e) => { e.stopPropagation(); stripX = strip.scrollLeft; if (t === 'analytics') say(T.analytics[RU ? 1 : 0]); else tab(t === 'ov' ? asset : t) }
       strip.appendChild(im)
     }
-    page.appendChild(strip)
+    const wrap = document.createElement('div'); wrap.className = 'tabwrap'; wrap.appendChild(strip); top.after(wrap)
   }
   scr.innerHTML = ''; scr.appendChild(page); scr.scrollTop = push ? 0 : stack[stack.length - 1].y
   if (strip) { const a = strip.querySelector(`[data-t="${ACTIVE[id]}"]`); let x = OV[id] && push ? 0 : stripX; const l = a.offsetLeft, r = l + a.width; if (l - 16 < x) x = l - 16; if (r + 16 > x + 375) x = r + 16 - 375; strip.scrollLeft = Math.max(0, x); stripX = strip.scrollLeft }
