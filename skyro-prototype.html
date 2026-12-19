@@ -3,7 +3,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="assets/favicon.ico?v=2" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=2"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
-<title>Skyro — interactive prototype</title>
+<title>Skyro — merchant onboarding prototype</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -49,11 +49,9 @@ ol.notes p{margin:4px 0 0;font-size:13.5px;line-height:1.5;color:#A6A6AC}
 .calcbox h2{font-weight:800;font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;text-align:center;margin:0 0 28px}
 .calcbox h2 b{color:#5DA5FD}
 .skycalc [data-mk]{position:relative;transition:box-shadow .2s;border-radius:12px}
-.skycalc [data-mk]::before{content:attr(data-mk);position:absolute;left:-29px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:50%;background:#5DA5FD;color:#fff;font:700 11px 'Poppins',sans-serif;display:grid;place-items:center;box-shadow:0 0 0 3px #F8F8F8;z-index:2}
-.skycalc .pcard [data-mk]::before{left:auto;right:-29px}
 .skycalc [data-mk].hl{box-shadow:0 0 0 8px rgba(93,165,253,.14),0 0 0 9px rgba(93,165,253,.7)}
 @media (max-width:1000px){.wrap{grid-template-columns:minmax(0,1fr);min-height:0}.stage{order:2}ol.steps{grid-template-columns:1fr}.top{flex-wrap:wrap}.links{display:none}}
-@media (max-width:700px){ol.steps{display:none}.skycalc [data-mk]::before{left:auto;right:-10px;top:-10px;transform:none}}
+@media (max-width:700px){ol.steps{display:none}}
 
 .skyro-stage{--line:#26262A;--faint:#5C5C61;--text:#F2F2F0;--accent:#5DA5FD;
   background:#0A0A0B;min-height:100%;display:flex;flex-direction:column;align-items:center;
@@ -98,99 +96,11 @@ ol.notes p{margin:4px 0 0;font-size:13.5px;line-height:1.5;color:#A6A6AC}
 .sk-hint{color:var(--faint);font-size:12.5px;text-align:center;max-width:380px;line-height:1.5;min-height:18px;}
 @media(max-width:460px){.sk-phone{transform:scale(.82);transform-origin:top center;margin-bottom:-150px;}.sk-meta{min-width:160px;}}
 
-.skycalc{
-  --blue:#5DA5FD; --blue-press:#3C82F5;
-  --ink:#14213A;          
-  --dark:#232323;         
-  --gray:#6B7280;         
-  --card:#F8F8F8;         
-  --track:#DCE9FE;        
-  --line:#ECECEE;
-  --green:#129E56;        
-  --font:'Poppins',-apple-system,BlinkMacSystemFont,sans-serif;
 
-  background:none;
-  display:flex; flex-direction:column; align-items:center;
-  padding:0; font-family:var(--font); overflow-x:hidden;
-}
-.skycalc *{box-sizing:border-box;}
-.skycalc-head{font-family:var(--font);font-weight:800;font-size:clamp(28px,4vw,40px);
-  letter-spacing:-0.02em;color:#F2F2F0;text-align:center;line-height:1.1;margin:0 0 40px;}
-.skycalc-head b{color:var(--blue);font-weight:800;}
-.skycalc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px;
-  width:100%;max-width:920px;align-items:stretch;}
-.skycalc .card{background:var(--card);border-radius:22px;padding:30px 30px 32px;display:flex;flex-direction:column;}
-.skycalc .card h3{font-family:var(--font);font-weight:700;font-size:21px;color:var(--dark);margin:0 0 6px;letter-spacing:-0.01em;}
-.skycalc .card .sub{font-size:14.5px;color:var(--gray);margin:0 0 26px;line-height:1.4;}
-.skycalc .amount-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px;}
-.skycalc .amount-row .lbl{font-size:15px;color:var(--gray);}
-.skycalc .amount-row .val{font-family:var(--font);font-weight:700;font-size:26px;color:var(--ink);letter-spacing:-0.01em;}
-.skycalc .slider{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:6px;
-  background:var(--track);outline:none;cursor:pointer;margin:6px 0 8px;}
-.skycalc .slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;border-radius:50%;
-  background:#fff;border:none;box-shadow:0 2px 6px rgba(20,33,58,.25),0 0 0 1px rgba(20,33,58,.06);cursor:pointer;
-  margin-top:0;}
-.skycalc .slider::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:none;
-  box-shadow:0 2px 6px rgba(20,33,58,.25);cursor:pointer;}
-.skycalc .slider::-moz-range-track{height:8px;border-radius:6px;background:transparent;}
-.skycalc .range-ends{display:flex;justify-content:space-between;font-size:13px;color:var(--gray);margin-bottom:24px;}
-.skycalc .toggle{display:flex;background:#fff;border-radius:999px;padding:5px;gap:4px;margin-bottom:24px;
-  box-shadow:inset 0 0 0 1px var(--line);}
-.skycalc .toggle button{flex:1;border:none;background:none;font-family:var(--font);font-weight:600;font-size:15px;
-  color:var(--gray);padding:11px;border-radius:999px;cursor:pointer;transition:background .18s,color .18s;}
-.skycalc .toggle button.on{background:var(--blue);color:#fff;}
-.skycalc .months{display:none;gap:8px;margin-bottom:22px;}
-.skycalc .months.show{display:flex;}
-.skycalc .months button{flex:1;border:1px solid var(--line);background:#fff;padding:10px 0;
-  font-family:var(--font);font-weight:600;font-size:14px;color:var(--gray);cursor:pointer;transition:.15s;border-radius:999px;}
-.skycalc .months button.on{border-color:var(--blue);color:var(--blue);background:#EFF6FF;}
-.skycalc .rows{border-top:1px solid var(--line);padding-top:18px;display:flex;flex-direction:column;gap:13px;}
-.skycalc .row{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;}
-.skycalc .row .k{color:var(--gray);}
-.skycalc .row .v{color:var(--dark);font-weight:500;}
-.skycalc .row.total .k{color:var(--dark);font-weight:600;}
-.skycalc .row.total .v{font-family:var(--font);font-weight:700;font-size:20px;color:var(--ink);}
-.skycalc .row.cash .v{color:var(--green);font-weight:600;}
-.skycalc .pcard .steps{display:flex;gap:6px;margin:0 0 26px;}
-.skycalc .pcard .steps i{flex:1;height:5px;border-radius:3px;background:var(--track);}
-.skycalc .pcard .steps i.on{background:var(--blue);}
-.skycalc .field-lbl{font-size:14px;color:var(--gray);margin:0 0 8px;}
-.skycalc .phone-field{display:flex;gap:10px;margin-bottom:10px;}
-.skycalc .cc{flex:0 0 auto;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid var(--line);
-  border-radius:12px;padding:0 16px;font-size:15px;color:var(--dark);font-weight:500;}
-.skycalc .phone-field input{flex:1;min-width:0;background:#fff;border:1px solid var(--line);border-radius:12px;
-  padding:14px 16px;font-family:var(--font);font-size:15px;color:var(--dark);outline:none;transition:border-color .15s;}
-.skycalc .phone-field input:focus{border-color:var(--blue);}
-.skycalc .hint{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--gray);margin:0 0 24px;}
-.skycalc .pcard .btn{margin-top:auto;}
-.skycalc .btn{width:100%;border:none;background:var(--blue);color:#fff;font-family:var(--font);font-weight:600;font-size:16px;
-  padding:16px;border-radius:22px;cursor:pointer;transition:background .15s,transform .08s;}
-.skycalc .btn:hover{background:var(--blue-press);}
-.skycalc .btn:active{transform:scale(.99);}
-.skycalc .safe{text-align:center;font-size:13px;color:var(--gray);margin:14px 0 0;}
-@media (max-width:700px){.skycalc-grid{max-width:420px;}}
-
-/* calculator: built for the landing, so it gets the full desktop width */
-.wrap.calc{grid-template-columns:minmax(0,1fr);max-width:1160px;align-items:start;align-content:start;gap:36px}
-.wrap.calc #gCalc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 56px;align-items:end}
-.wrap.calc #gCalc .eb{grid-column:1/-1}
-.wrap.calc #gCalc h1{margin:0}
-.wrap.calc #gCalc .lead{margin:0}
-.wrap.calc .calcbox{max-width:none}
-.wrap.calc .skycalc-grid{max-width:none;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px}
-.wrap.calc ol.notes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0}
-.wrap.calc ol.notes li{flex-direction:column;gap:10px;background:#141416;border:1px solid #26262A;padding:16px}
-.wrap.calc ol.notes li.on{border-color:rgba(93,165,253,.6)}
-@media (max-width:1000px){.wrap.calc ol.notes{order:3}.wrap.calc #gCalc{grid-template-columns:minmax(0,1fr)}.wrap.calc ol.notes{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap.calc .skycalc-grid{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:600px){.wrap.calc ol.notes{grid-template-columns:minmax(0,1fr)}}
 </style></head>
 <body>
 <header class="top">
   <a class="brand" href="skyro.html">Skyro <small>Interactive prototype</small></a>
-  <div class="seg" role="tablist" aria-label="Prototype">
-    <button type="button" role="tab" id="tabForm" aria-selected="true">Merchant onboarding</button>
-    <button type="button" role="tab" id="tabCalc" aria-selected="false">Credit calculator</button>
-  </div>
   <div class="links"><a href="skyro.html">Case study</a><a href="index.html">All cases</a></div>
 </header>
 <main class="wrap">
@@ -202,11 +112,6 @@ ol.notes p{margin:4px 0 0;font-size:13.5px;line-height:1.5;color:#A6A6AC}
     <ol class="steps" id="gSteps"><li data-s="0"><span class="n">&#8226;</span><span class="t">Role</span></li><li data-s="1"><span class="n">1</span><span class="t">About you</span></li><li data-s="2"><span class="n">2</span><span class="t">Your store</span></li><li data-s="3"><span class="n">3</span><span class="t">Almost there</span></li><li data-s="4"><span class="n">4</span><span class="t">Representative</span></li><li data-s="5"><span class="n">5</span><span class="t">Documents</span></li><li data-s="6"><span class="n">6</span><span class="t">Agreements</span></li><li data-s="7"><span class="n">7</span><span class="t">Review</span></li><li data-s="8"><span class="n">&#10003;</span><span class="t">Done</span></li></ol>
     <button type="button" class="restart" id="gRestart"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Start over</button>
     <p class="foot">Demo screens. Nothing you choose is sent anywhere.</p>
-  </section>
-  <section class="guide" id="gCalc" hidden>
-    <div class="eb">SkyroCredit landing · web</div>
-    <h1>The price first,<br><span>the form after</span></h1>
-    <p class="lead">SkyroCredit is an unfamiliar product: a credit line paid by QR, not a card or a loan. The calculator lets people try it before they apply. Move the slider and switch the payment type.</p>
   </section>
   <div class="stage" id="sForm"><div class="skyro-stage">
   <div class="sk-phone">
@@ -233,55 +138,6 @@ ol.notes p{margin:4px 0 0;font-size:13.5px;line-height:1.5;color:#A6A6AC}
   </div>
   <p class="sk-hint" id="skHint">Choose an option on the screen, then tap “Let’s go!”</p>
 </div></div>
-  <div class="stage" id="sCalc" hidden><div class="calcbox"><div class="skycalc"><div class="skycalc-grid">
-
-    <!-- calculator -->
-    <div class="card">
-      <h3>See how your repayment looks</h3>
-      <p class="sub">Use your credit line at any Skyro partner store</p>
-
-      <div class="amount-row" data-mk="1">
-        <span class="lbl">Credit amount</span>
-        <span class="val" id="amtOut">₱7,500</span>
-      </div>
-      <input type="range" class="slider" id="amt" min="1000" max="15000" step="500" value="7500" aria-label="Credit amount">
-      <div class="range-ends"><span id="minOut">₱1,000</span><span id="maxOut">₱15,000</span></div>
-
-      <div class="toggle" role="tablist" data-mk="2">
-        <button id="tab45" class="on" role="tab" aria-selected="true">Pay in 45 days</button>
-        <button id="tabInst" role="tab" aria-selected="false">Installments</button>
-      </div>
-
-      <div class="months" id="months">
-        <button data-m="3" class="on">3 mo</button>
-        <button data-m="6">6 mo</button>
-        <button data-m="12">12 mo</button>
-      </div>
-
-      <div class="rows" id="rows" data-mk="3"></div>
-    </div>
-
-    <!-- phone entry -->
-    <div class="card pcard">
-      <h3>Almost there</h3>
-      <p class="sub">Start with your number — we'll ask the rest after</p>
-      <div class="steps"><i class="on"></i><i></i><i></i></div>
-
-      <p class="field-lbl">Mobile number</p>
-      <div class="phone-field" data-mk="4">
-        <span class="cc">+63</span>
-        <input type="tel" inputmode="numeric" placeholder="912 345 6789" aria-label="Mobile number">
-      </div>
-      <p class="hint">
-        <svg width="14" height="14" viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5Zm3 8H9V7a3 3 0 0 1 6 0v3Z" fill="#9CA3AF"/></svg>
-        We'll text a 6-digit code — takes a sec
-      </p>
-      <button class="btn">Text me the code</button>
-      <p class="safe" data-mk="5">No hidden fees · your data stays safe</p>
-    </div>
-
-  </div></div></div></div>
-  <ol class="notes" id="gNotes" hidden><li data-mk="1"><span class="n">1</span><div><b>Amount you can feel</b><p>A slider instead of an input: people try amounts and watch the payment change, which explains an unfamiliar credit line faster than text.</p></div></li><li data-mk="2"><span class="n">2</span><div><b>Two ways to pay</b><p>Pay in 45 days at 0% or split into installments. One toggle, and the months appear only when they matter.</p></div></li><li data-mk="3"><span class="n">3</span><div><b>The whole price, live</b><p>Payment, due date, interest and cashback update with every move. The 1% cashback is green: the reason to try it.</p></div></li><li data-mk="4"><span class="n">4</span><div><b>One field to start</b><p>The application starts with a phone number. Everything else is asked later, after the code.</p></div></li><li data-mk="5"><span class="n">5</span><div><b>No hidden fees, next to the button</b><p>The fear of a catch is strongest at the moment of applying, so the promise sits right under the button.</p></div></li></ol>
 </main>
 <script>
 const FULL={
@@ -392,67 +248,6 @@ render('next');
 </script>
 <script>
 (function(){
-  var MIN=1000, MAX=15000, CASHBACK=0.01;
-  var amt=document.getElementById('amt'),
-      amtOut=document.getElementById('amtOut'),
-      rows=document.getElementById('rows'),
-      tab45=document.getElementById('tab45'),
-      tabInst=document.getElementById('tabInst'),
-      months=document.getElementById('months');
-  var mode='45', term=3;
-
-  document.getElementById('minOut').textContent='₱'+MIN.toLocaleString('en-US');
-  document.getElementById('maxOut').textContent='₱'+MAX.toLocaleString('en-US');
-  amt.min=MIN; amt.max=MAX;
-
-  function peso(n){ return '₱'+Math.round(n).toLocaleString('en-US'); }
-  function fill(){
-    var pct=(amt.value-MIN)/(MAX-MIN)*100;
-    amt.style.background='linear-gradient(90deg, var(--blue) '+pct+'%, var(--track) '+pct+'%)';
-  }
-  function dueDate(){
-    var d=new Date(); d.setDate(d.getDate()+45);
-    return d.toLocaleDateString('en-US',{month:'short',day:'numeric'});
-  }
-  function render(){
-    var v=+amt.value;
-    amtOut.textContent=peso(v);
-    var cash=peso(v*CASHBACK);
-    var html='';
-    if(mode==='45'){
-      html+='<div class="row total"><span class="k">Your payment</span><span class="v">'+peso(v)+'</span></div>';
-      html+='<div class="row"><span class="k">Due by</span><span class="v">in 45 days · '+dueDate()+'</span></div>';
-      html+='<div class="row"><span class="k">Interest rate</span><span class="v">0%</span></div>';
-    } else {
-      html+='<div class="row total"><span class="k">Monthly payment</span><span class="v">'+peso(v/term)+'</span></div>';
-      html+='<div class="row"><span class="k">Term</span><span class="v">'+term+' months</span></div>';
-      html+='<div class="row"><span class="k">Total</span><span class="v">'+peso(v)+'</span></div>';
-    }
-    html+='<div class="row cash"><span class="k">Cashback (1%)</span><span class="v">+ '+cash+'</span></div>';
-    rows.innerHTML=html;
-    fill();
-  }
-  function setMode(m){
-    mode=m;
-    tab45.classList.toggle('on',m==='45'); tab45.setAttribute('aria-selected',m==='45');
-    tabInst.classList.toggle('on',m==='inst'); tabInst.setAttribute('aria-selected',m==='inst');
-    months.classList.toggle('show',m==='inst');
-    render();
-  }
-  amt.addEventListener('input',render);
-  tab45.addEventListener('click',function(){setMode('45');});
-  tabInst.addEventListener('click',function(){setMode('inst');});
-  months.querySelectorAll('button').forEach(function(b){
-    b.addEventListener('click',function(){
-      months.querySelectorAll('button').forEach(function(x){x.classList.remove('on');});
-      b.classList.add('on'); term=+b.dataset.m; render();
-    });
-  });
-  render();
-})();
-</script>
-<script>
-(function(){
   const NOTES=["Skyro employee or merchant: one tap decides the wording and fields of the whole flow.", "An employee is asked for the BD manager, team and endorsement source. A merchant gets the same step in plain words, without internal fields.", "The business type drives the form: sole proprietor, corporation or partnership. The next two steps show only what applies to it.", "Last details about the business. One column, every field full width; the date opens the phone’s own picker.", "The owner for a sole proprietor, an authorised representative for a corporation or partnership. Different labels and documents for each.", "Every document has its own slot with an “Attach files” button that opens the camera or files. Before, files dropped into the wrong section were a top reason for rejection.", "The template to download sits right next to the slot for the signed copy, so nobody hunts for the PMA in an email.", "Every section folds into one line with a check. An incomplete one is red and opens with a tap, so the form can’t be sent with a gap.", "The last screen says what happens next and how long it takes: verification, then approval, three to five business days."], K2S={"1": 0, "11": 0, "12": 0, "2_1": 1, "2_2": 1, "3": 2, "4": 3, "5_1": 4, "5_2": 4, "5_3": 4, "6_1": 5, "6_2": 5, "6_3": 5, "7": 6, "9_1": 7, "9_2": 7, "10": 8}, NAMES=["Role", "About you", "Your store", "Almost there", "Representative", "Documents", "Agreements", "Review", "Done"];
   const $=id=>document.getElementById(id), lis=[...document.querySelectorAll('#gSteps li')];
   function guide(){
@@ -466,22 +261,6 @@ render('next');
   function fit(){const k=innerWidth>1000?Math.min(1,(innerHeight-190)/868):1;ph.style.zoom=k<1?k:'';}
   fit(); addEventListener('resize',fit);
   $('gRestart').addEventListener('click',()=>{role=null;bt=null;i=0;render('prev');});
-  function show(which){
-    const calc=which==='calc';
-    $('tabForm').setAttribute('aria-selected',!calc); $('tabCalc').setAttribute('aria-selected',calc);
-    $('gForm').hidden=calc; $('sForm').hidden=calc; $('gCalc').hidden=!calc; $('sCalc').hidden=!calc; $('gNotes').hidden=!calc; document.querySelector('.wrap').classList.toggle('calc',calc);
-    history.replaceState(null,'',calc?'#calculator':'#form');
-  }
-  $('tabForm').addEventListener('click',()=>show('form')); $('tabCalc').addEventListener('click',()=>show('calc'));
-  if(location.hash==='#calculator') show('calc');
-  document.querySelectorAll('#gNotes li').forEach(li=>{
-    const el=document.querySelector('.skycalc [data-mk="'+li.dataset.mk+'"]');
-    li.addEventListener('mouseenter',()=>{el&&el.classList.add('hl');li.classList.add('on');});
-    li.addEventListener('mouseleave',()=>{el&&el.classList.remove('hl');li.classList.remove('on');});
-    el&&el.addEventListener('mouseenter',()=>li.classList.add('on')); el&&el.addEventListener('mouseleave',()=>li.classList.remove('on'));
-  });
-  // arrow keys only drive the form while it is visible
-  document.addEventListener('keydown',e=>{if(!$('sForm').hidden)return; if(e.key==='ArrowRight'||e.key==='ArrowLeft')e.stopImmediatePropagation();},true);
 })();
 </script>
 </body></html>

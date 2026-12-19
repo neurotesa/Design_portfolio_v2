@@ -15,7 +15,7 @@ PROTOS = [
     ("Atria", "atria-try.html", "Chart builder · Code"),
     ("Bitlime", "https://siavolkova.github.io/Bitlime/", "Crypto app · React"),
     ("Sber", "sber-prototype.html", "Brokerage app · iOS"),
-    ("Skyro", "skyro-prototype.html", "Onboarding form and calculator"),
+    ("Skyro", "skyro-prototype.html", "Onboarding form · Mobile"),
 ]
 
 NAV_CSS = """

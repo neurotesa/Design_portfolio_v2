@@ -34,7 +34,7 @@ def scope(css, pre):
 c_css = re.sub(r'/\*.*?\*/', '', c_css)
 c_css = scope(c_css, '.skycalc')
 # the page provides the background and the title
-c_css = c_css.replace('background:#0A0A0B;', 'background:none;').replace('padding:48px 20px;', 'padding:0;')
+c_css = c_css.replace('background:#0A0A0B;', 'background:none;').replace('padding:48px 20px;', 'padding:0;').replace('overflow-x:hidden;', '')
 
 # markers on the calculator
 marks = [
@@ -69,7 +69,7 @@ CALC = [
 
 NUMS = ['', '1', '2', '3', '4', '5', '6', '7', '']
 steps_html = ''.join(f'<li data-s="{i}"><span class="n">{NUMS[i] or ("&#10003;" if i else "&#8226;")}</span><span class="t">{t}</span></li>' for i, (_, t, _x) in enumerate(STEPS))
-calc_html = ''.join(f'<li data-mk="{i + 1}"><span class="n">{i + 1}</span><div><b>{t}</b><p>{d}</p></div></li>' for i, (t, d) in enumerate(CALC))
+calc_html = ''.join(f'<li data-mk="{i + 1}"><div><b>{t}</b><p>{d}</p></div></li>' for i, (t, d) in enumerate(CALC))
 NOTES = [d for (_, _, d) in STEPS]
 
 import json
@@ -78,7 +78,7 @@ PAGE = f'''<!DOCTYPE html>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="assets/favicon.ico?v=2" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=2"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
-<title>Skyro — interactive prototype</title>
+<title>Skyro — merchant onboarding prototype</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -124,35 +124,15 @@ ol.notes p{{margin:4px 0 0;font-size:13.5px;line-height:1.5;color:#A6A6AC}}
 .calcbox h2{{font-weight:800;font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;text-align:center;margin:0 0 28px}}
 .calcbox h2 b{{color:#5DA5FD}}
 .skycalc [data-mk]{{position:relative;transition:box-shadow .2s;border-radius:12px}}
-.skycalc [data-mk]::before{{content:attr(data-mk);position:absolute;left:-29px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:50%;background:#5DA5FD;color:#fff;font:700 11px 'Poppins',sans-serif;display:grid;place-items:center;box-shadow:0 0 0 3px #F8F8F8;z-index:2}}
-.skycalc .pcard [data-mk]::before{{left:auto;right:-29px}}
 .skycalc [data-mk].hl{{box-shadow:0 0 0 8px rgba(93,165,253,.14),0 0 0 9px rgba(93,165,253,.7)}}
 @media (max-width:1000px){{.wrap{{grid-template-columns:minmax(0,1fr);min-height:0}}.stage{{order:2}}ol.steps{{grid-template-columns:1fr}}.top{{flex-wrap:wrap}}.links{{display:none}}}}
-@media (max-width:700px){{ol.steps{{display:none}}.skycalc [data-mk]::before{{left:auto;right:-10px;top:-10px;transform:none}}}}
+@media (max-width:700px){{ol.steps{{display:none}}}}
 {f_css}
-{c_css}
 
-/* calculator: built for the landing, so it gets the full desktop width */
-.wrap.calc{{grid-template-columns:minmax(0,1fr);max-width:1160px;align-items:start;align-content:start;gap:36px}}
-.wrap.calc #gCalc{{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 56px;align-items:end}}
-.wrap.calc #gCalc .eb{{grid-column:1/-1}}
-.wrap.calc #gCalc h1{{margin:0}}
-.wrap.calc #gCalc .lead{{margin:0}}
-.wrap.calc .calcbox{{max-width:none}}
-.wrap.calc .skycalc-grid{{max-width:none;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px}}
-.wrap.calc ol.notes{{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0}}
-.wrap.calc ol.notes li{{flex-direction:column;gap:10px;background:#141416;border:1px solid #26262A;padding:16px}}
-.wrap.calc ol.notes li.on{{border-color:rgba(93,165,253,.6)}}
-@media (max-width:1000px){{.wrap.calc ol.notes{{order:3}}.wrap.calc #gCalc{{grid-template-columns:minmax(0,1fr)}}.wrap.calc ol.notes{{grid-template-columns:repeat(2,minmax(0,1fr))}}.wrap.calc .skycalc-grid{{grid-template-columns:minmax(0,1fr)}}}}
-@media (max-width:600px){{.wrap.calc ol.notes{{grid-template-columns:minmax(0,1fr)}}}}
 </style></head>
 <body>
 <header class="top">
   <a class="brand" href="skyro.html">Skyro <small>Interactive prototype</small></a>
-  <div class="seg" role="tablist" aria-label="Prototype">
-    <button type="button" role="tab" id="tabForm" aria-selected="true">Merchant onboarding</button>
-    <button type="button" role="tab" id="tabCalc" aria-selected="false">Credit calculator</button>
-  </div>
   <div class="links"><a href="skyro.html">Case study</a><a href="index.html">All cases</a></div>
 </header>
 <main class="wrap">
@@ -165,17 +145,9 @@ ol.notes p{{margin:4px 0 0;font-size:13.5px;line-height:1.5;color:#A6A6AC}}
     <button type="button" class="restart" id="gRestart"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Start over</button>
     <p class="foot">Demo screens. Nothing you choose is sent anywhere.</p>
   </section>
-  <section class="guide" id="gCalc" hidden>
-    <div class="eb">SkyroCredit landing · web</div>
-    <h1>The price first,<br><span>the form after</span></h1>
-    <p class="lead">SkyroCredit is an unfamiliar product: a credit line paid by QR, not a card or a loan. The calculator lets people try it before they apply. Move the slider and switch the payment type.</p>
-  </section>
   <div class="stage" id="sForm"><div class="skyro-stage">{f_body}</div></div>
-  <div class="stage" id="sCalc" hidden><div class="calcbox"><div class="skycalc">{c_grid}</div></div></div>
-  <ol class="notes" id="gNotes" hidden>{calc_html}</ol>
 </main>
 <script>{f_js}</script>
-<script>{c_js}</script>
 <script>
 (function(){{
   const NOTES={json.dumps(NOTES, ensure_ascii=False)}, K2S={json.dumps(KEY2STEP)}, NAMES={json.dumps([t for (_, t, _x) in STEPS])};
@@ -191,22 +163,6 @@ ol.notes p{{margin:4px 0 0;font-size:13.5px;line-height:1.5;color:#A6A6AC}}
   function fit(){{const k=innerWidth>1000?Math.min(1,(innerHeight-190)/868):1;ph.style.zoom=k<1?k:'';}}
   fit(); addEventListener('resize',fit);
   $('gRestart').addEventListener('click',()=>{{role=null;bt=null;i=0;render('prev');}});
-  function show(which){{
-    const calc=which==='calc';
-    $('tabForm').setAttribute('aria-selected',!calc); $('tabCalc').setAttribute('aria-selected',calc);
-    $('gForm').hidden=calc; $('sForm').hidden=calc; $('gCalc').hidden=!calc; $('sCalc').hidden=!calc; $('gNotes').hidden=!calc; document.querySelector('.wrap').classList.toggle('calc',calc);
-    history.replaceState(null,'',calc?'#calculator':'#form');
-  }}
-  $('tabForm').addEventListener('click',()=>show('form')); $('tabCalc').addEventListener('click',()=>show('calc'));
-  if(location.hash==='#calculator') show('calc');
-  document.querySelectorAll('#gNotes li').forEach(li=>{{
-    const el=document.querySelector('.skycalc [data-mk="'+li.dataset.mk+'"]');
-    li.addEventListener('mouseenter',()=>{{el&&el.classList.add('hl');li.classList.add('on');}});
-    li.addEventListener('mouseleave',()=>{{el&&el.classList.remove('hl');li.classList.remove('on');}});
-    el&&el.addEventListener('mouseenter',()=>li.classList.add('on')); el&&el.addEventListener('mouseleave',()=>li.classList.remove('on'));
-  }});
-  // arrow keys only drive the form while it is visible
-  document.addEventListener('keydown',e=>{{if(!$('sForm').hidden)return; if(e.key==='ArrowRight'||e.key==='ArrowLeft')e.stopImmediatePropagation();}},true);
 }})();
 </script>
 </body></html>
