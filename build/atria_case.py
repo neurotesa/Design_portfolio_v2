@@ -203,7 +203,7 @@ blocks.append(f'''<section style="display:flex;flex-direction:column;gap:40px">
 
 # b6 below the chart ---------------------------------------------------------
 qs = [
-    ('What is this year like?', 'Какой это год?', 'A summary card with the pluses and minuses of every area, next to the matrix year.', 'Карточка итогов с плюсами и минусами по каждой сфере рядом с годом матрицы.'),
+    ('What is this year like?', 'Какой это год?', 'The forecast band above the lanes names the main good, hard and turning theme of the year. The chart answers it, so there is no separate summary card.', 'Полоса прогноза над дорожками называет главную хорошую, трудную и переломную тему года. На это отвечает сам график, поэтому отдельной карточки итогов нет.'),
     ('When should I act?', 'Когда действовать?', 'Windows for work, moving and meeting a partner. The strongest window of each kind is starred.', 'Окна для работы, переезда и встречи партнёра. Самое сильное окно каждого вида отмечено звёздочкой.'),
     ('Which days?', 'В какие дни?', 'The luckiest and the hardest days of the year, each with its reason.', 'Самые удачные и самые тяжёлые дни года, у каждого своя причина.'),
     ('What exactly happens?', 'Что именно происходит?', 'The full log, month by month, for those who want every date.', 'Полный журнал по месяцам для тех, кому нужна каждая дата.'),
@@ -213,7 +213,7 @@ blocks.append(f'''<section style="display:flex;flex-direction:column;gap:40px">
 {head('Below the chart', 'Под графиком', 'From the broad question|to the exact date', 'От общего вопроса|к точной дате', 'The old page was a 30,000-pixel scroll through every event of seventeen years. Now one year tab drives everything below the chart, and the blocks follow the order in which people actually ask.', 'Старая страница была прокруткой на 30 000 пикселей через все события семнадцати лет. Теперь всё под графиком управляется одной вкладкой года, а блоки идут в том порядке, в каком люди на самом деле спрашивают.')}
 <div class="g4">{qs_html}</div>
 <div class="two" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start">
-{shot('blocks', 'Year tabs, summary card, windows, luckiest and hardest days', 'Вкладки лет, карточка итогов, окна, лучшие и тяжёлые дни')}
+{shot('blocks', 'Year tabs, windows, luckiest and hardest days', 'Вкладки лет, окна, лучшие и тяжёлые дни')}
 {shot('months', 'Events by month with a reason for each', 'События по месяцам, у каждого своя причина')}
 </div>
 </section>''')
