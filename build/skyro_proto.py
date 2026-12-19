@@ -143,7 +143,7 @@ ol.notes p{{margin:4px 0 0;font-size:13.5px;line-height:1.5;color:#A6A6AC}}
 .wrap.calc ol.notes{{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0}}
 .wrap.calc ol.notes li{{flex-direction:column;gap:10px;background:#141416;border:1px solid #26262A;padding:16px}}
 .wrap.calc ol.notes li.on{{border-color:rgba(93,165,253,.6)}}
-@media (max-width:1000px){{.wrap.calc #gCalc{{grid-template-columns:minmax(0,1fr)}}.wrap.calc ol.notes{{grid-template-columns:repeat(2,minmax(0,1fr))}}.wrap.calc .skycalc-grid{{grid-template-columns:minmax(0,1fr)}}}}
+@media (max-width:1000px){{.wrap.calc ol.notes{{order:3}}.wrap.calc #gCalc{{grid-template-columns:minmax(0,1fr)}}.wrap.calc ol.notes{{grid-template-columns:repeat(2,minmax(0,1fr))}}.wrap.calc .skycalc-grid{{grid-template-columns:minmax(0,1fr)}}}}
 @media (max-width:600px){{.wrap.calc ol.notes{{grid-template-columns:minmax(0,1fr)}}}}
 </style></head>
 <body>
