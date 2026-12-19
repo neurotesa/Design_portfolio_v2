@@ -7,7 +7,7 @@ TILES = []
 for n in ['Bitlime', 'Spedia', 'Lenovo', 'Sber', 'Atria', 'UULA', 'Skyro', 'Akiva']:
     h, t = info[n]
     TILES.append({'c': n, 's': f'assets/covers/{n.lower()}.webp', 'href': h, 't': t,
-                  'big': n in ('Bitlime', 'Spedia', 'Lenovo', 'Sber', 'UULA')})
+                  'big': n in ('Bitlime', 'UULA')})
 TILES.append({'c': 'Motion', 's': 'assets/covers/motion.webp', 'href': None, 't': 'Showreel · 7 years',
               'big': False, 'v': 'https://player.vimeo.com/video/986483979?h=e9f316cb5d&autoplay=1'})
 
@@ -89,7 +89,7 @@ __NAV__
 <div class="full">
 <div class="mono kick">Product designer · Design engineer</div>
 <h1>Product designer<br><span style="white-space:nowrap">who ships <span class="typer" aria-hidden="true"></span><span class="caret big" aria-hidden="true"></span></span><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">code, systems and motion</span></h1>
-<p>Fintech and edtech products — designed in Figma, built in React. 8+ years in product and motion design.</p>
+<p>Your fastest path to an MVP and to production: design, code and marketing that brings users in</p>
 <div class="row"><a class="btn lime" href="about.html#contact">Contact</a><a class="btn" href="#">Download CV</a><span class="mono" style="color:#8A8983;margin-left:8px">Drag to explore</span></div>
 </div>
 <div class="mini"><div class="t1"><span class="lead">Product designer </span>who ships <span class="typer" aria-hidden="true"></span><span class="caret" aria-hidden="true"></span><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">code, systems and motion</span></div><a class="btn lime" href="about.html#contact">Contact</a></div>
@@ -101,15 +101,17 @@ const TILES = __TILES__;
 (function(){
 const MOB=innerWidth<760, SC=MOB?0.62:1;
 const CW=Math.round(300*SC), CH=Math.round(225*SC), G=MOB?10:16, PX=CW+G, PY=CH+G, NC=12, NR=12, W=NC*PX, H=NR*PY;
-const bigs=TILES.filter(t=>t.big), smalls=TILES.filter(t=>!t.big);
+const bigs=TILES.filter(t=>t.big), smalls=TILES.slice();
 const occ=Array.from({length:NR},()=>Array(NC).fill(null));
 const block=[]; let bi=0, si=0;
 let seed=11; const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646;};
 const used={};
 const cellAt=(rr,cc)=>occ[(rr+NR)%NR][(cc+NC)%NC];
-const score=(name,r,c,w)=>{let sc=0;for(let i=-1;i<=w;i++)for(const [rr,cc,diag] of [[r-1,c+i,i<0||i>=w],[r+w,c+i,i<0||i>=w],[r+i,c-1,i<0||i>=w],[r+i,c+w,i<0||i>=w]]){if(cellAt(rr,cc)===name)sc+=diag?1:10;}return sc;};
+const score=(name,r,c,w)=>{let sc=0;const R=4;for(let rr=r-R;rr<r+w+R;rr++)for(let cc=c-R;cc<c+w+R;cc++){if(cellAt(rr,cc)===name){const d=Math.max(Math.max(r-rr,rr-(r+w-1),0),Math.max(c-cc,cc-(c+w-1),0));sc+=[0,100,40,15,5][d]||0;}}return sc;};
 const pick=(list,_idx,r,c,w)=>{let best=null,bs=1e9;const cand=list.slice().sort((a,b)=>((used[a.c]||0)-(used[b.c]||0))||(rnd()-0.5));
   for(const t of cand){const s=score(t.c,r,c,w)*100+(used[t.c]||0);if(s<bs){bs=s;best=t;}} used[best.c]=(used[best.c]||0)+1; return [best,0];};
+// first view: every case once, UULA top left, Bitlime bottom right
+for(const [n,r,c,w] of [['UULA',4,4,2],['Bitlime',6,7,2],['Skyro',5,6,1],['Spedia',5,7,1],['Motion',5,8,1],['Sber',6,4,1],['Atria',7,4,1],['Lenovo',7,5,1],['Akiva',7,6,1],['Motion',6,5,1],['Atria',6,6,1],['Lenovo',4,6,1],['Sber',4,7,1],['Akiva',4,8,1]]){const t=TILES.find(x=>x.c===n); for(let i=0;i<w;i++)for(let j=0;j<w;j++)occ[r+i][c+j]=n; used[n]=(used[n]||0)+1; block.push({t,x:c*PX,y:r*PY,w:w*CW+(w-1)*G,h:w*CH+(w-1)*G,big:w>1?1:0});}
 for(let r=0;r<NR;r++)for(let c=0;c<NC;c++){
   if(occ[r][c]) continue;
   const fits=r+1<NR&&c+1<NC&&!occ[r][c+1]&&!occ[r+1][c]&&!occ[r+1][c+1];

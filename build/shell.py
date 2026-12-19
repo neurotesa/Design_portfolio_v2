@@ -12,10 +12,10 @@ CASES = [
 ]
 
 PROTOS = [
-    ("Atria", "atria-try.html", "Chart builder · Code"),
-    ("Bitlime", "https://siavolkova.github.io/Bitlime/", "Crypto app · React"),
-    ("Sber", "sber-prototype.html", "Brokerage app · iOS"),
-    ("Skyro", "skyro-prototype.html", "Onboarding form · Mobile"),
+    ("Atria", "atria-try.html", "Chart builder · HTML · CSS · JavaScript"),
+    ("Bitlime", "https://siavolkova.github.io/Bitlime/", "Crypto app · React · TypeScript · Tailwind"),
+    ("Sber", "sber-prototype.html", "Brokerage app · HTML · CSS · JavaScript"),
+    ("Skyro", "skyro-prototype.html", "Onboarding form · HTML · CSS · JavaScript"),
 ]
 
 NAV_CSS = """
@@ -26,6 +26,8 @@ NAV_CSS = """
 .gnav .links > a:hover,.gnav .dd > button:hover,.gnav .dd.open > button{background:rgba(255,255,255,.08)}
 .gnav .links > a.cta{background:#C8F04B;color:#111}
 .gnav .dd{position:relative}
+.gnav .dd > button svg{transition:transform .2s ease}
+.gnav .dd.open > button svg{transform:rotate(180deg)}
 .gnav .menu{position:absolute;top:calc(100% + 10px);left:-8px;width:340px;background:rgba(20,21,27,.97);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.1);color:#F2F1EC;border-radius:20px;padding:10px;box-shadow:0 30px 80px rgba(0,0,0,.3);opacity:0;transform:translateY(-6px);pointer-events:none;transition:.2s}
 .gnav .dd.open .menu{opacity:1;transform:none;pointer-events:auto}
 .gnav .menu a,.gnav .menu span.soon{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 12px;border-radius:12px;color:#F2F1EC;text-decoration:none}

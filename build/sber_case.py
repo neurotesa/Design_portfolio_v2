@@ -145,6 +145,7 @@ blocks.append(f'''<section style="display:flex;flex-direction:column;align-items
 
 t('Sber — case study', 'Сбер — кейс')
 t('Brokerage app · iOS', 'Брокерское приложение · iOS')
+t('Brokerage app · HTML · CSS · JavaScript', 'Брокерское приложение · HTML · CSS · JavaScript')
 t('Fintech · Brokerage app', 'Финтех · Брокерское приложение')
 
 TAIL = '''
