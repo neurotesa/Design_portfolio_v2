@@ -77,9 +77,12 @@ def merged():
     d = dict(ru_dict.NAV)
     d.update(json.load(open('/home/claude/ru/sber_ru.json')))
     for p, vals in ru_dict.PAGES.items():
+        if p == 'atria':
+            continue
         for en, ru in zip(src[p], vals):
             if ru is not None:
                 d[en] = ru
+    d.update(json.load(open('/home/claude/ru/atria_ru.json')))
     return d
 
 
@@ -131,17 +134,6 @@ def run(OUT):
             s = s.replace('</body>', NAV_JS + '\n</body>', 1)
         open(f, 'w', encoding='utf-8').write(s)
 
-    # ---- Atria: build-your-own-chart page
-    f = OUT + 'atria.html'
-    t = open(f, encoding='utf-8').read()
-    for a_, b_ in [('<a href="#" class="pill pri">Try the live demo</a>', '<a href="atria-try.html" class="pill pri">Build your own chart</a>'),
-                   ('<a href="#" class="pill pri">Open Atria</a>', '<a href="atria-try.html" class="pill pri">Build your chart</a>'),
-                   ('>See it live<', '>Try it on your own chart<'),
-                   ('<a href="#" class="pill sec">GitHub</a>', '<a href="https://github.com/siavolkova/atria" target="_blank" rel="noopener" class="pill sec">GitHub</a>'),
-                   ('>The demo runs on a fictional birth chart.<', '>Enter a birth date, time and city. The chart is calculated in your browser: nothing is sent or stored. English and Russian.<')]:
-        t = t.replace(a_, b_)
-    open(f, 'w', encoding='utf-8').write(t)
-
     # ---- Bitlime: live prototype, Storybook, repo; stack chips match the real build
     f = OUT + 'bitlime.html'
     t = open(f, encoding='utf-8').read()
@@ -166,17 +158,6 @@ def run(OUT):
               '.proto-cta:hover{transform:translateY(-2px) scale(1.015)}'
               '.proto-cta b{font-size:24px;font-weight:500;line-height:1;letter-spacing:-.02em}'
               '@media (max-width:600px){.proto-cta{padding:12px 22px 14px}.proto-cta b{font-size:17px;white-space:nowrap}}</style>')
-
-    # Atria: shorter top, big button to the chart builder, screenshot fits the viewport
-    f = OUT + 'atria.html'
-    t = open(f, encoding='utf-8').read()
-    t = t.replace('<section style="position:relative;padding-top:clamp(30px,calc(17vw - 40px),200px);display:flex;flex-direction:column;align-items:center;text-align:center;gap:24px">',
-                  '<section style="position:relative;padding-top:clamp(24px,5svh,64px);display:flex;flex-direction:column;align-items:center;text-align:center;gap:20px">', 1)
-    t = t.replace('<h1 class="h" style="font-size:clamp(40px,6vw,88px)">A natal chart,', '<h1 class="h" style="font-size:clamp(36px,min(5.4vw,8svh),80px)">A natal chart,', 1)
-    t = t.replace('<a href="atria-try.html" class="pill pri">Build your own chart</a>', cta('atria-try.html', 'Build your own chart', 'Runs in the browser · EN / RU', 'linear-gradient(135deg,#8C86F0,#5A6CF0)', '#FFFFFF', ac='#5A6CF0'), 1)
-    t = t.replace('<div class="card" style="margin-top:32px;width:100%;overflow:hidden;padding:0;border-radius:20px">', '<div class="card" style="margin-top:12px;width:100%;overflow:hidden;padding:0;border-radius:20px;height:max(300px,calc(100svh - 470px))">', 1)
-    t = t.replace('</head>', PC_CSS + '<style>section .card>img:first-child{width:100%;height:100%;object-fit:cover;object-position:top}</style>\n</head>', 1)
-    open(f, 'w', encoding='utf-8').write(t)
 
     # Skyro: two big buttons above the landing embed
     f = OUT + 'skyro.html'

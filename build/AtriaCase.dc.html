@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Atria — case study</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0A0D13}
+a{color:#60A5FA}a:hover{color:#fff}
+.card{border:1px solid rgba(255,255,255,.07);border-radius:16px;background:#11151D;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.lbl{font-size:14px;color:#8A93A6;letter-spacing:0.01em}
+.h{margin:0;font-weight:500;letter-spacing:-0.035em;line-height:1.05;color:#F3F5F9}
+.p{margin:0;font-size:18px;line-height:1.6;max-width:720px;color:#AEB6C6}
+.it{font-size:20px;color:#F3F5F9;margin-bottom:6px;letter-spacing:-0.01em}
+.num{font-size:14px;color:#60A5FA}
+.shot{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 0 0 1px rgba(255,255,255,.08)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.pill{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 22px;border-radius:10px;font:400 15px 'Onest',sans-serif;text-decoration:none}
+.pri{background:#3B82F6;color:#fff;box-shadow:0 8px 24px rgba(59,130,246,.3)}.pri:hover{color:#fff;filter:brightness(1.08)}
+.sec{color:#ECEEF4;background:#161B24;border:1px solid rgba(255,255,255,.11)}.sec:hover{color:#fff}
+.big{display:inline-flex;align-items:center;justify-content:center;padding:13px 32px 15px;border-radius:999px;background:#3B82F6;color:#fff;text-decoration:none;font-size:24px;font-weight:500;letter-spacing:-.02em;line-height:1;box-shadow:0 20px 60px rgba(59,130,246,.3)}
+.big:hover{color:#fff;filter:brightness(1.08)}
+.stat{font-size:clamp(36px,4vw,64px);font-weight:500;letter-spacing:-0.04em;line-height:1;color:#60A5FA}
+.cap{font-size:14px;color:#8A93A6;margin-top:12px;line-height:1.5}
+.row{display:grid;grid-template-columns:200px minmax(0,1fr) minmax(0,1.2fr);gap:24px;padding:18px 0;border-top:1px solid rgba(255,255,255,.07);align-items:baseline}
+.row4{grid-template-columns:160px minmax(0,1fr) 170px minmax(0,1fr)}
+.row b{font-weight:500;color:#F3F5F9;font-size:18px}
+.row span{color:#AEB6C6;font-size:16px;line-height:1.55}
+.sw{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:10px;vertical-align:-1px}
+.chip{display:inline-flex;align-items:center;padding:8px 14px;border-radius:10px;background:#161B24;border:1px solid rgba(255,255,255,.07);color:#C7CEDC;font-size:14px}
+.ph{border-radius:28px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 30px 70px rgba(0,0,0,.5);background:#0A0D13}
+.ph img{display:block;width:100%;height:auto}
+.step{display:flex;flex-direction:column;gap:10px;padding:24px;border-radius:14px;background:#141922;border:1px solid rgba(255,255,255,.07)}
+.step .n{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:rgba(59,130,246,.15);color:#60A5FA;font-size:15px;font-weight:500}
+.lv{padding:22px;border-radius:14px;background:#141922;border:1px solid rgba(255,255,255,.07);display:flex;flex-direction:column;gap:8px}
+.lv .k{font-size:13px;color:#60A5FA;letter-spacing:.02em;text-transform:uppercase}
+.q{font-size:20px;line-height:1.4;color:#F3F5F9;letter-spacing:-0.01em}
+.sky{font-family:ui-monospace,Menlo,monospace;font-size:14px;color:#8A93A6}
+@media (max-width:900px){.g2,.g3,.g4,.two{grid-template-columns:minmax(0,1fr)!important}.wm{font-size:120px!important}.hideM{display:none!important}.big{font-size:18px;padding:12px 22px 14px}.row,.row4{grid-template-columns:minmax(0,1fr);gap:6px}.st5{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+</style>
+</helmet>
+<div style="font-family:'Onest',sans-serif;letter-spacing:0.012em;color:#ECEEF4;background:radial-gradient(1100px 700px at 70% -6%,rgba(59,130,246,.16),transparent 60%),#0A0D13;padding:24px max(clamp(16px,6vw,96px),calc((100% - 1240px) / 2)) 96px;box-sizing:border-box;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:clamp(72px,9vw,140px)">
+
+<sc-if value="{{b0}}" hint-placeholder-val="{{true}}">
+<div aria-hidden="true" class="wm" style="position:absolute;left:50%;top:96px;transform:translateX(-50%);font-size:clamp(140px,24vw,360px);font-weight:500;letter-spacing:-0.06em;line-height:0.85;pointer-events:none;white-space:nowrap"><span style="display:block;color:rgba(255,255,255,0.045);-webkit-text-stroke:1px rgba(255,255,255,0.1)">Atria</span><span style="position:absolute;inset:0;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,0.75);-webkit-mask-image:linear-gradient(135deg,#000 0%,transparent 38%);mask-image:linear-gradient(135deg,#000 0%,transparent 38%)">Atria</span><span style="position:absolute;inset:0;color:transparent;-webkit-text-stroke:1.5px rgba(96,165,250,0.8);-webkit-mask-image:linear-gradient(135deg,transparent 62%,#000 100%);mask-image:linear-gradient(135deg,transparent 62%,#000 100%)">Atria</span></div>
+<header style="position:relative;display:flex;justify-content:space-between;align-items:center;font-size:14px"><a href="Main.dc.html" style="color:#B4B9C8;text-decoration:none">All cases</a><span style="color:#8A93A6">Personal project · Web · Code</span></header>
+<section style="position:relative;padding-top:clamp(24px,calc(14vw - 40px),170px);display:flex;flex-direction:column;align-items:center;text-align:center;gap:22px">
+<h1 class="h" style="font-size:clamp(40px,6vw,88px)">A natal chart,<br>read like a dashboard</h1>
+<p style="margin:0;font-size:20px;line-height:1.5;color:#AEB6C6;max-width:700px">Thousands of astrological signals for twelve years, sorted into six areas of life and fitted on one screen per year. Every coloured segment answers a real question and explains itself on hover.</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:8px"><a class="big" href="atria-try.html">Build your own chart</a></div>
+<div class="card" style="margin-top:28px;width:100%;overflow:hidden;padding:0;border-radius:20px"><img src="/_blob/337d5c8c29ff5aa698b4f7c6983abb97" alt="My year page: six life lanes for 2026 with matrix, solar return and forecast bands on top" style="display:block;width:100%;height:auto"></div>
+</section>
+<section class="g4" style="position:relative">
+<div><div class="lbl">Role</div><div style="font-size:18px;margin-top:8px;line-height:1.4">Product, information design and code, end to end</div></div>
+<div><div class="lbl">Built with</div><div style="font-size:18px;margin-top:8px;line-height:1.4">Claude Code, plain HTML and JS, no server</div></div>
+<div><div class="lbl">What it does</div><div style="font-size:18px;margin-top:8px;line-height:1.4">Profile, My year, Globe and six readings from one birth date</div></div>
+<div><div class="lbl">Languages</div><div style="font-size:18px;margin-top:8px;line-height:1.4">English and Russian, about 800 phrases written for each</div></div>
+</section>
+</sc-if>
+
+<sc-if value="{{b1}}" hint-placeholder-val="{{true}}">
+<section style="display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:column;gap:16px;align-items:center;text-align:center"><span class="lbl">The problem</span><h2 class="h" style="font-size:clamp(34px,5vw,72px)">The data was right,<br>the question was wrong</h2><p class="p" style="text-align:center">The first version drew what happens in the sky: one curve per planet. Saturn for pressure, Neptune for fog, Jupiter for luck. It was accurate and still useless for a decision, because nobody asks what Saturn is doing. People ask when to change jobs, whether this is a good year to move, when to expect someone new.</p></div>
+<div class="two" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start">
+<figure style="margin:0"><img class="shot" src="/_blob/fb20ab8654fbf8960bb4a465db49325b" alt="Old year chart: one curve per planet over 2026"><figcaption class="cap">Before: 2026 for the same person. Five curves, seven legend toggles, and the reader has to translate every peak into life themes alone.</figcaption></figure>
+<figure style="margin:0"><img class="shot" src="/_blob/a284816db8159431dd6cc9b528065be9" alt="New year chart: six life lanes over 2026"><figcaption class="cap">After: the same year and the same calculations, sorted by area of life. Work, money, home, love, study and energy, each with a short label in plain words.</figcaption></figure>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{b2}}" hint-placeholder-val="{{true}}">
+<section style="display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:column;gap:16px;align-items:center;text-align:center"><span class="lbl">The key decision</span><h2 class="h" style="font-size:clamp(34px,5vw,72px)">Group by area of life,<br>not by planet</h2><p class="p" style="text-align:center">I started from the questions, not from the data. Six areas cover almost everything people ask an astrologer. Then every point of the birth chart got a list of areas it speaks for, with a weight: the Sun counts fully for energy and half for work, Venus counts for love, money and a little for home. A planet touching that point now feeds those areas.</p></div>
+<div class="card" style="padding:clamp(20px,3vw,40px)">
+<div class="row" style="border-top:0;padding-top:0"><span class="lbl">Area of life</span><span class="lbl">What feeds it in the chart</span><span class="lbl">The question it answers</span></div>
+<div class="row"><b><i class="sw" style="background:#3B82F6"></i>Work</b><span>Career point (MC), Sun, Moon, Mercury, rulers of the 6th and 10th houses</span><span style="color:#F3F5F9">Is it a good time to look for a job, ask for a raise, negotiate?</span></div><div class="row"><b><i class="sw" style="background:#22C55E"></i>Money</b><span>Venus, Jupiter, rulers of the 2nd and 8th houses</span><span style="color:#F3F5F9">Will income grow, is it safe to make a big purchase?</span></div><div class="row"><b><i class="sw" style="background:#EAB308"></i>Home and moving</b><span>Home point (IC), Moon, Venus, ruler of the 4th house</span><span style="color:#F3F5F9">When to look for a flat or move to another city?</span></div><div class="row"><b><i class="sw" style="background:#EF4444"></i>Love</b><span>Venus, partner point (Dsc), meeting point (Vertex), rulers of the 5th and 7th houses</span><span style="color:#F3F5F9">When to expect someone new, when is a relationship tested?</span></div><div class="row"><b><i class="sw" style="background:#A855F7"></i>Study, papers, abroad</b><span>Mercury, Jupiter, rulers of the 3rd and 9th houses</span><span style="color:#F3F5F9">When do exams, visas and paperwork go easier?</span></div><div class="row"><b><i class="sw" style="background:#F97316"></i>Energy and mood</b><span>Sun, Moon, Mars, personal point (Asc), Chiron, ruler of the 1st house</span><span style="color:#F3F5F9">When to start something new, when to save strength?</span></div>
+</div>
+<div class="g2">
+<div><div class="it">Houses add precision</div><p class="p" style="font-size:16px">With a birth time, the ruler of each house joins its area: if Mars rules the 10th house, Mars transits start to count for work. This makes two charts with the same planets read differently, as they should.</p></div>
+<div><div class="it">No birth time, no guessing</div><p class="p" style="font-size:16px">Without the time, the angles and houses drop out instead of being made up. The lanes keep working from the planets alone, and the readings that need the time say so.</p></div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{b3}}" hint-placeholder-val="{{true}}">
+<section style="display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:column;gap:16px;align-items:center;text-align:center"><span class="lbl">From signals to segments</span><h2 class="h" style="font-size:clamp(34px,5vw,72px)">Two million checks,<br>one coloured segment</h2><p class="p" style="text-align:center">The hard part was deciding what not to show. Four steps take the raw sky and leave only what changes a decision.</p></div>
+<div class="g4"><div class="step"><span class="n">1</span><div class="it" style="margin:4px 0 0">Collect</div><p class="p" style="font-size:16px">Every day for twelve years: five slow planets against up to fourteen chart points in five aspects, plus the lunar node, eclipses and Jupiter and Saturn passing through the houses. About 500 pairs, checked 4,400 times.</p></div><div class="step"><span class="n">2</span><div class="it" style="margin:4px 0 0">Sort</div><p class="p" style="font-size:16px">Each contact goes to the areas of the point it touches, with the point’s weight and a sign: support, pressure, or a turning point that is neither good nor bad. Strength fades with the orb and grows when the planet stands still.</p></div><div class="step"><span class="n">3</span><div class="it" style="margin:4px 0 0">Decide</div><p class="p" style="font-size:16px">For each day and area the sum becomes one of four states: favourable, important change, tense or hard. Everything under a threshold is treated as a calm day. Periods shorter than five days are dropped, so the lanes don’t flicker.</p></div><div class="step"><span class="n">4</span><div class="it" style="margin:4px 0 0">Name</div><p class="p" style="font-size:16px">Each period gets the words of its strongest cause: not “Saturn trine MC” but “a firm position”. All the causes stay attached to it for the tooltip, so the label is short and the reason is one hover away.</p></div></div>
+<div class="card" style="padding:clamp(20px,3vw,32px);display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+<span class="lbl" style="margin-right:8px">Four states, one colour each</span>
+<span class="chip"><i class="sw" style="background:#22C55E"></i>Favourable: what to plan</span>
+<span class="chip"><i class="sw" style="background:#EAB308"></i>Important change, not necessarily bad</span>
+<span class="chip"><i class="sw" style="background:#F97316"></i>Tense</span>
+<span class="chip"><i class="sw" style="background:#EF4444"></i>Hard</span>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{b4}}" hint-placeholder-val="{{true}}">
+<section style="display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:column;gap:16px;align-items:center;text-align:center"><span class="lbl">One year, one screen</span><h2 class="h" style="font-size:clamp(34px,5vw,72px)">Five time scales<br>on one axis</h2><p class="p" style="text-align:center">Astrology works on very different clocks: an exact transit lasts a day, a progression a year, a life stage three years. Instead of separate pages, each scale got its own layer on the same time axis, from the slowest at the top to single days at the bottom.</p></div>
+<div class="card" style="padding:clamp(16px,2vw,24px)"><img class="shot" src="/_blob/a284816db8159431dd6cc9b528065be9" alt="Year chart with context bands, six lanes, turns, stage and event dots" style="box-shadow:none"></div>
+<div class="card" style="padding:clamp(20px,3vw,40px)">
+<div class="row row4" style="border-top:0;padding-top:0"><span class="lbl">Layer</span><span class="lbl">Source</span><span class="lbl">Time scale</span><span class="lbl">Question</span></div>
+<div class="row row4"><b>Context</b><span>Matrix year, age arcanum, solar return, forecast</span><span style="color:#60A5FA">one year</span><span style="color:#F3F5F9">What is this year about?</span></div><div class="row row4"><b>Six lanes</b><span>Work, money, home, love, study, energy</span><span style="color:#60A5FA">weeks to months</span><span style="color:#F3F5F9">When is it good or hard for this area?</span></div><div class="row row4"><b>Turns</b><span>Progressions and directions</span><span style="color:#60A5FA">six months to a year</span><span style="color:#F3F5F9">What is slowly changing underneath?</span></div><div class="row row4"><b>Stage</b><span>The house of the progressed Moon</span><span style="color:#60A5FA">two to three years</span><span style="color:#F3F5F9">What is my attention circling around?</span></div><div class="row row4"><b>Dots</b><span>Exact transits and eclipses</span><span style="color:#60A5FA">a single day</span><span style="color:#F3F5F9">Which dates should I mark?</span></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:20px"><span class="lbl">What fits into 2026 for the demo chart</span><div class="st5" style="display:grid;gap:24px;grid-template-columns:repeat(5,minmax(0,1fr))"><div><div class="stat">4</div><div class="cap" style="margin-top:10px;font-size:15px">context bands</div></div><div><div class="stat">22</div><div class="cap" style="margin-top:10px;font-size:15px">periods in six lanes</div></div><div><div class="stat">11</div><div class="cap" style="margin-top:10px;font-size:15px">slow turns</div></div><div><div class="stat">26</div><div class="cap" style="margin-top:10px;font-size:15px">dated events</div></div><div><div class="stat">70</div><div class="cap" style="margin-top:10px;font-size:15px">explanations on hover</div></div></div></div>
+</section>
+</sc-if>
+
+<sc-if value="{{b5}}" hint-placeholder-val="{{true}}">
+<section style="display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:column;gap:16px;align-items:center;text-align:center"><span class="lbl">Progressive disclosure</span><h2 class="h" style="font-size:clamp(34px,5vw,72px)">Three depths<br>of reading</h2><p class="p" style="text-align:center">A dense screen stays calm when each element can be read at the depth the person needs right now, and not deeper.</p></div>
+<div class="g3">
+<div class="lv"><span class="k">Glance</span><div class="q">Colour and length</div><p class="p" style="font-size:16px">A long green bar in work and a red one in energy is the whole year in two seconds, before reading a word.</p></div>
+<div class="lv"><span class="k">Label</span><div class="q">Two to four plain words</div><p class="p" style="font-size:16px">“a firm position”, “sudden housing changes”. The label appears only when it fits the segment, so nothing overlaps.</p></div>
+<div class="lv"><span class="k">Hover</span><div class="q">Dates, advice, reason</div><p class="p" style="font-size:16px">Exact dates, what to plan or avoid, and the astrology behind it for those who want to check.</p></div>
+</div>
+<div class="card" style="padding:clamp(16px,2vw,24px)"><img class="shot" src="/_blob/f6c24337a5479425a9e74ef9bac6631a" alt="Tooltip on a work period: dates, what is favourable and the chart reason" style="box-shadow:none"></div>
+<div class="card two" style="padding:clamp(24px,3vw,40px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center">
+<div style="display:flex;flex-direction:column;gap:14px"><span class="lbl">A dictionary instead of jargon</span><h3 class="h" style="font-size:clamp(26px,2.8vw,40px)">About 800 phrases, written by hand</h3><p class="p" style="font-size:16px">For every planet, sign of contact, chart point and area of life there is its own short phrase, in English and Russian, with feminine and masculine forms in Russian. The same Saturn contact reads “a firm position” for work and “a serious relationship” for love.</p></div>
+<div style="display:flex;flex-direction:column;gap:12px">
+<div class="step" style="padding:18px"><span class="sky">In the sky</span><div class="q">Saturn trine MC, Jupiter conjunct MC</div></div>
+<div class="step" style="padding:18px;border-color:rgba(59,130,246,.35)"><span class="sky" style="color:#60A5FA">In Atria</span><div class="q">Work: a firm position. A good time to look for work, go to interviews, ask for a raise.</div></div>
+</div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{b6}}" hint-placeholder-val="{{true}}">
+<section style="display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:column;gap:16px;align-items:center;text-align:center"><span class="lbl">Below the chart</span><h2 class="h" style="font-size:clamp(34px,5vw,72px)">From the broad question<br>to the exact date</h2><p class="p" style="text-align:center">The old page was a 30,000-pixel scroll through every event of seventeen years. Now one year tab drives everything below the chart, and the blocks follow the order in which people actually ask.</p></div>
+<div class="g4"><div><div class="num" style="margin-bottom:10px">01</div><div class="it">What is this year like?</div><p class="p" style="font-size:16px">A summary card with the pluses and minuses of every area, next to the matrix year.</p></div><div><div class="num" style="margin-bottom:10px">02</div><div class="it">When should I act?</div><p class="p" style="font-size:16px">Windows for work, moving and meeting a partner. The strongest window of each kind is starred.</p></div><div><div class="num" style="margin-bottom:10px">03</div><div class="it">Which days?</div><p class="p" style="font-size:16px">The luckiest and the hardest days of the year, each with its reason.</p></div><div><div class="num" style="margin-bottom:10px">04</div><div class="it">What exactly happens?</div><p class="p" style="font-size:16px">The full log, month by month, for those who want every date.</p></div></div>
+<div class="two" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start">
+<figure style="margin:0"><img class="shot" src="/_blob/69fe5df57efd681136abea1807282905" alt="Year tabs, summary card, windows, luckiest and hardest days"></figure>
+<figure style="margin:0"><img class="shot" src="/_blob/d05c6eb11e667c5825a4aa7926695890" alt="Events by month with a reason for each"></figure>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{b7}}" hint-placeholder-val="{{true}}">
+<section style="display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:column;gap:16px;align-items:center;text-align:center"><span class="lbl">The rest of the product</span><h2 class="h" style="font-size:clamp(34px,5vw,72px)">Same rules<br>on every page</h2><p class="p" style="text-align:center">The profile is the entry point: two pictures, the matrix and the birth chart, each opening its reading. The globe answers “where” the way the year answers “when”. Every page keeps the same panel, the same colours and the same plain words.</p></div>
+<div class="g2">
+<figure style="margin:0"><img class="shot" src="/_blob/14a92d18f88e62c22403859b2cec7d24" alt="Profile with the destiny matrix and the birth chart"><figcaption class="cap">Profile: two charts, six readings below</figcaption></figure>
+<figure style="margin:0"><img class="shot" src="/_blob/23464985409ec814d8717dbb6a0ee438" alt="Globe with planet lines and cities"><figcaption class="cap">Globe: where each planet rises, sets or culminates, with the meaning of every line</figcaption></figure>
+<figure style="margin:0"><img class="shot" src="/_blob/291ed2cb402bff8d337fbaf5abb33ec4" alt="Destiny matrix reading"><figcaption class="cap">A reading: short sections, one idea each</figcaption></figure>
+<figure style="margin:0"><img class="shot" src="/_blob/39f1fe2f7cb8923f2bdd02bad2ab8ea3" alt="City and country reading"><figcaption class="cap">City and country: where life goes easier</figcaption></figure>
+</div>
+<div style="display:flex;justify-content:center;gap:clamp(16px,4vw,48px);flex-wrap:wrap">
+<figure style="margin:0;width:clamp(200px,24vw,300px)"><div class="ph"><img src="/_blob/b38d763f71cf97aeb60aa5f960b5dce5" alt="My year on a phone"></div><figcaption class="cap" style="text-align:center">On a phone the panel becomes a row of tabs, the chart keeps all six lanes</figcaption></figure>
+<figure style="margin:0;width:clamp(200px,24vw,300px)"><div class="ph"><img src="/_blob/84a926efeb25fa76ed99f7fe07346d83" alt="Profile on a phone"></div><figcaption class="cap" style="text-align:center">Profile: the two charts stack, the readings follow</figcaption></figure>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{b8}}" hint-placeholder-val="{{true}}">
+<section style="display:flex;flex-direction:column;gap:28px">
+<span class="lbl">How it’s built</span>
+<h2 class="h" style="font-size:clamp(34px,5vw,72px)">Everything is calculated<br>on your device</h2>
+<p class="p">I designed and built Atria with Claude Code. Birth data never leaves the browser: positions come from an astronomy library, the chart is calculated on the spot, and the result can be downloaded as one HTML file that works offline.</p>
+<div class="g4"><div class="card" style="padding:22px"><div class="lbl">Runs in</div><div style="font-size:22px;font-weight:500;letter-spacing:-0.02em;margin-top:8px">the browser</div></div><div class="card" style="padding:22px"><div class="lbl">Server</div><div style="font-size:22px;font-weight:500;letter-spacing:-0.02em;margin-top:8px">none</div></div><div class="card" style="padding:22px"><div class="lbl">Result</div><div style="font-size:22px;font-weight:500;letter-spacing:-0.02em;margin-top:8px">one HTML file</div></div><div class="card" style="padding:22px"><div class="lbl">Languages</div><div style="font-size:22px;font-weight:500;letter-spacing:-0.02em;margin-top:8px">EN and RU</div></div></div>
+<div class="card" style="padding:24px"><div class="lbl" style="margin-bottom:12px">Calculation rules</div><div style="display:flex;flex-wrap:wrap;gap:8px"><span class="chip">Placidus houses</span><span class="chip">Orbs 3° for Jupiter and Saturn, 2° for the outer planets</span><span class="chip">A standing planet counts ×1.3</span><span class="chip">Eclipses within 3° of a chart point</span><span class="chip">Periods under 5 days are dropped</span><span class="chip">Solar returns for the birthplace</span><span class="chip">Progressed Moon for life stages</span></div></div>
+</section>
+<section class="card" style="padding:clamp(28px,4vw,56px);display:flex;flex-direction:column;gap:16px">
+<span class="lbl">Honest note</span>
+<p style="margin:0;font-size:clamp(20px,2vw,26px);line-height:1.45;letter-spacing:-0.01em;max-width:900px">Astrology isn’t proven science. The lanes show how classical rules read a chart, not what will happen, and turning those rules into weights and thresholds is my interpretation. The design problem is real either way: a lot of layered data, and a person who wants a plain answer.</p>
+</section>
+</sc-if>
+
+<sc-if value="{{b9}}" hint-placeholder-val="{{true}}">
+<section style="display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center"><h2 class="h" style="font-size:clamp(30px,4vw,56px)">Try it on your own chart</h2><p class="p" style="text-align:center">Enter a birth date, time and city. Nothing is sent or stored.</p><div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;align-items:center"><a class="big" href="atria-try.html">Build your own chart</a><a class="pill sec" href="https://github.com/siavolkova/Atria" target="_blank" rel="noopener">GitHub</a></div></section>
+<section style="border-top:1px solid rgba(255,255,255,.08);padding-top:48px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap"><div><div class="lbl">Next case</div><a href="Bitlime.dc.html" style="display:block;font-size:clamp(40px,6vw,88px);font-weight:500;letter-spacing:-0.05em;margin-top:8px;text-decoration:none;color:#F3F5F9">Bitlime</a></div><a href="Main.dc.html" class="pill pri">All cases</a></section>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"from":{"editor":null,"default":0},"to":{"editor":null,"default":99},"$preview":{"width":1440,"height":11000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const a = this.props.from ?? 0, z = this.props.to ?? 99;
+    const v = {};
+    for (let i = 0; i < 10; i++) v['b' + i] = i >= a && i <= z;
+    return v;
+  }
+}
+</script>
+</body>
+</html>

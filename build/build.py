@@ -1,6 +1,7 @@
 import json,re,os,shutil,sys
 sys.path.insert(0,'/home/claude/deploy')
 import sber_case
+import atria_case
 sys.path.insert(0,'/home/claude/deploy')
 from expand import page
 P='/home/claude/canvas/project/'
@@ -18,7 +19,7 @@ os.makedirs(OUT+'assets',exist_ok=True)
 used=set()
 def _stitched(src):
     """AtriaCase is split over three editable boards; take each block from the board that shows it."""
-    if src!='AtriaCase.dc.html': return P+src
+    return P+src
     import re as __re
     base=open(P+'AtriaCase.dc.html',encoding='utf-8').read()
     owners={0:'AtriaCase.dc.html',1:'AtriaCase.dc.html',2:'AtriaCase2.dc.html',3:'AtriaCase3.dc.html',4:'AtriaCase3.dc.html'}
@@ -94,3 +95,4 @@ import finalize as _fin; _fin.run(OUT)
 _fin.favicons(OUT)
 sber_case.proto_ru(OUT)
 sber_case.ru_images(OUT)
+atria_case.ru_images(OUT)
