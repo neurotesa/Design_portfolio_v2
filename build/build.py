@@ -104,5 +104,12 @@ _sp.run(['python3', '/home/claude/deploy/skyro_proto.py'], check=True)
 for _f in _g.glob(OUT + '*.html') + _g.glob(OUT + 'ru/*.html'):
     _s = open(_f, encoding='utf-8').read()
     _n = _r.sub(r'(favicon\.ico|favicon-32\.png|favicon-512\.png|apple-touch-icon\.png)(\?v=\d+)?"', r'\1?v=2"', _s)
+    # covers: version by file content, so a re-shot cover is never served from cache
+    def _cv(m):
+        import hashlib
+        try: h = hashlib.md5(open(OUT + 'assets/covers/' + m.group(1), 'rb').read()).hexdigest()[:8]
+        except OSError: return m.group(0)
+        return 'covers/' + m.group(1) + '?v=' + h
+    _n = _r.sub(r'covers/([a-z0-9_-]+\.webp)(\?v=[0-9a-f]+)?', _cv, _n)
     if _n != _s: open(_f, 'w', encoding='utf-8').write(_n)
 shutil.copy(OUT + 'assets/favicon.ico', OUT + 'favicon.ico')
