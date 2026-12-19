@@ -10,7 +10,7 @@
 html,body{margin:0;background:#0A0A0B;color:#F2F2F0}
 body{font-family:'Poppins',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;
  background:radial-gradient(900px 600px at 78% 8%,rgba(93,165,253,.20),transparent 60%),radial-gradient(700px 500px at 6% 92%,rgba(93,165,253,.08),transparent 60%),#0A0A0B no-repeat;min-height:100vh}
-.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px clamp(16px,4vw,48px)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 24px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:22px;letter-spacing:-.02em;color:#5DA5FD;text-decoration:none}
 .brand small{font-weight:500;font-size:13px;color:#8A8A90;letter-spacing:0}
 .seg{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:#141416;border:1px solid #26262A}
@@ -19,7 +19,9 @@ body{font-family:'Poppins',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-seri
 .links{display:flex;gap:8px}
 .links a{color:#F2F2F0;text-decoration:none;font:600 13px 'Poppins',sans-serif;padding:9px 16px;border-radius:999px;background:#141416;border:1px solid #26262A}
 .links a:hover{background:#1B1B1E}
-.wrap{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center;max-width:1320px;margin:0 auto;padding:8px clamp(16px,4vw,48px) 48px;min-height:calc(100vh - 100px);box-sizing:border-box}
+.wrap{display:flex;align-items:center;justify-content:center;gap:64px;padding:8px 24px 48px;min-height:calc(100vh - 100px);box-sizing:border-box}
+.guide{max-width:340px;flex:0 1 340px}
+.stage{flex:none}
 .guide .eb{font-size:13px;font-weight:600;color:#5DA5FD;letter-spacing:.02em}
 .guide h1{font-size:clamp(28px,2.7vw,38px);line-height:1.05;font-weight:700;letter-spacing:-.03em;margin:12px 0 0}
 .guide h1 span{color:#5DA5FD}
@@ -50,7 +52,7 @@ ol.notes p{margin:4px 0 0;font-size:13.5px;line-height:1.5;color:#A6A6AC}
 .calcbox h2 b{color:#5DA5FD}
 .skycalc [data-mk]{position:relative;transition:box-shadow .2s;border-radius:12px}
 .skycalc [data-mk].hl{box-shadow:0 0 0 8px rgba(93,165,253,.14),0 0 0 9px rgba(93,165,253,.7)}
-@media (max-width:1000px){.wrap{grid-template-columns:minmax(0,1fr);min-height:0}.stage{order:2}ol.steps{grid-template-columns:1fr}.top{flex-wrap:wrap}.links{display:none}}
+@media (max-width:1000px){.wrap{flex-direction:column;align-items:stretch;gap:40px;min-height:0}.guide{max-width:none;flex:none}.stage{order:2}ol.steps{grid-template-columns:1fr}.top{flex-wrap:wrap}.links{display:none}}
 @media (max-width:700px){ol.steps{display:none}}
 
 .skyro-stage{--line:#26262A;--faint:#5C5C61;--text:#F2F2F0;--accent:#5DA5FD;
