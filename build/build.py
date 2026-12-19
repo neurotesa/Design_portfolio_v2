@@ -100,6 +100,7 @@ atria_case.ru_images(OUT)
 # ---- favicon: cache-busting version, so browsers drop the old site's icon
 import glob as _g, re as _r, subprocess as _sp
 _sp.run(['python3', '/home/claude/deploy/atria_try.py'], check=True)
+_sp.run(['python3', '/home/claude/deploy/skyro_proto.py'], check=True)
 for _f in _g.glob(OUT + '*.html') + _g.glob(OUT + 'ru/*.html'):
     _s = open(_f, encoding='utf-8').read()
     _n = _r.sub(r'(favicon\.ico|favicon-32\.png|favicon-512\.png|apple-touch-icon\.png)(\?v=\d+)?"', r'\1?v=2"', _s)
