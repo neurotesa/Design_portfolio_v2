@@ -7,7 +7,7 @@ TILES = []
 for n in ['Bitlime', 'Spedia', 'Lenovo', 'Sber', 'Atria', 'UULA', 'Skyro', 'Akiva']:
     h, t = info[n]
     TILES.append({'c': n, 's': f'assets/covers/{n.lower()}.webp', 'href': h, 't': t,
-                  'big': n in ('Bitlime', 'Spedia', 'Lenovo', 'Sber')})
+                  'big': n in ('Bitlime', 'Spedia', 'Lenovo', 'Sber', 'UULA')})
 TILES.append({'c': 'Motion', 's': 'assets/covers/motion.webp', 'href': None, 't': 'Showreel · 7 years',
               'big': False, 'v': 'https://player.vimeo.com/video/986483979?h=e9f316cb5d&autoplay=1'})
 
