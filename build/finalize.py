@@ -77,8 +77,6 @@ def merged():
     d = dict(ru_dict.NAV)
     d.update(json.load(open('/home/claude/ru/sber_ru.json')))
     for p, vals in ru_dict.PAGES.items():
-        if p == 'atria':
-            continue
         for en, ru in zip(src[p], vals):
             if ru is not None:
                 d[en] = ru
