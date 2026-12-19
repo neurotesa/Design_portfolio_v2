@@ -131,6 +131,20 @@ ol.notes p{{margin:4px 0 0;font-size:13.5px;line-height:1.5;color:#A6A6AC}}
 @media (max-width:700px){{ol.steps{{display:none}}.skycalc [data-mk]::before{{left:auto;right:-10px;top:-10px;transform:none}}}}
 {f_css}
 {c_css}
+
+/* calculator: built for the landing, so it gets the full desktop width */
+.wrap.calc{{grid-template-columns:minmax(0,1fr);max-width:1160px;align-items:start;align-content:start;gap:36px}}
+.wrap.calc #gCalc{{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 56px;align-items:end}}
+.wrap.calc #gCalc .eb{{grid-column:1/-1}}
+.wrap.calc #gCalc h1{{margin:0}}
+.wrap.calc #gCalc .lead{{margin:0}}
+.wrap.calc .calcbox{{max-width:none}}
+.wrap.calc .skycalc-grid{{max-width:none;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px}}
+.wrap.calc ol.notes{{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0}}
+.wrap.calc ol.notes li{{flex-direction:column;gap:10px;background:#141416;border:1px solid #26262A;padding:16px}}
+.wrap.calc ol.notes li.on{{border-color:rgba(93,165,253,.6)}}
+@media (max-width:1000px){{.wrap.calc #gCalc{{grid-template-columns:minmax(0,1fr)}}.wrap.calc ol.notes{{grid-template-columns:repeat(2,minmax(0,1fr))}}.wrap.calc .skycalc-grid{{grid-template-columns:minmax(0,1fr)}}}}
+@media (max-width:600px){{.wrap.calc ol.notes{{grid-template-columns:minmax(0,1fr)}}}}
 </style></head>
 <body>
 <header class="top">
@@ -155,10 +169,10 @@ ol.notes p{{margin:4px 0 0;font-size:13.5px;line-height:1.5;color:#A6A6AC}}
     <div class="eb">SkyroCredit landing · web</div>
     <h1>The price first,<br><span>the form after</span></h1>
     <p class="lead">SkyroCredit is an unfamiliar product: a credit line paid by QR, not a card or a loan. The calculator lets people try it before they apply. Move the slider and switch the payment type.</p>
-    <ol class="notes" id="gNotes">{calc_html}</ol>
   </section>
   <div class="stage" id="sForm"><div class="skyro-stage">{f_body}</div></div>
-  <div class="stage" id="sCalc" hidden><div class="calcbox"><h2>How much do you <b>need?</b></h2><div class="skycalc">{c_grid}</div></div></div>
+  <div class="stage" id="sCalc" hidden><div class="calcbox"><div class="skycalc">{c_grid}</div></div></div>
+  <ol class="notes" id="gNotes" hidden>{calc_html}</ol>
 </main>
 <script>{f_js}</script>
 <script>{c_js}</script>
@@ -180,7 +194,7 @@ ol.notes p{{margin:4px 0 0;font-size:13.5px;line-height:1.5;color:#A6A6AC}}
   function show(which){{
     const calc=which==='calc';
     $('tabForm').setAttribute('aria-selected',!calc); $('tabCalc').setAttribute('aria-selected',calc);
-    $('gForm').hidden=calc; $('sForm').hidden=calc; $('gCalc').hidden=!calc; $('sCalc').hidden=!calc;
+    $('gForm').hidden=calc; $('sForm').hidden=calc; $('gCalc').hidden=!calc; $('sCalc').hidden=!calc; $('gNotes').hidden=!calc; document.querySelector('.wrap').classList.toggle('calc',calc);
     history.replaceState(null,'',calc?'#calculator':'#form');
   }}
   $('tabForm').addEventListener('click',()=>show('form')); $('tabCalc').addEventListener('click',()=>show('calc'));

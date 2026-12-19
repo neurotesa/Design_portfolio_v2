@@ -169,6 +169,20 @@ ol.notes p{margin:4px 0 0;font-size:13.5px;line-height:1.5;color:#A6A6AC}
 .skycalc .btn:active{transform:scale(.99);}
 .skycalc .safe{text-align:center;font-size:13px;color:var(--gray);margin:14px 0 0;}
 @media (max-width:700px){.skycalc-grid{max-width:420px;}}
+
+/* calculator: built for the landing, so it gets the full desktop width */
+.wrap.calc{grid-template-columns:minmax(0,1fr);max-width:1160px;align-items:start;align-content:start;gap:36px}
+.wrap.calc #gCalc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 56px;align-items:end}
+.wrap.calc #gCalc .eb{grid-column:1/-1}
+.wrap.calc #gCalc h1{margin:0}
+.wrap.calc #gCalc .lead{margin:0}
+.wrap.calc .calcbox{max-width:none}
+.wrap.calc .skycalc-grid{max-width:none;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px}
+.wrap.calc ol.notes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0}
+.wrap.calc ol.notes li{flex-direction:column;gap:10px;background:#141416;border:1px solid #26262A;padding:16px}
+.wrap.calc ol.notes li.on{border-color:rgba(93,165,253,.6)}
+@media (max-width:1000px){.wrap.calc #gCalc{grid-template-columns:minmax(0,1fr)}.wrap.calc ol.notes{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap.calc .skycalc-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.wrap.calc ol.notes{grid-template-columns:minmax(0,1fr)}}
 </style></head>
 <body>
 <header class="top">
@@ -193,7 +207,6 @@ ol.notes p{margin:4px 0 0;font-size:13.5px;line-height:1.5;color:#A6A6AC}
     <div class="eb">SkyroCredit landing · web</div>
     <h1>The price first,<br><span>the form after</span></h1>
     <p class="lead">SkyroCredit is an unfamiliar product: a credit line paid by QR, not a card or a loan. The calculator lets people try it before they apply. Move the slider and switch the payment type.</p>
-    <ol class="notes" id="gNotes"><li data-mk="1"><span class="n">1</span><div><b>Amount you can feel</b><p>A slider instead of an input: people try amounts and watch the payment change, which explains an unfamiliar credit line faster than text.</p></div></li><li data-mk="2"><span class="n">2</span><div><b>Two ways to pay</b><p>Pay in 45 days at 0% or split into installments. One toggle, and the months appear only when they matter.</p></div></li><li data-mk="3"><span class="n">3</span><div><b>The whole price, live</b><p>Payment, due date, interest and cashback update with every move. The 1% cashback is green: the reason to try it.</p></div></li><li data-mk="4"><span class="n">4</span><div><b>One field to start</b><p>The application starts with a phone number. Everything else is asked later, after the code.</p></div></li><li data-mk="5"><span class="n">5</span><div><b>No hidden fees, next to the button</b><p>The fear of a catch is strongest at the moment of applying, so the promise sits right under the button.</p></div></li></ol>
   </section>
   <div class="stage" id="sForm"><div class="skyro-stage">
   <div class="sk-phone">
@@ -220,7 +233,7 @@ ol.notes p{margin:4px 0 0;font-size:13.5px;line-height:1.5;color:#A6A6AC}
   </div>
   <p class="sk-hint" id="skHint">Choose an option on the screen, then tap “Let’s go!”</p>
 </div></div>
-  <div class="stage" id="sCalc" hidden><div class="calcbox"><h2>How much do you <b>need?</b></h2><div class="skycalc"><div class="skycalc-grid">
+  <div class="stage" id="sCalc" hidden><div class="calcbox"><div class="skycalc"><div class="skycalc-grid">
 
     <!-- calculator -->
     <div class="card">
@@ -268,6 +281,7 @@ ol.notes p{margin:4px 0 0;font-size:13.5px;line-height:1.5;color:#A6A6AC}
     </div>
 
   </div></div></div></div>
+  <ol class="notes" id="gNotes" hidden><li data-mk="1"><span class="n">1</span><div><b>Amount you can feel</b><p>A slider instead of an input: people try amounts and watch the payment change, which explains an unfamiliar credit line faster than text.</p></div></li><li data-mk="2"><span class="n">2</span><div><b>Two ways to pay</b><p>Pay in 45 days at 0% or split into installments. One toggle, and the months appear only when they matter.</p></div></li><li data-mk="3"><span class="n">3</span><div><b>The whole price, live</b><p>Payment, due date, interest and cashback update with every move. The 1% cashback is green: the reason to try it.</p></div></li><li data-mk="4"><span class="n">4</span><div><b>One field to start</b><p>The application starts with a phone number. Everything else is asked later, after the code.</p></div></li><li data-mk="5"><span class="n">5</span><div><b>No hidden fees, next to the button</b><p>The fear of a catch is strongest at the moment of applying, so the promise sits right under the button.</p></div></li></ol>
 </main>
 <script>
 const FULL={
@@ -455,7 +469,7 @@ render('next');
   function show(which){
     const calc=which==='calc';
     $('tabForm').setAttribute('aria-selected',!calc); $('tabCalc').setAttribute('aria-selected',calc);
-    $('gForm').hidden=calc; $('sForm').hidden=calc; $('gCalc').hidden=!calc; $('sCalc').hidden=!calc;
+    $('gForm').hidden=calc; $('sForm').hidden=calc; $('gCalc').hidden=!calc; $('sCalc').hidden=!calc; $('gNotes').hidden=!calc; document.querySelector('.wrap').classList.toggle('calc',calc);
     history.replaceState(null,'',calc?'#calculator':'#form');
   }
   $('tabForm').addEventListener('click',()=>show('form')); $('tabCalc').addEventListener('click',()=>show('calc'));
