@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Atria — My year · 2027</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#EEEAFF}
+a{color:#3B2E7A}a:hover{color:#5B4FD1}
+.card{background:#fff;border-radius:28px}
+.k{font-size:13px;color:#7A6CC0;display:flex;align-items:center;gap:8px}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
+.nav{display:flex;align-items:center;gap:14px;height:44px;padding:0 18px;border-radius:14px;font-size:15px;color:#4B3F8A;text-decoration:none}
+.trow{display:grid;gap:16px;align-items:start;padding:14px 0;border-top:1px solid #EEEAFB;font-size:14px;line-height:1.45}
+.trow.th{border-top:none;padding:6px 0;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#9C92CC}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}
+.mtop{display:none}
+.row{display:grid;grid-template-columns:120px minmax(0,1fr) 220px 130px;gap:16px;align-items:center;padding:16px 0;border-top:1px solid #EEEAFB}
+@media (max-width:900px){.row{grid-template-columns:90px minmax(0,1fr)!important}.row>:nth-child(3),.row>:nth-child(4){display:none}}
+@media (max-width:900px){.side{display:none!important}.mtop{display:flex!important}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))!important}.tiles>div{border-left:none!important;padding-left:0!important}.g2,.g3{grid-template-columns:minmax(0,1fr)!important}.top{flex-direction:column;align-items:flex-start!important}.trow{grid-template-columns:minmax(0,1fr)!important;gap:4px!important}.trow.th{display:none!important}.frame{border-width:4px!important;border-radius:32px!important}}
+</style>
+</helmet>
+<div style="font-family:'Manrope',sans-serif;color:#3B2E7A;background:#EEEAFF;padding:clamp(10px,2vw,24px);box-sizing:border-box">
+<div class="frame" style="display:flex;gap:28px;background:#F6F4FF;border:6px solid #3B2E7A;border-radius:40px;padding:clamp(14px,2vw,28px);box-sizing:border-box;min-height:1602px">
+<aside class="side" style="width:236px;flex:none;display:flex;flex-direction:column;gap:4px">
+<div style="display:flex;align-items:center;gap:8px;font-size:24px;font-weight:700;letter-spacing:-0.02em;padding:6px 18px 20px"><span style="color:#7A63E8">✳</span>atria</div>
+<a href="AtriaProfile.dc.html" class="nav" style=""><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"></path></svg><span>Profile</span></a>
+<a href="AtriaApp.dc.html" class="nav" style="background:#3B2E7A;color:#fff"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-6 4 4 8-9"></path></svg><span>My year</span></a>
+<a href="AtriaGlobe.dc.html" class="nav" style=""><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"></path></svg><span>Globe</span></a>
+<a href="AtriaCompat.dc.html" class="nav" style=""><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="12" r="5"></circle><circle cx="15" cy="12" r="5"></circle></svg><span>Compatibility</span></a>
+<div style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#9C92CC;padding:14px 18px 4px">Your chart</div>
+<a href="AtriaMatrix.dc.html" class="nav" style=""><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="1"></rect><path d="M12 2l10 10-10 10L2 12z"></path></svg><span>Destiny matrix</span></a>
+<a href="AtriaNatal.dc.html" class="nav" style=""><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle><path d="M12 3v5M12 16v5M3 12h5M16 12h5"></path></svg><span>Natal chart</span></a>
+<a href="AtriaWork.dc.html" class="nav" style=""><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M9 7V5h6v2"></path></svg><span>Work</span></a>
+<a href="AtriaPartner.dc.html" class="nav" style=""><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"></path></svg><span>Partner</span></a>
+<a href="AtriaPlaces.dc.html" class="nav" style=""><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-6.5-6-11a6 6 0 0 1 12 0c0 4.5-6 11-6 11z"></path><circle cx="12" cy="10" r="2"></circle></svg><span>Places</span></a>
+<a href="AtriaVedic.dc.html" class="nav" style=""><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.5 6 6.5.5-5 4 1.5 6.5L12 17l-5.5 3 1.5-6.5-5-4 6.5-.5z"></path></svg><span>Soul planet</span></a>
+<div style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#9C92CC;padding:14px 18px 4px">Long view</div>
+<a href="AtriaTen.dc.html" class="nav" style=""><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg><span>10 years</span></a>
+<div class="card" style="margin-top:auto;padding:18px;border-radius:22px"><div style="display:flex;align-items:center;gap:10px;font-weight:600"><span style="width:28px;height:28px;border-radius:8px;background:#7A63E8;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px">✳</span>Birth chart</div><div style="font-size:13px;color:#7A6CC0;margin-top:8px;line-height:1.5">Apr 6, 1992 · 00:28<br>Lisbon</div></div>
+</aside>
+<main style="flex:1;min-width:0;display:flex;flex-direction:column;gap:20px">
+<div class="mtop" style="justify-content:space-between;align-items:center"><span style="font-weight:700;font-size:20px"><span style="color:#7A63E8">✳</span> atria</span><button aria-label="Menu" style="width:40px;height:40px;border-radius:50%;border:none;background:#fff;display:flex;align-items:center;justify-content:center"><svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M0 1h16M0 6h16M0 11h16" stroke="#3B2E7A" stroke-width="1.8"></path></svg></button></div>
+<div class="top" style="display:flex;justify-content:space-between;align-items:center;gap:16px">
+<div><h1 style="margin:0;font-size:clamp(28px,2.6vw,38px);font-weight:700;letter-spacing:-0.03em">My year · 2027</h1><p style="margin:6px 0 0;color:#7A6CC0;font-size:15px;max-width:640px;line-height:1.5">Transits, windows and key dates — read from one birth chart.</p></div>
+<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span style="display:inline-flex;align-items:center;gap:14px;height:46px;padding:0 18px;border-radius:999px;background:#fff;font-weight:600"><span aria-hidden="true">‹</span>2027<span aria-hidden="true">›</span></span></div>
+</div>
+<div class="card tiles" style="padding:24px 28px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px">
+<div><div class="k"><span class="dot" style="background:#7A63E8"></span>Now</div><div style="font-size:26px;font-weight:700;letter-spacing:-0.02em;margin-top:8px">Quiet winter</div><div style="font-size:13px;color:#7A6CC0;margin-top:6px">Planet stations, no angle hits</div></div>
+<div style="border-left:1px solid #EEEAFB;padding-left:24px"><div class="k"><span class="dot" style="background:#8FA8FF"></span>Next window</div><div style="font-size:26px;font-weight:700;letter-spacing:-0.02em;margin-top:8px">Oct 6–22</div><div style="font-size:13px;color:#7A6CC0;margin-top:6px">Career · Jupiter on MC</div></div>
+<div style="border-left:1px solid #EEEAFB;padding-left:24px"><div class="k"><span class="dot" style="background:#F2A65A"></span>Lucky days</div><div style="font-size:26px;font-weight:700;letter-spacing:-0.02em;margin-top:8px">2</div><div style="font-size:13px;color:#7A6CC0;margin-top:6px">Aug 21 · Oct 12</div></div>
+<div style="border-left:1px solid #EEEAFB;padding-left:24px"><div class="k"><span class="dot" style="background:#FF7AB8"></span>Hardest day</div><div style="font-size:26px;font-weight:700;letter-spacing:-0.02em;margin-top:8px">Mar 27</div><div style="font-size:13px;color:#7A6CC0;margin-top:6px">Saturn on the Sun</div></div>
+</div>
+<div class="card" style="padding:24px 28px;display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h2 style="margin:0;font-size:20px;font-weight:700">2027 at a glance</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><span class="chip" style="background:#3B2E7A;color:#fff;height:34px;padding:0 14px">All</span><span class="chip" style="border:1px solid #E3DDF8;height:34px;padding:0 14px;font-weight:500"><span class="dot" style="background:#7A63E8;margin-right:8px"></span>Pressure</span><span class="chip" style="border:1px solid #E3DDF8;height:34px;padding:0 14px;font-weight:500"><span class="dot" style="background:#F2A65A;margin-right:8px"></span>Luck</span><span class="chip" style="border:1px solid #E3DDF8;height:34px;padding:0 14px;font-weight:500"><span class="dot" style="background:#FF7AB8;margin-right:8px"></span>Change</span><span class="chip" style="border:1px solid #E3DDF8;height:34px;padding:0 14px;font-weight:500"><span class="dot" style="background:#8FA8FF;margin-right:8px"></span>Windows</span></div></div>
+<div style="overflow-x:auto;margin:0 -6px"><img src="/_blob/8a27516e2c81947ba67c3216763375b8" alt="2027 in detail: matrix year and age stripes, career and home windows, pressure, luck and change curves, and every transit labelled under the chart" style="width:100%;min-width:760px;display:block"></div></div>
+<div class="card" style="padding:24px 28px">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><h2 style="margin:0;font-size:20px;font-weight:700">Key dates</h2><span style="font-size:13px;color:#7A6CC0">2027 · 6 of 20</span></div>
+<div class="row" style="border-top:none;padding:8px 0;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#9C92CC"><span>Date</span><span>Transit</span><span>Area of life</span><span style="text-align:right">Type</span></div>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="6"><div class="row"><span style="font-weight:600">{{r.d}}</span><span style="font-weight:600">{{r.t}}</span><span style="font-size:13px;color:#7A6CC0">{{r.a}}</span><span style="text-align:right"><span class="chip" style="background:{{r.bg}};color:{{r.fg}}">{{r.k}}</span></span></div></sc-for>
+</div>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1650}}'>
+class Component extends DCLogic {
+  renderVals() { const T = { p: ['#E4E0FA','#4C3FB0','Pressure'], l: ['#FDE8D3','#9A5B14','Luck'], c: ['#FFE0EE','#A3306B','Change'], m: ['#F3E6C8','#7A5A12','Matrix'], w: ['#E0E4FB','#3A47B0','Window'] };
+    const R = (d, t, a, k) => ({ d, t, a, k: T[k][2], bg: T[k][0], fg: T[k][1] });
+    return { rows: [
+      R('Feb 6', 'Solar eclipse on Saturn', 'Duties and foundations', 'c'),
+      R('Mar 27', 'Saturn on the Sun', 'Confidence, yourself', 'p'),
+      R('Apr 6', 'Matrix year 21 · The World', 'Travel, a turning point', 'm'),
+      R('Aug 21', 'Jupiter return', 'New 12-year growth cycle', 'l'),
+      R('Oct 6–22', 'Jupiter on MC', 'Career and status', 'w'),
+      R('Dec 16', 'Neptune square the Node, stationing', 'Life direction', 'p')
+    ] }; }
+}
+</script>
+</body>
+</html>

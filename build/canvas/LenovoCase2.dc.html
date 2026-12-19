@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lenovo case — part 2</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#07080C}
+</style>
+</helmet>
+<div style="width:1440px;background:#07080C">
+<dc-import name="LenovoCase" from="{{a}}" to="{{z}}" next="{{n}}" hint-size="1440px,3800px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3800}}'>
+class Component extends DCLogic {
+  renderVals() { return { a: 3, z: 3, n: 'LenovoCase3.dc.html' }; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hero B and C on mobile</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800;900&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F2F1EC}
+a{color:#111}a:hover{color:#555}
+.d{font-family:'Archivo',sans-serif;font-weight:900;letter-spacing:-0.045em;line-height:0.88;text-transform:uppercase;margin:0}
+.m{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.04em;text-transform:uppercase}
+.ph{width:390px;height:960px;box-sizing:border-box;padding:16px;background:#F2F1EC;display:flex;flex-direction:column;gap:12px;overflow:hidden}
+.bar{display:flex;justify-content:space-between;align-items:center;height:44px}
+.bg{width:40px;height:40px;border-radius:50%;border:1px solid #111;background:transparent;display:flex;align-items:center;justify-content:center}
+.cta{display:flex;align-items:center;justify-content:center;height:52px;border-radius:999px;text-decoration:none;font:600 16px 'Archivo',sans-serif}
+.obj{border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0%,#d9d9d9 38%,#8a8a8a 100%);box-shadow:0 30px 60px rgba(0,0,0,0.3);display:flex;align-items:center;justify-content:center;text-align:center;margin:0 auto}
+.n{font-weight:800;font-size:36px;letter-spacing:-0.03em;line-height:1}
+</style>
+</helmet>
+<div style="width:860px;display:flex;gap:80px;font-family:'Archivo',sans-serif;color:#111">
+
+<div style="display:flex;flex-direction:column;gap:14px">
+<div style="font-size:22px;font-weight:800">B · Ink — mobile</div>
+<div class="ph" style="background:#0E0F14">
+<div class="bar"><span style="font-weight:800;font-size:16px;color:#F2F1EC">Anastasia Volkova</span><button class="bg" aria-label="Menu" style="border-color:#F2F1EC"><svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M0 1h16M0 6h16M0 11h16" stroke="#F2F1EC" stroke-width="1.6"></path></svg></button></div>
+<section style="flex:1;display:flex;flex-direction:column;gap:22px;color:#F2F1EC;padding:20px 4px 8px">
+<span class="m" style="color:#9A9AA5">(01) Portfolio 2026</span>
+<h1 class="d" style="font-size:56px">Product<br>designer</h1>
+<div class="obj" style="width:210px;height:210px"><span class="m" style="color:#333;max-width:60%">[3D object]</span></div>
+<h2 class="d" style="font-size:56px;color:#C8F04B">Who ships<br>code</h2>
+<p style="margin:0;font-size:17px;line-height:1.4;color:#B9B9C2">Fintech and edtech products — designed in Figma, built in React.</p>
+<div style="display:flex;gap:32px"><div><div class="n">8+</div><div style="font-size:13px;color:#B9B9C2">years in product &amp; motion</div></div><div><div class="n">4</div><div style="font-size:13px;color:#B9B9C2">projects in code</div></div></div>
+<a href="#" class="cta" style="background:#C8F04B;color:#111;margin-top:auto">See cases →</a>
+</section>
+</div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:14px">
+<div style="font-size:22px;font-weight:800">C · Editorial split — mobile</div>
+<div class="ph">
+<div class="bar"><span style="font-weight:800;font-size:16px">Anastasia Volkova</span><button class="bg" aria-label="Menu"><svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M0 1h16M0 6h16M0 11h16" stroke="#111" stroke-width="1.6"></path></svg></button></div>
+<section style="flex:1;border:1px solid #111;border-radius:22px;padding:20px 16px 16px;display:flex;flex-direction:column;gap:18px">
+<span class="m">(01) Portfolio 2026</span>
+<h1 class="d" style="font-size:60px">Product<br>designer</h1>
+<div style="height:230px;border-radius:16px;background:#2B3BFF;display:flex;align-items:center;justify-content:center"><div class="obj" style="width:170px;height:170px"><span class="m" style="color:#333;max-width:60%">[3D object]</span></div></div>
+<h2 class="d" style="font-size:60px;-webkit-text-stroke:1.5px #111;color:transparent">&amp; Design<br>engineer</h2>
+<p style="margin:0;font-size:17px;line-height:1.4">Fintech and edtech products — designed in Figma, built in React.</p>
+<div style="display:flex;gap:32px"><div><div class="n">8+</div><div style="font-size:13px;color:#555">years</div></div><div><div class="n">4</div><div style="font-size:13px;color:#555">in code</div></div></div>
+<a href="#" class="cta" style="background:#111;color:#C8F04B;margin-top:auto">See cases →</a>
+</section>
+</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":860,"height":1010}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

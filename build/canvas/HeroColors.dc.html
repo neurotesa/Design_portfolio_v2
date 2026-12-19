@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hero color options</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#F2F1EC}
+a{color:#111}a:hover{color:#555}
+</style>
+</helmet>
+<div style="width:2960px;box-sizing:border-box;padding:0;background:#F2F1EC;font-family:'Archivo',sans-serif;color:#111;display:grid;grid-template-columns:repeat(2,1440px);gap:80px">
+<sc-for list="{{opts}}" as="o" hint-placeholder-count="4">
+<div style="display:flex;flex-direction:column;gap:16px">
+<div style="font-size:28px;font-weight:800;letter-spacing:-0.02em">{{o.name}} <span style="font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:400;color:#555">{{o.c}}</span></div>
+<div style="width:1440px;height:960px;overflow:hidden;border-radius:12px">
+<dc-import name="Main" hero-bg="{{o.c}}" hint-size="1440px,960px"></dc-import>
+</div>
+</div>
+</sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2960,"height":2180}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { opts: [
+      { name:'Cobalt', c:'#2B3BFF' },
+      { name:'Butter', c:'#F4E285' },
+      { name:'Tomato', c:'#FF5A36' },
+      { name:'Lilac', c:'#C8B6FF' }
+    ] };
+  }
+}
+</script>
+</body>
+</html>

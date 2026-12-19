@@ -1,0 +1,402 @@
+{
+ "v": 3,
+ "attachments": {},
+ "boards": {
+  "AkivaCase.dc.html": {
+   "expand": "fill",
+   "h": 6740,
+   "title": "Кейс Akiva · 1",
+   "w": 1440,
+   "x": 12330,
+   "y": 0
+  },
+  "AkivaCase2.dc.html": {
+   "h": 1970,
+   "title": "Кейс Akiva · 2",
+   "w": 1440,
+   "x": 12330,
+   "y": 6860
+  },
+  "AkivaCaseMobile.dc.html": {
+   "h": 5620,
+   "title": "Кейс Akiva мобильная · 1",
+   "w": 390,
+   "x": 13890,
+   "y": 0
+  },
+  "AkivaCaseMobile2.dc.html": {
+   "h": 2390,
+   "title": "Кейс Akiva мобильная · 2",
+   "w": 390,
+   "x": 13890,
+   "y": 5740
+  },
+  "AtriaCase.dc.html": {
+   "expand": "fill",
+   "h": 13200,
+   "title": "Кейс Atria",
+   "w": 1440,
+   "x": 4183,
+   "y": 0
+  },
+  "AtriaCaseMobile.dc.html": {
+   "h": 16300,
+   "title": "Кейс Atria мобильная",
+   "w": 390,
+   "x": 5703,
+   "y": 0
+  },
+  "Bitlime.dc.html": {
+   "h": 1020,
+   "title": "Кейс Bitlime · первый экран",
+   "w": 1440,
+   "x": 1980,
+   "y": 0
+  },
+  "Bitlime1b.dc.html": {
+   "h": 4200,
+   "title": "Кейс Bitlime · 1",
+   "w": 1440,
+   "x": 1980,
+   "y": 1330
+  },
+  "Bitlime2.dc.html": {
+   "h": 6480,
+   "title": "Кейс Bitlime · 2",
+   "w": 1440,
+   "x": 1980,
+   "y": 5650
+  },
+  "Bitlime3.dc.html": {
+   "h": 4720,
+   "title": "Кейс Bitlime · 3",
+   "w": 1440,
+   "x": 1980,
+   "y": 12250
+  },
+  "Bitlime4.dc.html": {
+   "h": 3930,
+   "title": "Кейс Bitlime · 4",
+   "w": 1440,
+   "x": 1980,
+   "y": 17090
+  },
+  "BitlimeMobile.dc.html": {
+   "h": 5190,
+   "title": "Bitlime мобильная · 1",
+   "w": 390,
+   "x": 3500,
+   "y": 0
+  },
+  "BitlimeMobile2.dc.html": {
+   "h": 7130,
+   "title": "Bitlime мобильная · 2",
+   "w": 390,
+   "x": 3500,
+   "y": 5310
+  },
+  "BitlimeMobile3.dc.html": {
+   "h": 6380,
+   "title": "Bitlime мобильная · 3",
+   "w": 390,
+   "x": 3500,
+   "y": 12560
+  },
+  "BitlimeMobile4.dc.html": {
+   "h": 7150,
+   "title": "Bitlime мобильная · 4",
+   "w": 390,
+   "x": 3500,
+   "y": 19060
+  },
+  "BitlimeMobile5.dc.html": {
+   "h": 4710,
+   "title": "Bitlime мобильная · 5",
+   "w": 390,
+   "x": 3500,
+   "y": 26330
+  },
+  "Covers.dc.html": {
+   "h": 2230,
+   "title": "Обложки кейсов",
+   "w": 2624,
+   "x": 14360,
+   "y": 0
+  },
+  "LenovoCase.dc.html": {
+   "expand": "fill",
+   "h": 5340,
+   "title": "Кейс Lenovo · 1",
+   "w": 1440,
+   "x": 6213,
+   "y": 0
+  },
+  "LenovoCase2.dc.html": {
+   "h": 3600,
+   "title": "Кейс Lenovo · 2",
+   "w": 1440,
+   "x": 6213,
+   "y": 5460
+  },
+  "LenovoCase3.dc.html": {
+   "h": 7650,
+   "title": "Кейс Lenovo · 3",
+   "w": 1440,
+   "x": 6213,
+   "y": 9180
+  },
+  "LenovoCaseMobile.dc.html": {
+   "h": 6830,
+   "title": "Кейс Lenovo мобильная · 1",
+   "w": 390,
+   "x": 7773,
+   "y": 0
+  },
+  "LenovoCaseMobile2.dc.html": {
+   "h": 7130,
+   "title": "Кейс Lenovo мобильная · 2",
+   "w": 390,
+   "x": 7773,
+   "y": 6950
+  },
+  "LenovoCaseMobile3.dc.html": {
+   "h": 2430,
+   "title": "Кейс Lenovo мобильная · 3",
+   "w": 390,
+   "x": 7773,
+   "y": 14200
+  },
+  "LiveCompat.dc.html": {
+   "h": 900,
+   "title": "Atria live · Совместимость",
+   "w": 1440,
+   "x": 10300,
+   "y": 9312
+  },
+  "LiveGlobe.dc.html": {
+   "h": 1033,
+   "title": "Atria live · Глобус",
+   "w": 1440,
+   "x": 10300,
+   "y": 32041
+  },
+  "LiveGlobeMobile.dc.html": {
+   "h": 1643,
+   "title": "Atria live · Глобус (мобильная)",
+   "w": 390,
+   "x": 11820,
+   "y": 32041
+  },
+  "LiveMatrix.dc.html": {
+   "h": 4893,
+   "title": "Atria live · Матрица судьбы",
+   "w": 1440,
+   "x": 10300,
+   "y": 10372
+  },
+  "LiveNatal.dc.html": {
+   "h": 6919,
+   "title": "Atria live · Натальная карта",
+   "w": 1440,
+   "x": 10300,
+   "y": 15425
+  },
+  "LiveOnboarding.dc.html": {
+   "h": 1448,
+   "title": "Atria live · Первый вход",
+   "w": 1440,
+   "x": 10300,
+   "y": 0
+  },
+  "LiveOnboardingMobile.dc.html": {
+   "h": 1139,
+   "title": "Atria live · Первый вход (мобильная)",
+   "w": 390,
+   "x": 11820,
+   "y": 0
+  },
+  "LivePartner.dc.html": {
+   "h": 1833,
+   "title": "Atria live · Партнёр",
+   "w": 1440,
+   "x": 10300,
+   "y": 26200
+  },
+  "LivePlaces.dc.html": {
+   "h": 2208,
+   "title": "Atria live · Город и страна",
+   "w": 1440,
+   "x": 10300,
+   "y": 28193
+  },
+  "LiveProfile.dc.html": {
+   "h": 1263,
+   "title": "Atria live · Профиль",
+   "w": 1440,
+   "x": 10300,
+   "y": 6870
+  },
+  "LiveProfileMobile.dc.html": {
+   "h": 2282,
+   "title": "Atria live · Профиль (мобильная)",
+   "w": 390,
+   "x": 11820,
+   "y": 6870
+  },
+  "LiveVedic.dc.html": {
+   "h": 1320,
+   "title": "Atria live · Атмакарака",
+   "w": 1440,
+   "x": 10300,
+   "y": 30561
+  },
+  "LiveWork.dc.html": {
+   "h": 3536,
+   "title": "Atria live · Работа",
+   "w": 1440,
+   "x": 10300,
+   "y": 22504
+  },
+  "LiveYear.dc.html": {
+   "h": 3125,
+   "title": "Atria live · Мой год",
+   "w": 1440,
+   "x": 10300,
+   "y": 1608
+  },
+  "LiveYearMobile.dc.html": {
+   "h": 5102,
+   "title": "Atria live · Мой год (мобильная)",
+   "w": 390,
+   "x": 11820,
+   "y": 1608
+  },
+  "Main.dc.html": {
+   "expand": "fill",
+   "h": 4760,
+   "title": "Главная + сетка кейсов",
+   "w": 1440,
+   "x": 0,
+   "y": 0
+  },
+  "MainBento.dc.html": {
+   "expand": "fill",
+   "h": 4840,
+   "title": "Главная — вариант с плиткой кейсов",
+   "w": 1440,
+   "x": 0,
+   "y": 4880
+  },
+  "MainMobile.dc.html": {
+   "h": 7720,
+   "title": "Главная — мобильная",
+   "w": 390,
+   "x": 1520,
+   "y": 0
+  },
+  "SberCase.dc.html": {
+   "expand": "fill",
+   "h": 8000,
+   "title": "Кейс Сбер (мобильный)",
+   "w": 1440,
+   "x": 17104,
+   "y": 0
+  },
+  "UulaCase.dc.html": {
+   "expand": "fill",
+   "h": 4720,
+   "title": "Кейс UULA · 1",
+   "w": 1440,
+   "x": 8283,
+   "y": 0
+  },
+  "UulaCase2.dc.html": {
+   "h": 7090,
+   "title": "Кейс UULA · 2",
+   "w": 1440,
+   "x": 8283,
+   "y": 4840
+  },
+  "UulaCaseMobile.dc.html": {
+   "h": 5270,
+   "title": "Кейс UULA мобильная · 1",
+   "w": 390,
+   "x": 9843,
+   "y": 0
+  },
+  "UulaCaseMobile2.dc.html": {
+   "h": 6770,
+   "title": "Кейс UULA мобильная · 2",
+   "w": 390,
+   "x": 9843,
+   "y": 5390
+  },
+  "UulaCaseMobile3.dc.html": {
+   "h": 2860,
+   "title": "Кейс UULA мобильная · 3",
+   "w": 390,
+   "x": 9843,
+   "y": 12280
+  }
+ },
+ "createdOnFiles": {
+  "at": "2026-12-07T16:10:00Z",
+  "v": 1
+ },
+ "designSystems": [],
+ "launch": {
+  "view": "canvas"
+ },
+ "notes": {},
+ "order": [
+  "Main.dc.html",
+  "MainMobile.dc.html",
+  "Bitlime.dc.html",
+  "BitlimeMobile.dc.html",
+  "Bitlime1b.dc.html",
+  "Bitlime2.dc.html",
+  "Bitlime3.dc.html",
+  "Bitlime4.dc.html",
+  "BitlimeMobile2.dc.html",
+  "BitlimeMobile3.dc.html",
+  "BitlimeMobile4.dc.html",
+  "BitlimeMobile5.dc.html",
+  "AtriaCase.dc.html",
+  "AtriaCaseMobile.dc.html",
+  "LiveOnboarding.dc.html",
+  "LiveOnboardingMobile.dc.html",
+  "LiveYear.dc.html",
+  "LiveYearMobile.dc.html",
+  "LiveProfile.dc.html",
+  "LiveProfileMobile.dc.html",
+  "LiveCompat.dc.html",
+  "LiveMatrix.dc.html",
+  "LiveNatal.dc.html",
+  "LiveWork.dc.html",
+  "LivePartner.dc.html",
+  "LivePlaces.dc.html",
+  "LiveVedic.dc.html",
+  "LiveGlobe.dc.html",
+  "LiveGlobeMobile.dc.html",
+  "LenovoCase.dc.html",
+  "LenovoCase2.dc.html",
+  "LenovoCase3.dc.html",
+  "LenovoCaseMobile.dc.html",
+  "LenovoCaseMobile2.dc.html",
+  "LenovoCaseMobile3.dc.html",
+  "UulaCase.dc.html",
+  "UulaCase2.dc.html",
+  "UulaCaseMobile.dc.html",
+  "UulaCaseMobile2.dc.html",
+  "UulaCaseMobile3.dc.html",
+  "AkivaCase.dc.html",
+  "AkivaCase2.dc.html",
+  "AkivaCaseMobile.dc.html",
+  "AkivaCaseMobile2.dc.html",
+  "MainBento.dc.html",
+  "Covers.dc.html",
+  "SberCase.dc.html"
+ ],
+ "pages": [],
+ "title": "Портфолио — главная и сетка кейсов"
+}

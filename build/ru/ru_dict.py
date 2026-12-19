@@ -1,6 +1,7 @@
 K = None  # keep as is
 
 NAV = {
+    'Onboarding form and calculator': 'Форма онбординга и калькулятор',
  "Anastasia Volkova": "Анастасия Волкова",
  "Cases": "Кейсы",
  "Crypto · Mobile · Code": "Крипто · Мобайл · Код",
@@ -32,9 +33,9 @@ NAV = {
  "Open the landing": "Открыть лендинг",
  "Live page · desktop and mobile": "Живая страница · десктоп и мобайл",
  "Prototypes": "Прототипы",
- "Chart builder · Code": "Конструктор карты · Код",
- "Crypto app · React": "Крипто-приложение · React",
- "Onboarding form · Mobile": "Форма онбординга · Мобайл",
+ "Chart builder · HTML · CSS · JavaScript": "Конструктор карты · HTML · CSS · JavaScript",
+ "Crypto app · React · TypeScript · Tailwind": "Крипто-приложение · React · TypeScript · Tailwind",
+ "Onboarding form · HTML · CSS · JavaScript": "Форма онбординга · HTML · CSS · JavaScript",
  "Landing · Web": "Лендинг · Веб",
  "Calculator": "Калькулятор",
  "UI kit": "UI-кит",
@@ -55,7 +56,7 @@ PAGES["index"] = [
  "Продуктовый дизайнер,",
  "который",
  "пишет код, строит системы и делает моушен",
- "Финтех и EdTech-продукты: дизайн в Figma, сборка на React. 8+ лет в продуктовом дизайне и моушене.",
+ "Самый быстрый путь к MVP и продакшену: дизайн, код и маркетинг, который приводит пользователей",
  K,
  "Потяните, чтобы смотреть",
  "Вернуться в центр",

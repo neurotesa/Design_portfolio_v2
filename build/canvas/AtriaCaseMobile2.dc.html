@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Atria case — mobile 2</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#07080C}
+a{color:#A9A4FF}a:hover{color:#C4C0FF}
+</style>
+</helmet>
+<div style="width:390px;background:#07080C">
+<dc-import name="AtriaCase" from="{{a}}" to="{{z}}" next="{{n}}" hint-size="390px,5800px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":5800}}'>
+class Component extends DCLogic {
+  renderVals() { return { a: 2, z: 2, n: 'AtriaCaseMobile3.dc.html' }; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bitlime case — mobile, part 2</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#0C1020}
+a{color:#D5F24D}a:hover{color:#E8FF85}
+</style>
+</helmet>
+<div style="width:390px;background:#0C1020">
+<dc-import name="Bitlime" mode="all" from="{{a}}" to="{{z}}" next="{{n}}" hint-size="390px,8000px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":8000}}'>
+class Component extends DCLogic {
+  renderVals() { return { a: 5, z: 8, n: 'BitlimeMobile3.dc.html' }; }
+}
+</script>
+</body>
+</html>

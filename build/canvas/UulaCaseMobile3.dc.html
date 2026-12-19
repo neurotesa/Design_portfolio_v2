@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>UULA case — mobile 3</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#07080C}
+</style>
+</helmet>
+<div style="width:390px;background:#07080C">
+<dc-import name="UulaCase" from="{{a}}" to="{{z}}" next="{{n}}" hint-size="390px,2900px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":2900}}'>
+class Component extends DCLogic {
+  renderVals() { return { a: 4, z: 6, n: '' }; }
+}
+</script>
+</body>
+</html>

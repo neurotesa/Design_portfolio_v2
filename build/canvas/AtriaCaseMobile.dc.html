@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Atria case — mobile</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#0A0D13}
+</style>
+</helmet>
+<div style="width:390px;background:#0A0D13">
+<dc-import name="AtriaCase" from="{{a}}" to="{{z}}" hint-size="390px,16000px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":16000}}'>
+class Component extends DCLogic {
+  renderVals() { return { a: 0, z: 99 }; }
+}
+</script>
+</body>
+</html>
